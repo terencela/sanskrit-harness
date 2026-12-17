@@ -1,0 +1,306 @@
+{
+  "goal": "Pick the best way to cover 800 km from City A to City B next Saturday within 5000 INR and one day.",
+  "facts": [
+    "Distance is about 800 km.",
+    "Budget is 5000 INR.",
+    "Only 1 day is available; travel is on next Saturday.",
+    "Today is Thursday 2026-12-17, so Saturday is 2 or 9 days away, close to the Christmas and New Year peak."
+  ],
+  "assumptions": [
+    "Travel is in India and in INR.",
+    "Budget is per person and one way, unless a return is also needed.",
+    "A solo traveller with no heavy luggage.",
+    "Both cities have an airport, a major rail station and bus service. I do not know this.",
+    "Typical fares: economy flight 3000-6500 INR, Vande Bharat or Rajdhani 1500-3500 INR, sleeper bus 1000-2500 INR, own car about 5000-7000 INR for fuel and tolls, cab 10000+ INR."
+  ],
+  "structure": {
+    "actors": [
+      "Traveller",
+      "Airlines",
+      "Indian Railways",
+      "Bus operators",
+      "Cab or self-drive"
+    ],
+    "objects": [
+      "800 km route",
+      "5000 INR budget",
+      "Saturday date",
+      "Tickets"
+    ],
+    "constraints": [
+      "Cost at most 5000 INR",
+      "Whole trip within 1 day",
+      "Short notice booking",
+      "Peak-season demand"
+    ],
+    "causes": [
+      "Short notice and peak season raise flight fares and fill trains.",
+      "Distance of 800 km makes road trips 12-16 h."
+    ],
+    "dependencies": [
+      "Direct train or flight must exist on the route.",
+      "Airport transfers add cost and time to flights.",
+      "A return trip would need to fit the same budget."
+    ]
+  },
+  "unknowns": [
+    {
+      "question": "Which cities are A and B?",
+      "impact": "high"
+    },
+    {
+      "question": "Is a return trip needed within the 5000 INR?",
+      "impact": "high"
+    },
+    {
+      "question": "Are train seats available, or only waitlist, on Saturday?",
+      "impact": "high"
+    },
+    {
+      "question": "Current flight fares for that date?",
+      "impact": "high"
+    },
+    {
+      "question": "Number of travellers and luggage?",
+      "impact": "medium"
+    },
+    {
+      "question": "Is a Friday night departure allowed?",
+      "impact": "medium"
+    }
+  ],
+  "criteria": [
+    {
+      "name": "Cost fit",
+      "weight": 0.3,
+      "why": "Hard limit of 5000 INR."
+    },
+    {
+      "name": "Time (fits in 1 day)",
+      "weight": 0.25,
+      "why": "Only one day is available."
+    },
+    {
+      "name": "Availability at short notice",
+      "weight": 0.2,
+      "why": "Booking is days away in peak season."
+    },
+    {
+      "name": "Comfort and reliability",
+      "weight": 0.15,
+      "why": "Delays and fatigue on 800 km."
+    },
+    {
+      "name": "Flexibility",
+      "weight": 0.1,
+      "why": "Ability to adjust timing or recover."
+    }
+  ],
+  "options": [
+    {
+      "id": "H1",
+      "name": "Flight",
+      "summary": "Economy flight, book now.",
+      "pros": [
+        "About 2 h in the air, 4-5 h door to door",
+        "Leaves most of the day free"
+      ],
+      "cons": [
+        "Fare may reach 5000+ INR with airport transfers",
+        "Needs both cities to have flights",
+        "Fares rise near the date"
+      ],
+      "scores": [
+        {
+          "criterion": "Cost fit",
+          "score": 0.5,
+          "basis": "3000-6500 INR plus 500-1000 for transfers"
+        },
+        {
+          "criterion": "Time (fits in 1 day)",
+          "score": 0.95,
+          "basis": "4-5 h door to door"
+        },
+        {
+          "criterion": "Availability at short notice",
+          "score": 0.6,
+          "basis": "Seats exist but prices peak"
+        },
+        {
+          "criterion": "Comfort and reliability",
+          "score": 0.7,
+          "basis": "Fog delays in December"
+        },
+        {
+          "criterion": "Flexibility",
+          "score": 0.6,
+          "basis": "Many daily flights, change fees"
+        }
+      ]
+    },
+    {
+      "id": "H2",
+      "name": "Fast train (Vande Bharat, Rajdhani, Shatabdi)",
+      "summary": "Day train in AC chair car or 3AC.",
+      "pros": [
+        "1500-3500 INR",
+        "Centre to centre, no transfers",
+        "Comfortable"
+      ],
+      "cons": [
+        "Needs a direct fast train on the route",
+        "Seats may be waitlisted at short notice",
+        "Fog delays in North India"
+      ],
+      "scores": [
+        {
+          "criterion": "Cost fit",
+          "score": 0.9,
+          "basis": "1500-3500 INR, leaves room for a return"
+        },
+        {
+          "criterion": "Time (fits in 1 day)",
+          "score": 0.7,
+          "basis": "8-12 h on fast trains"
+        },
+        {
+          "criterion": "Availability at short notice",
+          "score": 0.5,
+          "basis": "Tatkal and waitlist risk"
+        },
+        {
+          "criterion": "Comfort and reliability",
+          "score": 0.8,
+          "basis": "Good seats and food, fairly punctual"
+        },
+        {
+          "criterion": "Flexibility",
+          "score": 0.5,
+          "basis": "Few departures per day"
+        }
+      ]
+    },
+    {
+      "id": "H3",
+      "name": "Overnight or day AC sleeper bus",
+      "summary": "Private or state Volvo bus, leaving Friday night or early Saturday.",
+      "pros": [
+        "1000-2500 INR",
+        "Many departures",
+        "Easy to book at short notice"
+      ],
+      "cons": [
+        "12-16 h on road",
+        "Tiring",
+        "Road delays"
+      ],
+      "scores": [
+        {
+          "criterion": "Cost fit",
+          "score": 0.95,
+          "basis": "1000-2500 INR"
+        },
+        {
+          "criterion": "Time (fits in 1 day)",
+          "score": 0.4,
+          "basis": "12-16 h, uses most of the day"
+        },
+        {
+          "criterion": "Availability at short notice",
+          "score": 0.85,
+          "basis": "Many operators, seats usually left"
+        },
+        {
+          "criterion": "Comfort and reliability",
+          "score": 0.45,
+          "basis": "Long, rough sleep, traffic risk"
+        },
+        {
+          "criterion": "Flexibility",
+          "score": 0.7,
+          "basis": "Many timings"
+        }
+      ]
+    },
+    {
+      "id": "H4",
+      "name": "Self-drive or cab",
+      "summary": "Drive own car or hire a cab for 800 km.",
+      "pros": [
+        "Door to door, own schedule",
+        "Cheap for a group of 3-4"
+      ],
+      "cons": [
+        "12-14 h driving",
+        "Fuel and tolls about 5000-7000 INR",
+        "Cab 10000+ INR",
+        "Driver fatigue and safety risk"
+      ],
+      "scores": [
+        {
+          "criterion": "Cost fit",
+          "score": 0.3,
+          "basis": "5000-7000 own car, 10000+ cab"
+        },
+        {
+          "criterion": "Time (fits in 1 day)",
+          "score": 0.35,
+          "basis": "12-14 h one way"
+        },
+        {
+          "criterion": "Availability at short notice",
+          "score": 0.9,
+          "basis": "No booking needed"
+        },
+        {
+          "criterion": "Comfort and reliability",
+          "score": 0.4,
+          "basis": "Fatigue, traffic, safety"
+        },
+        {
+          "criterion": "Flexibility",
+          "score": 0.95,
+          "basis": "Leave and stop anytime"
+        }
+      ]
+    }
+  ],
+  "tests": {
+    "contradictions": [
+      "None in the facts. But 'next Saturday' can mean Dec 19 or Dec 26, and the prices differ a lot."
+    ],
+    "exceptions": [
+      "If a group of 3-4 travels, a car splits the cost and may beat all others.",
+      "If no direct train exists, H2 drops and H1 or H3 win.",
+      "If a return trip must fit in 5000 INR, flights are out and train or bus win."
+    ],
+    "failure_cases": [
+      "Train is waitlisted and not confirmed.",
+      "Flight fare exceeds 5000 INR once transfers are added.",
+      "Winter fog delays or cancels flights and trains.",
+      "A bus breakdown or traffic eats the one day."
+    ]
+  },
+  "flip_conditions": [
+    {
+      "information": "No direct fast train, or no confirmed seat on Saturday",
+      "would_favor": "H1"
+    },
+    {
+      "information": "Flight fare under about 4000 INR for the date",
+      "would_favor": "H1"
+    },
+    {
+      "information": "A return trip must fit in 5000 INR",
+      "would_favor": "H3"
+    },
+    {
+      "information": "Group of 3 or more travellers",
+      "would_favor": "H4"
+    }
+  ],
+  "final_answer": {
+    "answer": "Take a fast day train (Vande Bharat, Rajdhani or Shatabdi) if a seat is confirmed; book today. If the train is waitlisted, take an economy flight if the total is under 5000 INR. Use an AC sleeper bus as the backup. You did not name the cities, so check these on IRCTC, Google Flights and RedBus today.",
+    "why": "A train costs 1500-3500 INR, goes centre to centre and leaves money for a return, while a flight is fastest but may break the budget and a bus uses most of the day. I expect H2 to win."
+  }
+}

@@ -1,0 +1,8 @@
+- [x] Schema for the 10 steps
+- [x] Engine: utilities, argmax, confidence, weight sensitivity, checks, retry
+- [x] CLI, claude and api backends, markdown render
+- [x] Tests (9) and live run
+- [x] Claude Code skill
+- [ ] Run api backend with a key
+- [ ] Calibrate confidence formula
+- [ ] Web view / post for the idea-board card
