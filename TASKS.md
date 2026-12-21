@@ -1,3 +1,7 @@
+## Iterative CLI
+Default CLI now uses src/rnf/loop.js. Offline demo and 13 tests passed. Local Ollama and Claude comparison runner in benchmark.js. First Gemma logic smoke gave B in both modes but exhausted the review budget. Increased minimum default revision allowance to one and fixed direct answer parsing. Claude quota blocked live comparison. Pending held-out evaluation, independent source checks and confidence calibration.
+
+## Earlier version
 - [x] Schema for the 10 steps
 - [x] Engine: utilities, argmax, confidence, weight sensitivity, checks, retry
 - [x] CLI, claude and api backends, markdown render

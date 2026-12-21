@@ -4,6 +4,6 @@
   "description": "Pāṇini-inspired 10-step structured reasoning harness: the model fills the steps, code runs the decision rule.",
   "type": "module",
   "bin": { "sanskrit": "bin/sanskrit.js" },
-  "scripts": { "test": "node --test" },
+  "scripts": { "demo":"node examples/demo.js", "benchmark":"node benchmark.js", "test": "node --test" },
   "license": "MIT"
 }

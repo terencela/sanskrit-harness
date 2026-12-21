@@ -1,5 +1,22 @@
 # Sanskrit harness
 
+Use Node 22.12+ or 24. No package install required.
+
+    npm run demo
+    npm test
+    node bin/sanskrit.js --backend ollama "Which confirmed fare is under 50? A costs 40 plus 3. B costs 30 plus unknown fees."
+    SANSKRIT_BACKEND=ollama npm run benchmark
+
+The demo replays synthetic model outputs. It injects a wrong sum and checks recovery. Ollama requires a running local server and gemma4:latest or set SANSKRIT_MODEL. For Claude Code use the existing login and omit --backend. Use --backend api for Anthropic API. For saved JSON, --from-json recomputes scoring only. Use --json to inspect the record, review, unresolved questions and usage.
+
+The CLI runs draft, constraint filtering, scoring, critique and up to four revisions. Set --rounds 0 to review once. Revisions preserve the initial hard constraints, success criteria and weights. Unknown hard checks exclude a candidate. Exit 1 means incomplete review or error. Verified means internal review passed. Sources and outcomes require external validation. Model judgments supply the inputs, including criterion scores. Confidence is qualitative. Programmatic entry point is src/rnf/loop.js.
+
+The benchmark alternates direct and reviewed answers on six synthetic questions. It expects a single final letter on the last line. Compare answerCorrect separately from correct (requires review success), calls and elapsed ms. Null cost means unavailable. These cases cover study interpretation and message selection. Assess original messages separately with blinded human raters for accuracy, empathy, consent and actionable next steps. Use held-out tasks and equal budgets before claiming a competitive advantage.
+
+## Original version (--legacy)
+
+
+
 A Pāṇini-inspired reasoning layer for decisions. Clarity in structure, clarity in thought.
 
 ![method](docs/method.png)
@@ -19,9 +36,9 @@ Checks that reject a record (one automatic retry with the errors fed back): fewe
 ## Use
 
 ```sh
-node bin/sanskrit.js "Which route should I take ..."      # Claude Code login, no key needed
-ANTHROPIC_API_KEY=... node bin/sanskrit.js --backend api "..."
-node bin/sanskrit.js --json "..." > run.json
+node bin/sanskrit.js --legacy "Which route should I take ..."      # Claude Code login, no key needed
+ANTHROPIC_API_KEY=... node bin/sanskrit.js --legacy --backend api "..."
+node bin/sanskrit.js --legacy --json "..." > run.json
 node bin/sanskrit.js --from-json run.json                  # re-check and re-render, no model call
 npm test
 ```

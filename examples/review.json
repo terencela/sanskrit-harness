@@ -1,0 +1,140 @@
+{
+  "record": {
+    "goal": "Choose a confirmed fare",
+    "effort": {
+      "difficulty": "medium",
+      "stakes": "low",
+      "reason": "two fares"
+    },
+    "success_criteria": [
+      {
+        "id": "S1",
+        "text": "Under 50",
+        "how_to_verify": "sum fees"
+      }
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "text": "A costs 43",
+        "evidence_kind": "user_stated",
+        "evidence_ref": "43"
+      }
+    ],
+    "roles": {
+      "actors": [],
+      "objects": [],
+      "constraints": [],
+      "causes": [],
+      "dependencies": [],
+      "time": [],
+      "exceptions": []
+    },
+    "assumptions": [],
+    "unknowns": [],
+    "hard_constraints": [
+      {
+        "id": "C1",
+        "text": "under 50"
+      }
+    ],
+    "criteria": [
+      {
+        "name": "price",
+        "weight": 1,
+        "why": "minimize"
+      }
+    ],
+    "options": [
+      {
+        "id": "A",
+        "name": "A",
+        "summary": "A",
+        "pros": [],
+        "cons": [],
+        "constraint_checks": [
+          {
+            "constraint_id": "C1",
+            "result": "pass",
+            "note": "43"
+          }
+        ],
+        "scores": [
+          {
+            "criterion": "price",
+            "score": 0.8,
+            "basis": "base fare"
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "name": "B",
+        "summary": "B",
+        "pros": [],
+        "cons": [],
+        "constraint_checks": [
+          {
+            "constraint_id": "C1",
+            "result": "unknown",
+            "note": "fees unknown"
+          }
+        ],
+        "scores": [
+          {
+            "criterion": "price",
+            "score": 1,
+            "basis": "base fare"
+          }
+        ]
+      }
+    ],
+    "derivation": [
+      {
+        "id": "D1",
+        "conclusion": "43",
+        "from": [
+          "F1"
+        ],
+        "rule": "arithmetic",
+        "expression": "40+3",
+        "value": "43"
+      }
+    ],
+    "flip_conditions": [
+      {
+        "information": "B confirmed cheaper",
+        "would_favor": "B"
+      }
+    ],
+    "decision": {
+      "option_id": "A",
+      "answer": "Take A",
+      "short": "A",
+      "why": "confirmed",
+      "derived_from": [
+        "D1"
+      ]
+    }
+  },
+  "review": {
+    "findings": [
+      {
+        "option_id": "A",
+        "kind": "experiment",
+        "description": "43 < 50",
+        "outcome": "passed",
+        "severity": "minor",
+        "jump_back_to": "none",
+        "cheap_experiment": "compare"
+      }
+    ],
+    "verification": [
+      {
+        "criterion_id": "S1",
+        "status": "met",
+        "evidence": "43"
+      }
+    ]
+  }
+}
