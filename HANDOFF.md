@@ -24,3 +24,7 @@ Source review (no vendor directory, reused existing JS engine and model adapters
 - [mini-SWE-agent](https://github.com/SWE-agent/mini-swe-agent/blob/main/src/minisweagent/agents/default.py) step and elapsed time budgets.
 - [Deep Agents](https://github.com/langchain-ai/deepagents/blob/main/libs/deepagents/deepagents/graph.py) repeated failure detection.
 - [OpenAI Evals](https://github.com/openai/evals/blob/main/evals/elsuite/basic/match.py) exact grading.
+
+## Optional decision council
+Adapted from the local Claude council skill. Run `npm run council -- "Question"` for advisory synthesis or `npm run council -- --choices ABC "Question"` for label voting. Architect goes first. Skeptic, Pragmatist and Critic receive only the question in separate local Qwen calls. Two matching external votes decide. Three different external votes abstain. Free text is unverified advice.
+`npm run benchmark:council` scored 9/12 on the same development set (docs/qwen-council.jsonl). Three-vote baseline scored 10/12. Keep optional.

@@ -1,3 +1,4 @@
+import { council } from "./src/council.js";
 import { choose, choiceSchema } from "./src/mini.js";
 import { reason } from "./src/rnf/loop.js";
 import { callModel, callPlain } from "./src/model.js";
@@ -74,23 +75,29 @@ const compact = backend === "ollama" && model === "qwen3:1.7b";
 for (const [i, [domain, text, key]] of cases.entries()) {
   const question =
     text + " Return the selected letter alone as the short answer.";
-  for (const mode of i % 2 ? ["loop", "direct"] : ["direct", "loop"]) {
+  for (const mode of process.argv.includes("--council")
+    ? ["council"]
+    : i % 2
+      ? ["loop", "direct"]
+      : ["direct", "loop"]) {
     const start = Date.now();
     try {
       const out =
-        mode === "loop"
-          ? compact
-            ? await choose(question, "ABC", { model })
-            : await reason(question, { model, backend })
-          : backend === "ollama"
-            ? await callModel({
-                backend,
-                model,
-                system: "",
-                user: question,
-                schema: compact ? choiceSchema("ABC") : undefined,
-              })
-            : await callPlain({ user: question, model });
+        mode === "council"
+          ? await council(question, "ABC", { model })
+          : mode === "loop"
+            ? compact
+              ? await choose(question, "ABC", { model })
+              : await reason(question, { model, backend })
+            : backend === "ollama"
+              ? await callModel({
+                  backend,
+                  model,
+                  system: "",
+                  user: question,
+                  schema: compact ? choiceSchema("ABC") : undefined,
+                })
+              : await callPlain({ user: question, model });
       const raw = (
         out.result?.final.short ??
         out.data?.short ??

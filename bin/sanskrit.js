@@ -22,6 +22,7 @@ const model =
   explicitModel ??
   process.env.SANSKRIT_MODEL ??
   (backend === "ollama" ? "gemma4:latest" : undefined);
+const panel = bool("--council");
 const choices = flag("--choices");
 const compact = bool("--mini");
 const legacy = bool("--legacy");
@@ -30,7 +31,7 @@ const file = flag("--from-json"); // re-run the engine on a saved record, no mod
 const json = bool("--json");
 if (bool("-h") || bool("--help")) {
   console.log(`sanskrit "question"            run the 10-step harness (default: Claude Code login, or API if ANTHROPIC_API_KEY)
-  --mini [--choices ABC] (local Qwen3)   --legacy   --rounds 0..4
+  --council or --mini [--choices ABC] (local Qwen3)   --legacy   --rounds 0..4
   --backend claude|api|ollama   --model <id>   --json (full record + computed result)
   --from-json file.json  re-check and re-render a saved record, no model call
   echo "question" | sanskrit`);
@@ -65,7 +66,29 @@ if (file) {
     console.error("no question");
     process.exit(2);
   }
-  if (choices) {
+  if (panel) {
+    if (legacy || compact) throw Error("Choose one mode");
+    const { council } = await import("../src/council.js");
+    const report = await council(q, choices, {
+      model: explicitModel ?? "qwen3:1.7b",
+    });
+    const { final } = report.result;
+    console.log(
+      json
+        ? JSON.stringify(report, null, 2)
+        : [
+            ...report.panel.map(
+              (v) => v.role + " — " + (v.short ?? v.position),
+            ),
+            final.answer,
+            final.dissent,
+            final.fallback,
+          ]
+            .filter(Boolean)
+            .join("\n"),
+    );
+    process.exitCode = report.result.ok ? 0 : 1;
+  } else if (choices) {
     if (!compact || legacy) throw Error("Use --mini --choices ABC");
     const { choose } = await import("../src/mini.js");
     const report = await choose(q, choices, {

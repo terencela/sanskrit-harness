@@ -10,6 +10,8 @@
     "demo": "node examples/demo.js",
     "benchmark": "node benchmark.js",
     "test": "node --test",
+    "council": "node bin/sanskrit.js --council",
+    "benchmark:council":"SANSKRIT_BACKEND=ollama SANSKRIT_MODEL=qwen3:1.7b node benchmark.js --council",
     "mini": "node bin/sanskrit.js --mini",
     "mini:full": "node bin/sanskrit.js --backend ollama --model qwen3:1.7b --rounds 1",
     "benchmark:mini": "SANSKRIT_BACKEND=ollama SANSKRIT_MODEL=qwen3:1.7b node benchmark.js"
