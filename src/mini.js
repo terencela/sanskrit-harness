@@ -1,3 +1,4 @@
+import { cheapest } from "./rules.js";
 import { callModel } from "./model.js";
 
 const string = { type: "string" };
@@ -143,6 +144,8 @@ export async function choose(
 ) {
   if (!/^[A-Z]{2,12}$/.test(labels) || new Set(labels).size !== labels.length)
     throw Error("Use distinct uppercase choice labels");
+  const exact = cheapest(question,labels);
+  if (exact) return exact;
   const schema = choiceSchema(labels);
   const votes = [];
   const start = Date.now();

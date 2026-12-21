@@ -28,6 +28,22 @@ export async function callModel({ backend = "claude", system, user, schema, mode
     const text = response.message.content;
     return {data:schema ? JSON.parse(text) : text,usage:{cost:null,tokens:response.eval_count,ms:Date.now()-start}};
   }
+  if (backend === "openai") {
+    const key = process.env.OPENAI_API_KEY;
+    if (!key) throw Error("OPENAI_API_KEY not set");
+    const start = Date.now();
+    const res = await fetch("https://api.openai.com/v1/responses", {
+      method:"POST",signal:AbortSignal.timeout(timeout),
+      headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json"},
+      body:JSON.stringify({model,instructions:system,input:user,store:false,
+        max_output_tokens:4096,text:{format:{type:"json_schema",name:"decision",strict:true,schema}}})
+    });
+    if(!res.ok)throw Error("Responses API status "+res.status);
+    const body=await res.json();
+    const text=body.output?.flatMap(item=>item.content??[]).find(c=>c.type==="output_text")?.text;
+    if(body.status!=="completed"||!text)throw Error("Incomplete structured response");
+    return {data:JSON.parse(text),usage:{ms:Date.now()-start,tokens:body.usage?.total_tokens,cost:null}};
+  }
   if (backend === "api") {
     const key = process.env.ANTHROPIC_API_KEY;
     if (!key) throw new Error("ANTHROPIC_API_KEY not set");

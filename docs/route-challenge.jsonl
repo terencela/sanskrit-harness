@@ -1,0 +1,12 @@
+{"i": 0, "domain": "planning", "key": "C", "single": "B", "path": "rules", "answer": "C", "calls": 0, "pairMs": 828}
+{"i": 1, "domain": "planning", "key": "C", "single": "C", "path": "rules", "answer": "C", "calls": 0, "pairMs": 763}
+{"i": 2, "domain": "planning", "key": "B", "single": "B", "path": "review", "small": "C", "answer": "B", "calls": 2, "pairMs": 2097}
+{"i": 3, "domain": "logic", "key": "B", "single": "B", "path": "review", "small": "B", "answer": "B", "calls": 2, "pairMs": 2141}
+{"i": 4, "domain": "logic", "key": "A", "single": "B", "path": "review", "small": "A", "answer": "B", "calls": 2, "pairMs": 2351}
+{"i": 5, "domain": "logic", "key": "C", "single": "B", "path": "review", "small": "C", "answer": "B", "calls": 2, "pairMs": 2131}
+{"i": 6, "domain": "study", "key": "B", "single": "A", "path": "review", "small": "C", "answer": "C", "calls": 2, "pairMs": 2167}
+{"i": 7, "domain": "study", "key": "A", "single": "B", "path": "review", "small": "B", "answer": "B", "calls": 2, "pairMs": 1859}
+{"i": 8, "domain": "study", "key": "B", "single": "B", "path": "review", "small": "B", "answer": "B", "calls": 2, "pairMs": 2044}
+{"i": 9, "domain": "communication", "key": "C", "single": "C", "path": "review", "small": "C", "answer": "C", "calls": 2, "pairMs": 2012}
+{"i": 10, "domain": "communication", "key": "A", "single": "A", "path": "review", "small": "B", "answer": "A", "calls": 2, "pairMs": 2024}
+{"i": 11, "domain": "communication", "key": "B", "single": "B", "path": "review", "small": "B", "answer": "B", "calls": 2, "pairMs": 2198}

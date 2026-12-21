@@ -1,3 +1,13 @@
+## Automatic routing
+
+Run `npm run auto -- --json "Your question"`. Default local pair Qwen3 1.7B and Gemma4 latest. Add --review to force review of model answers. Recognized English price choices (--choices ABC) use integer rules first. Remaining choice tasks always escalate. Free text escalates on missing evidence, uncertainty or selected domain keywords. These checks cannot establish factual accuracy. The final answer is advisory.
+
+Explicit --profile claude uses ANTHROPIC_API_KEY for Haiku 5.5 and Sonnet 5.5. --profile openai uses OPENAI_API_KEY for GPT-6 Luna and GPT-6.2 Sol. Both send input to paid APIs. Only simulated routing tested for these providers.
+
+Run `npm run compare` and `npm run compare -- --challenge`. First run 12 vs 10, new cases 8 vs 7. Raw results in docs/route-first.jsonl and docs/route-challenge.jsonl. One run each, unequal model calls. New-case gain entirely from exact price logic. Errors on time, implication and relative/absolute rates remain. Historical three-vote scores predate the price shortcut.
+
+The shared resolver uses explicit exceptions to block defaults. See src/rules.js for regular Sanskrit vowel joins restricted to a/i/u families, based on [6.1.77, 6.1.87 and 6.1.101](https://www.learnsanskrit.org/static/pdf/vyakarana.pdf#page=56). Applying this to offers is a modern analogy. No external runtime dependency.
+
 ## Qwen3 1.7B local evaluation
 Run `npm run mini -- "Your question"` for blind second assessment, quote matching, review and bounded repair (90 seconds). Use `npm run mini -- --choices ABC "A ... B ... C ..."` for three independent contexts and majority voting. A split three ways returns unresolved. Add --json to inspect votes or review. Same model throughout, correlated errors possible.
 

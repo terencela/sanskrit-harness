@@ -22,6 +22,9 @@ const model =
   explicitModel ??
   process.env.SANSKRIT_MODEL ??
   (backend === "ollama" ? "gemma4:latest" : undefined);
+const auto = bool("--auto");
+const profile = flag("--profile") ?? "local";
+const review = bool("--review");
 const panel = bool("--council");
 const choices = flag("--choices");
 const compact = bool("--mini");
@@ -31,7 +34,7 @@ const file = flag("--from-json"); // re-run the engine on a saved record, no mod
 const json = bool("--json");
 if (bool("-h") || bool("--help")) {
   console.log(`sanskrit "question"            run the 10-step harness (default: Claude Code login, or API if ANTHROPIC_API_KEY)
-  --council or --mini [--choices ABC] (local Qwen3)   --legacy   --rounds 0..4
+  --auto [--profile local|claude|openai] [--review] [--choices ABC]\n  --council or --mini [--choices ABC] (local Qwen3)   --legacy   --rounds 0..4
   --backend claude|api|ollama   --model <id>   --json (full record + computed result)
   --from-json file.json  re-check and re-render a saved record, no model call
   echo "question" | sanskrit`);
@@ -66,7 +69,23 @@ if (file) {
     console.error("no question");
     process.exit(2);
   }
-  if (panel) {
+  if (auto) {
+    if (panel || compact || legacy) throw Error("Choose one mode");
+    const { route } = await import("../src/route.js");
+    const report = await route(q, { profile, labels: choices, review });
+    console.log(
+      json
+        ? JSON.stringify(report, null, 2)
+        : [
+            report.result.final.answer,
+            report.result.final.limitation,
+            report.path,
+          ]
+            .filter(Boolean)
+            .join("\n"),
+    );
+    if (report.result.ok === false) process.exitCode = 1;
+  } else if (panel) {
     if (legacy || compact) throw Error("Choose one mode");
     const { council } = await import("../src/council.js");
     const report = await council(q, choices, {
