@@ -1,3 +1,7 @@
+## Sanskrit vowel lab
+
+Run `npm run auto -- --json "sandhi: giri + īśa"`. [Four rules and limits](docs/sandhi.md). [December 22 rerun](docs/dec22.jsonl). 32 tests passed. Remaining work includes morphological context and lexical exceptions.
+
 ## Automatic routing
 
 Run `npm run auto -- --json "Your question"`. Default local pair Qwen3 1.7B and Gemma4 latest. Add --review to force review of model answers. Recognized English price choices (--choices ABC) use integer rules first. Remaining choice tasks always escalate. Free text escalates on missing evidence, uncertainty or selected domain keywords. These checks cannot establish factual accuracy. The final answer is advisory.

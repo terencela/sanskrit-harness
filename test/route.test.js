@@ -14,7 +14,7 @@ test("same vowel blocks glide and different vowel permits glide", () => {
   assert.equal(sandhi("iti", "api").value, "ityapi");
   assert.equal(sandhi("deva", "indra").value, "devendra");
   assert.equal(sandhi("deva", "ālaya").value, "devālaya");
-  assert.equal(sandhi("deva", "eva").status, "unsupported");
+  assert.equal(sandhi("deva", "eva").value, "devaiva");
 });
 test("unresolved conflict abstains", () => {
   const rule = { when: () => true, apply: () => 1 };
@@ -78,3 +78,18 @@ for (const profile of ["local", "claude", "openai"])
     assert.equal(out.result.final.answer, "Good day");
     assert.notEqual(out.calls[0].model, out.calls[1].model);
   });
+
+test("ordinary sandhi routes locally with explicit exception trace",async()=>{
+  const out=await route("sandhi: mahā + auṣadha",{call:()=>assert.fail("unexpected model call")});
+  assert.equal(out.result.final.answer,"mahauṣadha");
+  assert.deepEqual(out.trace.blocked,["6.1.87"]);
+  assert.equal(sandhi("maha\u0304","ṛṣi").value,"maharṣi");
+  assert.equal(sandhi("vai","atra").status,"unsupported");
+});
+test("each supported vowel boundary has exactly one resolution",()=>{
+  for(const x of "aāiīuūṛṝ") for(const y of [..."aāiīuūṛṝeo","ai","au"]){
+    const result=sandhi(x,y);
+    assert.equal(result.status,"applied");
+    assert.ok(result.value && !result.value.includes("undefined"));
+  }
+});

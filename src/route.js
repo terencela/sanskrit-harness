@@ -1,5 +1,5 @@
 import { callModel } from "./model.js";
-import { cheapest } from "./rules.js";
+import { sandhi, cheapest } from "./rules.js";
 import { choiceSchema } from "./mini.js";
 
 const str = { type: "string" };
@@ -33,6 +33,12 @@ export async function route(
   )
     throw Error("Invalid labels");
   const [backend, small, strong] = profiles[profile];
+  const pair = question.normalize("NFC").match(/^sandhi:\s*([a-zāīūṛṝḷṅñṭḍṇśṣṃḥ]+)\s*\+\s*([a-zāīūṛṝḷṅñṭḍṇśṣṃḥ]+)$/u);
+  if(pair && !labels){
+    const trace=sandhi(pair[1],pair[2]);
+    const answer=trace.value??"Unsupported junction";
+    return {path:"sandhi",trace,result:{ok:trace.status==="applied",final:{answer,limitation:trace.rule},usage:{calls:0}}};
+  }
   const exact = labels && cheapest(question, labels);
   if (exact) return { path: "rules", ...exact };
   const calls = [];

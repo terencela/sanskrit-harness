@@ -22,29 +22,22 @@ export function resolve(input, rules) {
 export function sandhi(first, second) {
   const left = first.normalize("NFC"),
     right = second.normalize("NFC");
-  const family = { a: "a", ā: "a", i: "i", ī: "i", u: "u", ū: "u" };
-  const x = family[left.at(-1)],
-    y = family[right[0]];
-  if (!x || !y || /a[iu]$/.test(left) || /^a[iu]/.test(right))
-    return { status: "unsupported" };
-  const join = (sound) => left.slice(0, -1) + sound + right.slice(1);
-  return resolve({ x, y }, [
-    {
-      id: "6.1.77",
-      when: () => x !== "a",
-      apply: () => join((x === "i" ? "y" : "v") + right[0]),
-    },
-    {
-      id: "6.1.87",
-      when: () => x === "a" && y !== "a",
-      apply: () => join(y === "i" ? "e" : "o"),
-    },
-    {
-      id: "6.1.101",
-      when: () => x === y,
-      blocks: ["6.1.77"],
-      apply: () => join({ a: "ā", i: "ī", u: "ū" }[x]),
-    },
+  const family = { a:"a", ā:"a", i:"i", ī:"i", u:"u", ū:"u", ṛ:"ṛ", ṝ:"ṛ" };
+  const x=family[left.at(-1)];
+  // Longest token first: ai and au are single vowels.
+  const vowel=right.match(/^(ai|au|[aāiīuūṛṝeo])/)?.[0];
+  if(!x || !vowel || /a[iu]$/.test(left)) return {status:"unsupported"};
+  const y=family[vowel]??vowel;
+  const suffix=right.slice(vowel.length);
+  const join=sound=>left.slice(0,-1)+sound+suffix;
+  const afterA = x==="a";
+  return resolve({x,y},[
+    {id:"6.1.77",when:()=>!afterA,apply:()=>join(({i:"y",u:"v",ṛ:"r"})[x]+vowel)},
+    {id:"6.1.87",when:()=>afterA,apply:()=>join(({i:"e",u:"o",ṛ:"ar"})[y])},
+    {id:"6.1.88",when:()=>afterA && ["e","o","ai","au"].includes(y),
+      blocks:["6.1.87"],apply:()=>join(["e","ai"].includes(y)?"ai":"au")},
+    {id:"6.1.101",when:()=>x===y,blocks:["6.1.77","6.1.87"],
+      apply:()=>join(({a:"ā",i:"ī",u:"ū",ṛ:"ṝ"})[x])}
   ]);
 }
 

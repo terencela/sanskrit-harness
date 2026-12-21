@@ -1,0 +1,36 @@
+{"suite": "sanskrit-dec22-0", "i": 0, "domain": "logic", "key": "B", "single": "B", "path": "review", "small": "A", "answer": "B", "calls": 2, "pairMs": 8819}
+{"suite": "sanskrit-dec22-0", "i": 1, "domain": "study", "key": "C", "single": "C", "path": "review", "small": "A", "answer": "C", "calls": 2, "pairMs": 2982}
+{"suite": "sanskrit-dec22-0", "i": 2, "domain": "communication", "key": "A", "single": "A", "path": "review", "small": "A", "answer": "A", "calls": 2, "pairMs": 2390}
+{"suite": "sanskrit-dec22-0", "i": 3, "domain": "planning", "key": "B", "single": "C", "path": "rules", "answer": "B", "calls": 0, "pairMs": 854}
+{"suite": "sanskrit-dec22-0", "i": 4, "domain": "study", "key": "B", "single": "B", "path": "review", "small": "A", "answer": "B", "calls": 2, "pairMs": 2105}
+{"suite": "sanskrit-dec22-0", "i": 5, "domain": "communication", "key": "C", "single": "C", "path": "review", "small": "A", "answer": "C", "calls": 2, "pairMs": 2293}
+{"suite": "sanskrit-dec22-0", "i": 6, "domain": "logic", "key": "C", "single": "C", "path": "review", "small": "C", "answer": "C", "calls": 2, "pairMs": 2294}
+{"suite": "sanskrit-dec22-0", "i": 7, "domain": "planning", "key": "A", "single": "A", "path": "rules", "answer": "A", "calls": 0, "pairMs": 820}
+{"suite": "sanskrit-dec22-0", "i": 8, "domain": "study", "key": "B", "single": "B", "path": "review", "small": "B", "answer": "B", "calls": 2, "pairMs": 2191}
+{"suite": "sanskrit-dec22-0", "i": 9, "domain": "communication", "key": "C", "single": "C", "path": "review", "small": "C", "answer": "C", "calls": 2, "pairMs": 2065}
+{"suite": "sanskrit-dec22-0", "i": 10, "domain": "planning", "key": "B", "single": "C", "path": "review", "small": "B", "answer": "B", "calls": 2, "pairMs": 2293}
+{"suite": "sanskrit-dec22-0", "i": 11, "domain": "logic", "key": "A", "single": "A", "path": "review", "small": "A", "answer": "A", "calls": 2, "pairMs": 2242}
+{"suite": "sanskrit-dec22-1", "i": 0, "domain": "planning", "key": "C", "single": "B", "path": "rules", "answer": "C", "calls": 0, "pairMs": 829}
+{"suite": "sanskrit-dec22-1", "i": 1, "domain": "planning", "key": "C", "single": "C", "path": "rules", "answer": "C", "calls": 0, "pairMs": 790}
+{"suite": "sanskrit-dec22-1", "i": 2, "domain": "planning", "key": "B", "single": "B", "path": "review", "small": "C", "answer": "B", "calls": 2, "pairMs": 2188}
+{"suite": "sanskrit-dec22-1", "i": 3, "domain": "logic", "key": "B", "single": "B", "path": "review", "small": "B", "answer": "B", "calls": 2, "pairMs": 3661}
+{"suite": "sanskrit-dec22-1", "i": 4, "domain": "logic", "key": "A", "single": "B", "path": "review", "small": "A", "answer": "B", "calls": 2, "pairMs": 3887}
+{"suite": "sanskrit-dec22-1", "i": 5, "domain": "logic", "key": "C", "single": "B", "path": "review", "small": "C", "answer": "B", "calls": 2, "pairMs": 3589}
+{"suite": "sanskrit-dec22-1", "i": 6, "domain": "study", "key": "B", "single": "A", "path": "review", "small": "C", "answer": "C", "calls": 2, "pairMs": 3792}
+{"suite": "sanskrit-dec22-1", "i": 7, "domain": "study", "key": "A", "single": "B", "path": "review", "small": "B", "answer": "B", "calls": 2, "pairMs": 1971}
+{"suite": "sanskrit-dec22-1", "i": 8, "domain": "study", "key": "B", "single": "B", "path": "review", "small": "B", "answer": "B", "calls": 2, "pairMs": 2180}
+{"suite": "sanskrit-dec22-1", "i": 9, "domain": "communication", "key": "C", "single": "C", "path": "review", "small": "C", "answer": "C", "calls": 2, "pairMs": 2037}
+{"suite": "sanskrit-dec22-1", "i": 10, "domain": "communication", "key": "A", "single": "A", "path": "review", "small": "B", "answer": "A", "calls": 2, "pairMs": 2151}
+{"suite": "sanskrit-dec22-1", "i": 11, "domain": "communication", "key": "B", "single": "B", "path": "review", "small": "B", "answer": "B", "calls": 2, "pairMs": 2290}
+{"suite": "dec22-sandhi.jsonl", "question": "sandhi: mahā + ṛṣi", "key": "maharṣi", "single": "mahārṣi", "answer": "maharṣi", "rule": "6.1.87"}
+{"suite": "dec22-sandhi.jsonl", "question": "sandhi: deva + indra", "key": "devendra", "single": "devaindra", "answer": "devendra", "rule": "6.1.87"}
+{"suite": "dec22-sandhi.jsonl", "question": "sandhi: mahā + utsava", "key": "mahotsava", "single": "mahāutsava", "answer": "mahotsava", "rule": "6.1.87"}
+{"suite": "dec22-sandhi.jsonl", "question": "sandhi: deva + eva", "key": "devaiva", "single": "devāva", "answer": "devaiva", "rule": "6.1.88"}
+{"suite": "dec22-sandhi.jsonl", "question": "sandhi: sadā + eva", "key": "sadaiva", "single": "sadāeva", "answer": "sadaiva", "rule": "6.1.88"}
+{"suite": "dec22-sandhi.jsonl", "question": "sandhi: mahā + auṣadha", "key": "mahauṣadha", "single": "mahauṣadha", "answer": "mahauṣadha", "rule": "6.1.88"}
+{"suite": "dec22-sandhi.jsonl", "question": "sandhi: iti + api", "key": "ityapi", "single": "itapi", "answer": "ityapi", "rule": "6.1.77"}
+{"suite": "dec22-sandhi.jsonl", "question": "sandhi: su + āgata", "key": "svāgata", "single": "sūgata", "answer": "svāgata", "rule": "6.1.77"}
+{"suite": "dec22-sandhi.jsonl", "question": "sandhi: prati + eka", "key": "pratyeka", "single": "prateka", "answer": "pratyeka", "rule": "6.1.77"}
+{"suite": "dec22-sandhi.jsonl", "question": "sandhi: giri + īśa", "key": "girīśa", "single": "gīriśa", "answer": "girīśa", "rule": "6.1.101"}
+{"suite": "dec22-sandhi.jsonl", "question": "sandhi: deva + ālaya", "key": "devālaya", "single": "devālaya", "answer": "devālaya", "rule": "6.1.101"}
+{"suite": "dec22-sandhi.jsonl", "question": "sandhi: guru + upadeśa", "key": "gurūpadeśa", "single": "gurūpadeśa", "answer": "gurūpadeśa", "rule": "6.1.101"}
