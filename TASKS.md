@@ -10,3 +10,6 @@ Default CLI now uses src/rnf/loop.js. Offline demo and 13 tests passed. Local Ol
 - [ ] Run api backend with a key
 - [ ] Calibrate confidence formula
 - [ ] Web view / post for the idea-board card
+
+## Local mini model
+With Ollama running, install once with `ollama pull qwen3:1.7b`. Use `npm run mini -- "Your question"` for one review and at most one revision. Use `npm run benchmark:mini` for paired evaluation with adaptive rounds.

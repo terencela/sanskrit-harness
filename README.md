@@ -46,3 +46,6 @@ npm test
 Model: `SANSKRIT_MODEL` or `--model` (default `claude-sonnet-5-5`). No dependencies.
 Claude Code skill: `skill/SKILL.md`, linked at `~/.claude/skills/sanskrit`.
 A real run is in `examples/travel.md` (confidence 0.39 Low, because the winner leads by 0.02 and four unknowns are high impact. The infographic's 0.72 was an illustration).
+
+## Local mini model
+With Ollama running, install once with `ollama pull qwen3:1.7b`. Use `npm run mini -- "Your question"` for one review and at most one revision. Use `npm run benchmark:mini` for paired evaluation with adaptive rounds.
