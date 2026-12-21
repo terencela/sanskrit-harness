@@ -1,3 +1,8 @@
+## Qwen3 1.7B local evaluation
+Run `npm run mini -- "Your question"` for blind second assessment, quote matching, review and bounded repair (90 seconds). Use `npm run mini -- --choices ABC "A ... B ... C ..."` for three independent contexts and majority voting. A split three ways returns unresolved. Add --json to inspect votes or review. Same model throughout, correlated errors possible.
+
+`npm run benchmark:mini` compares one constrained letter to three constrained votes. See [paired observations](docs/qwen-paired.jsonl). 9/12 direct versus 10/12 majority, median 194.5 versus 546.5 ms. One extra correct choice on discretion. Both missed logic case 0 and price case 7. Small development set, unequal compute. No evidence yet on free writing quality, clinical outcomes or frontier comparisons.
+
 # Sanskrit harness
 
 Use Node 22.12+ or 24. No package install required.
@@ -11,7 +16,7 @@ The demo replays synthetic model outputs. It injects a wrong sum and checks reco
 
 The CLI runs draft, constraint filtering, scoring, critique and up to four revisions. Set --rounds 0 to review once. Revisions preserve the initial hard constraints, success criteria and weights. Unknown hard checks exclude a candidate. Exit 1 means incomplete review or error. Verified means internal review passed. Sources and outcomes require external validation. Model judgments supply the inputs, including criterion scores. Confidence is qualitative. Programmatic entry point is src/rnf/loop.js.
 
-The benchmark alternates direct and reviewed answers on six synthetic questions. It expects a single final letter on the last line. Compare answerCorrect separately from correct (requires review success), calls and elapsed ms. Null cost means unavailable. These cases cover study interpretation and message selection. Assess original messages separately with blinded human raters for accuracy, empathy, consent and actionable next steps. Use held-out tasks and equal budgets before claiming a competitive advantage.
+The benchmark alternates direct and reviewed answers on twelve synthetic questions. It expects a single final letter on the last line. Compare answerCorrect separately from correct (requires review success), calls and elapsed ms. Null cost means unavailable. These cases cover study interpretation and message selection. Assess original messages separately with blinded human raters for accuracy, empathy, consent and actionable next steps. Use held-out tasks and equal budgets before claiming a competitive advantage.
 
 ## Original version (--legacy)
 
@@ -48,4 +53,4 @@ Claude Code skill: `skill/SKILL.md`, linked at `~/.claude/skills/sanskrit`.
 A real run is in `examples/travel.md` (confidence 0.39 Low, because the winner leads by 0.02 and four unknowns are high impact. The infographic's 0.72 was an illustration).
 
 ## Local mini model
-With Ollama running, install once with `ollama pull qwen3:1.7b`. Use `npm run mini -- "Your question"` for one review and at most one revision. Use `npm run benchmark:mini` for paired evaluation with adaptive rounds.
+With Ollama running, install once with `ollama pull qwen3:1.7b`. Use `npm run mini -- "Your question"` for compact review or use npm run mini:full for the original weighted engine. Use `npm run benchmark:mini` for the separate three-vote choice benchmark.

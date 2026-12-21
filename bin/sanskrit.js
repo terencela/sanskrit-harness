@@ -3,17 +3,34 @@ import { readFileSync } from "node:fs";
 import { reason, run, render } from "../src/index.js";
 
 const args = process.argv.slice(2);
-const flag = (n) => { const i = args.indexOf(n); if (i < 0) return null; const [, v] = args.splice(i, 2); return v; };
-const bool = (n) => { const i = args.indexOf(n); if (i < 0) return false; args.splice(i, 1); return true; };
-const backend = flag("--backend") ?? (process.env.ANTHROPIC_API_KEY ? "api" : "claude");
-const model = flag("--model") ?? process.env.SANSKRIT_MODEL ?? (backend === "ollama" ? "gemma4:latest" : undefined);
+const flag = (n) => {
+  const i = args.indexOf(n);
+  if (i < 0) return null;
+  const [, v] = args.splice(i, 2);
+  return v;
+};
+const bool = (n) => {
+  const i = args.indexOf(n);
+  if (i < 0) return false;
+  args.splice(i, 1);
+  return true;
+};
+const explicitModel = flag("--model");
+const backend =
+  flag("--backend") ?? (process.env.ANTHROPIC_API_KEY ? "api" : "claude");
+const model =
+  explicitModel ??
+  process.env.SANSKRIT_MODEL ??
+  (backend === "ollama" ? "gemma4:latest" : undefined);
+const choices = flag("--choices");
+const compact = bool("--mini");
 const legacy = bool("--legacy");
 const rounds = flag("--rounds");
 const file = flag("--from-json"); // re-run the engine on a saved record, no model call
 const json = bool("--json");
 if (bool("-h") || bool("--help")) {
   console.log(`sanskrit "question"            run the 10-step harness (default: Claude Code login, or API if ANTHROPIC_API_KEY)
-  --legacy   --rounds 0..4
+  --mini [--choices ABC] (local Qwen3)   --legacy   --rounds 0..4
   --backend claude|api|ollama   --model <id>   --json (full record + computed result)
   --from-json file.json  re-check and re-render a saved record, no model call
   echo "question" | sanskrit`);
@@ -24,30 +41,97 @@ if (file) {
   const parsed = JSON.parse(readFileSync(file, "utf8"));
   const record = parsed.record ?? parsed;
   if (record.decision) {
-    const {analyse} = await import("../src/rnf/engine.js");
+    const { analyse } = await import("../src/rnf/engine.js");
     const review = analyse(record);
-    console.log(JSON.stringify({scope:"Offline scoring only",chosen:review.chosen,errors:review.errors,warnings:review.warnings},null,2));
+    console.log(
+      JSON.stringify(
+        {
+          scope: "Offline scoring only",
+          chosen: review.chosen,
+          errors: review.errors,
+          warnings: review.warnings,
+        },
+        null,
+        2,
+      ),
+    );
     process.exit(review.errors.length ? 1 : 0);
   }
   const result = run(record);
   out = { record, result, markdown: render(record, result) };
 } else {
   const q = args.join(" ").trim() || readFileSync(0, "utf8").trim();
-  if (!q) { console.error("no question"); process.exit(2); }
-  if (legacy) out = await reason(q, { backend, model });
+  if (!q) {
+    console.error("no question");
+    process.exit(2);
+  }
+  if (choices) {
+    if (!compact || legacy) throw Error("Use --mini --choices ABC");
+    const { choose } = await import("../src/mini.js");
+    const report = await choose(q, choices, {
+      model: explicitModel ?? "qwen3:1.7b",
+    });
+    console.log(
+      json
+        ? JSON.stringify(report, null, 2)
+        : report.result.final.answer + " (" + report.votes.join(", ") + ")",
+    );
+    process.exitCode = report.result.ok ? 0 : 1;
+  } else if (compact) {
+    if (legacy) throw Error("Choose one mode");
+    const { mini } = await import("../src/mini.js");
+    const report = await mini(q, {
+      model: explicitModel ?? "qwen3:1.7b",
+      maxRounds: rounds === null ? 1 : Number(rounds),
+    });
+    const { result, draft } = report;
+    console.log(
+      json
+        ? JSON.stringify(report, null, 2)
+        : [
+            result.ok ? draft.answer : "Vorläufig: " + draft.answer,
+            draft.reason,
+            ...result.errors,
+          ].join("\n"),
+    );
+    process.exitCode = result.ok ? 0 : 1;
+  } else if (legacy) out = await reason(q, { backend, model });
   else {
     const { reason: iterate } = await import("../src/rnf/loop.js");
-    const report = await iterate(q, { backend, model, maxRounds: rounds === null ? undefined : Number(rounds) });
-    const {result,record} = report;
-    console.log(json ? JSON.stringify(report,null,2) : [
-      result.ok ? result.final.answer : "Review incomplete. Candidate only: " + result.final.answer,
-      record.decision.why,
-      "Review: " + result.stop_reason + " | Revisions: " + result.rounds + " | Confidence: " + result.confidence.label,
-      ...result.confidence.reasons, ...result.remaining_uncertainty,
-      ...record.flip_conditions.map(f => f.information + " → " + f.would_favor)
-    ].join("\n"));
+    const report = await iterate(q, {
+      backend,
+      model,
+      maxRounds: rounds === null ? undefined : Number(rounds),
+    });
+    const { result, record } = report;
+    console.log(
+      json
+        ? JSON.stringify(report, null, 2)
+        : [
+            result.ok
+              ? result.final.answer
+              : "Review incomplete. Candidate only: " + result.final.answer,
+            record.decision.why,
+            "Review: " +
+              result.stop_reason +
+              " | Revisions: " +
+              result.rounds +
+              " | Confidence: " +
+              result.confidence.label,
+            ...result.confidence.reasons,
+            ...result.remaining_uncertainty,
+            ...record.flip_conditions.map(
+              (f) => f.information + " → " + f.would_favor,
+            ),
+          ].join("\n"),
+    );
     process.exitCode = result.ok ? 0 : 1;
   }
 }
-if (out) console.log(json ? JSON.stringify({ record: out.record, result: out.result }, null, 2) : out.markdown);
+if (out)
+  console.log(
+    json
+      ? JSON.stringify({ record: out.record, result: out.result }, null, 2)
+      : out.markdown,
+  );
 if (out) process.exitCode = out.result.ok ? 0 : 1;

@@ -13,26 +13,26 @@ function sh(cmd, args, input) {
 }
 
 // One structured call. Returns { data, usage: { cost, ms } }. cost is null when the backend does not report it.
-export async function callModel({ backend = "claude", system, user, schema, model = DEFAULT_MODEL, research = false }) {
+export async function callModel({ backend = "claude", system, user, schema, model = DEFAULT_MODEL, timeout = 180000, limit = 5000, research = false }) {
   if (backend === "ollama") {
     const start = Date.now();
     const res = await fetch("http://127.0.0.1:11434/api/chat", {
-      method:"POST", signal:AbortSignal.timeout(180000),
+      method:"POST", signal:AbortSignal.timeout(timeout),
       headers:{"content-type":"application/json"},
       body: JSON.stringify({model,stream:false,think:false,format:schema,
-        options:{temperature:0,num_ctx:16384,num_predict:5000},
+        options:{temperature:0,num_ctx:16384,num_predict:limit},
         messages:[{role:"system",content:system},{role:"user",content:user}]})
     });
     if (!res.ok) throw Error(await res.text());
     const response = await res.json();
     const text = response.message.content;
-    return {data:schema ? JSON.parse(text) : text,usage:{cost:null,ms:Date.now()-start}};
+    return {data:schema ? JSON.parse(text) : text,usage:{cost:null,tokens:response.eval_count,ms:Date.now()-start}};
   }
   if (backend === "api") {
     const key = process.env.ANTHROPIC_API_KEY;
     if (!key) throw new Error("ANTHROPIC_API_KEY not set");
     const t = Date.now();
-    const res = await fetch("https://api.anthropic.com/v1/messages", { signal: AbortSignal.timeout(180000), method: "POST", headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+    const res = await fetch("https://api.anthropic.com/v1/messages", { signal: AbortSignal.timeout(timeout), method: "POST", headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({ model, max_tokens: 10000, system, messages: [{ role: "user", content: user }], tools: [{ name: "record", description: "Submit the record", input_schema: schema }], tool_choice: { type: "tool", name: "record" } }) });
     if (!res.ok) throw new Error(`API ${res.status}: ${(await res.text()).slice(0, 300)}`);
     const j = await res.json();

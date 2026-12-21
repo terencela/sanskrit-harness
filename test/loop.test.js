@@ -29,3 +29,14 @@ test("conflicting answer ID and circular evidence rejected",()=>{
   bad.derivation[0].from.push("D1");
   assert.ok(analyse(bad).errors.length>=2);
 });
+test("inconclusive review cannot certify a decision",async()=>{
+ const inconclusive=structuredClone(review);
+ inconclusive.findings[0].outcome="inconclusive";
+ assert.equal((await simulate(draft(),inconclusive,draft())).result.ok,false);
+});
+test("unknown constraint is distinct from definite impossibility",()=>{
+ const record=draft();
+ record.options[0].constraint_checks[0].result="fail";
+ record.decision.option_id="none";
+ assert.ok(analyse(record).errors.some(e=>e.includes("unresolved")));
+});

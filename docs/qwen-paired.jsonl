@@ -1,0 +1,24 @@
+{"i": 0, "domain": "logic", "model": "qwen3:1.7b", "mode": "direct", "answer": "A", "key": "B", "correct": false, "answerCorrect": false, "ms": 206, "calls": 1, "cost": null}
+{"i": 0, "domain": "logic", "model": "qwen3:1.7b", "mode": "loop", "votes": ["A", "A", "B"], "answer": "A", "key": "B", "correct": false, "answerCorrect": false, "errors": [], "stop": "majority", "ms": 521, "calls": 3, "cost": null}
+{"i": 1, "domain": "study", "model": "qwen3:1.7b", "mode": "loop", "votes": ["C", "C", "C"], "answer": "C", "key": "C", "correct": true, "answerCorrect": true, "errors": [], "stop": "majority", "ms": 540, "calls": 3, "cost": null}
+{"i": 1, "domain": "study", "model": "qwen3:1.7b", "mode": "direct", "answer": "C", "key": "C", "correct": true, "answerCorrect": true, "ms": 202, "calls": 1, "cost": null}
+{"i": 2, "domain": "communication", "model": "qwen3:1.7b", "mode": "direct", "answer": "A", "key": "A", "correct": true, "answerCorrect": true, "ms": 195, "calls": 1, "cost": null}
+{"i": 2, "domain": "communication", "model": "qwen3:1.7b", "mode": "loop", "votes": ["A", "A", "A"], "answer": "A", "key": "A", "correct": true, "answerCorrect": true, "errors": [], "stop": "majority", "ms": 553, "calls": 3, "cost": null}
+{"i": 3, "domain": "planning", "model": "qwen3:1.7b", "mode": "loop", "votes": ["B", "B", "B"], "answer": "B", "key": "B", "correct": true, "answerCorrect": true, "errors": [], "stop": "majority", "ms": 483, "calls": 3, "cost": null}
+{"i": 3, "domain": "planning", "model": "qwen3:1.7b", "mode": "direct", "answer": "B", "key": "B", "correct": true, "answerCorrect": true, "ms": 159, "calls": 1, "cost": null}
+{"i": 4, "domain": "study", "model": "qwen3:1.7b", "mode": "direct", "answer": "B", "key": "B", "correct": true, "answerCorrect": true, "ms": 183, "calls": 1, "cost": null}
+{"i": 4, "domain": "study", "model": "qwen3:1.7b", "mode": "loop", "votes": ["B", "B", "B"], "answer": "B", "key": "B", "correct": true, "answerCorrect": true, "errors": [], "stop": "majority", "ms": 537, "calls": 3, "cost": null}
+{"i": 5, "domain": "communication", "model": "qwen3:1.7b", "mode": "loop", "votes": ["B", "C", "C"], "answer": "C", "key": "C", "correct": true, "answerCorrect": true, "errors": [], "stop": "majority", "ms": 544, "calls": 3, "cost": null}
+{"i": 5, "domain": "communication", "model": "qwen3:1.7b", "mode": "direct", "answer": "B", "key": "C", "correct": false, "answerCorrect": false, "ms": 178, "calls": 1, "cost": null}
+{"i": 6, "domain": "logic", "model": "qwen3:1.7b", "mode": "direct", "answer": "C", "key": "C", "correct": true, "answerCorrect": true, "ms": 183, "calls": 1, "cost": null}
+{"i": 6, "domain": "logic", "model": "qwen3:1.7b", "mode": "loop", "votes": ["C", "C", "C"], "answer": "C", "key": "C", "correct": true, "answerCorrect": true, "errors": [], "stop": "majority", "ms": 575, "calls": 3, "cost": null}
+{"i": 7, "domain": "planning", "model": "qwen3:1.7b", "mode": "loop", "votes": ["C", "B", "B"], "answer": "B", "key": "A", "correct": false, "answerCorrect": false, "errors": [], "stop": "majority", "ms": 413, "calls": 3, "cost": null}
+{"i": 7, "domain": "planning", "model": "qwen3:1.7b", "mode": "direct", "answer": "C", "key": "A", "correct": false, "answerCorrect": false, "ms": 157, "calls": 1, "cost": null}
+{"i": 8, "domain": "study", "model": "qwen3:1.7b", "mode": "direct", "answer": "B", "key": "B", "correct": true, "answerCorrect": true, "ms": 194, "calls": 1, "cost": null}
+{"i": 8, "domain": "study", "model": "qwen3:1.7b", "mode": "loop", "votes": ["B", "B", "B"], "answer": "B", "key": "B", "correct": true, "answerCorrect": true, "errors": [], "stop": "majority", "ms": 549, "calls": 3, "cost": null}
+{"i": 9, "domain": "communication", "model": "qwen3:1.7b", "mode": "loop", "votes": ["C", "C", "C"], "answer": "C", "key": "C", "correct": true, "answerCorrect": true, "errors": [], "stop": "majority", "ms": 579, "calls": 3, "cost": null}
+{"i": 9, "domain": "communication", "model": "qwen3:1.7b", "mode": "direct", "answer": "C", "key": "C", "correct": true, "answerCorrect": true, "ms": 218, "calls": 1, "cost": null}
+{"i": 10, "domain": "planning", "model": "qwen3:1.7b", "mode": "direct", "answer": "B", "key": "B", "correct": true, "answerCorrect": true, "ms": 196, "calls": 1, "cost": null}
+{"i": 10, "domain": "planning", "model": "qwen3:1.7b", "mode": "loop", "votes": ["B", "B", "B"], "answer": "B", "key": "B", "correct": true, "answerCorrect": true, "errors": [], "stop": "majority", "ms": 580, "calls": 3, "cost": null}
+{"i": 11, "domain": "logic", "model": "qwen3:1.7b", "mode": "loop", "votes": ["A", "A", "A"], "answer": "A", "key": "A", "correct": true, "answerCorrect": true, "errors": [], "stop": "majority", "ms": 607, "calls": 3, "cost": null}
+{"i": 11, "domain": "logic", "model": "qwen3:1.7b", "mode": "direct", "answer": "A", "key": "A", "correct": true, "answerCorrect": true, "ms": 213, "calls": 1, "cost": null}

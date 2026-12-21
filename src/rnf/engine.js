@@ -51,6 +51,7 @@ export function analyse(raw) {
   const { rec, demoted } = ground(raw);
   const errors = [], warnings = [], fired = new Set();
   if (demoted.length) { fired.add("M2"); warnings.push(`${demoted.length} claim(s) had no evidence and were demoted to assumptions: ${demoted.map((d) => d.from).join(", ")}`); }
+  if (![rec.goal,rec.decision.short,rec.decision.answer,rec.decision.why].every(norm)) errors.push("Empty goal or decision");
   if (rec.options.length < 2) errors.push("need at least 2 options or hypotheses");
   if (rec.criteria.length < 1) errors.push("need at least 1 criterion");
   if (!rec.success_criteria?.length) errors.push("no success criteria");
@@ -86,6 +87,9 @@ export function analyse(raw) {
   for (const o of rec.options) {
     const failed = o.constraint_checks.filter((k) => k.result !== "pass");
     if (failed.length || o.constraint_checks.length !== cids.size) eliminated.push({ id: o.id, name: o.name, because: failed.map((k) => `${k.constraint_id}: ${k.note}`) }); else feasible.push(o);
+  }
+  if (!feasible.length && rec.options.some(o => !o.constraint_checks.some(k=>k.result==="fail"))) {
+    errors.push("Feasibility unresolved. Check unknown constraints before concluding none.");
   }
   if (eliminated.length) fired.add("M1");
   const comp = compile(rec);
