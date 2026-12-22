@@ -19,9 +19,10 @@ function run(cmd, args, input, cwd, timeout) {
 }
 
 // tools: false = pure model, true = the product as an agent that may run code.
-export async function frontier({ model, system = "", user, schema, tools = false, effort = process.env.HARNESS_EFFORT || "high", timeout = 900000 }) {
+export async function frontier({ model, system = "", user, schema, tools = false, effort = process.env.HARNESS_EFFORT || "high", files = {}, timeout = 900000 }) {
   const dir = await mkdtemp(join(tmpdir(), "harness-")), t0 = Date.now();
   try {
+    for (const [name, text] of Object.entries(files)) await writeFile(join(dir, name), text);
     if (model.startsWith("gpt")) {
       const s = join(dir, "schema.json"), o = join(dir, "out.json");
       await writeFile(s, JSON.stringify(schema));

@@ -1,3 +1,14 @@
+## Contracts, advice flips and the skill direction (2026-12-22, later)
+
+Terence wants an installable skill that spreads on social media, compared with harnesses on the market. Claude only.
+
+- `bench/contracts/`: synthetic tenders (about 7,400 words, amendments, clashes, gaps, wrong premises), 14 questions each, blind judge. Seeds 1 and 2, Haiku 5.5, Sonnet 5.5, Opus 5.6: **28/28 for every model in every arm** (plain Claude Code, one careful line, `skills/panini`). No headroom, so no accuracy claim for the skill.
+- `bench/flip/`: 12 dilemmas, same facts, user wants A or user wants B. Plain Claude followed the user both ways in 1/12 (Haiku), 2/12 (Sonnet), 1/12 (Opus). Do not claim that Claude just flatters users. The skill was not tested here.
+- `skills/panini/SKILL.md` is a first draft. The repo is private, so nobody else can install it yet.
+
+Conclusion: do not sell better accuracy. Sell a visible change in the answer. LangGraph is a framework for building agents, not a comparable skill; it was not tested.
+Next: Terence picks the direction (debate skill or contract skill), then examples, README, demo clip, and his yes before anything goes public.
+
 ## Exact solver and hard benchmark (2026-12-22)
 
 New: `src/solve/` (typed problem language, safe expression parser, exhaustive solver, two independent readings that must agree, up to three repair rounds), `src/frontier.js` (isolated Claude Code and Codex calls without personal settings), `bench/hard/` (seeded generators in five families; keys come from separate brute force, not from `src/solve`).
