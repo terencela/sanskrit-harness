@@ -6,34 +6,57 @@
 
 <p align="center">A small AI is cheap, but it often says the first thing that comes to mind.<br>With our harness, it hears both sides, looks for the catch and checks its own answer before you get it.</p>
 
-<p align="center"><b>A small AI normally loses to a bigger one. With our harness, it wins 71% of the time.</b><br>We asked both the same everyday questions. Another AI picked the better answer without knowing who wrote it.</p>
+<p align="center"><b>A small AI normally loses to a bigger one. With our harness, it draws level in about a minute. Give it four minutes, and it wins 71% of the time.</b><br>We asked both the same everyday questions. Another AI picked the better answer without knowing who wrote it.</p>
 
 <p align="center"><a href="#try-it"><b>Try it with one command</b></a> · <a href="#what-is-a-harness">How it works</a> · <a href="#why-sanskrit">Why Sanskrit</a> · <a href="#how-we-tested-it">The test</a></p>
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/win-rate-phone-dark.svg">
-    <source media="(max-width: 600px)" srcset="assets/win-rate-phone-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/win-rate-dark.svg">
-    <img src="assets/win-rate-light.svg" alt="The small AI now beats the bigger one. Alone it wins 29 percent of the time, with our harness 71 percent." width="860">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/win-rate-deep-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/win-rate-deep-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/win-rate-deep-dark.svg">
+    <img src="assets/win-rate-deep-light.svg" alt="The small AI now beats the bigger one. Alone it wins 29 percent of the time, with our harness in deep mode 71 percent." width="860">
   </picture>
 </p>
 
-**It is still the same small AI, with no extra training. Only the way it thinks has changed.** In our test, we compared its answers with three others:
+**It is still the same small AI, with no extra training. Only the way it thinks has changed.** You choose how long it may think:
 
-| The small AI with our harness, compared with | How often our answer was better |
-|---|---|
-| A bigger AI | **71%** |
-| The same small AI without the harness | **79%** |
-| The same small AI, told to "think step by step and be thorough" | **83%** |
+| How often our answer was better than | Fast, about a minute | Deep, about four minutes |
+|---|---|---|
+| A bigger AI | **48%**, level with it | **71%** |
+| The same small AI without the harness | **75%** | **79%** |
+| The same small AI, told to "think step by step and be thorough" | **54%** | **83%** |
 
-So the harness does more than a good prompt. [See how we tested it](#how-we-tested-it)
+On the questions of the fast test, the small AI alone beat the bigger one only 10% of the time. [See how we tested it](#how-we-tested-it)
+
+## Watch it argue with itself
+
+While it works, you see every side speak up. This is from a real run with the small AI, slightly shortened. The question: a startup offers 20% more pay, but only has money for 14 months. Take the job, or stay?
+
+```text
+ 13s  For the first choice
+      Take the new job if the startup's runway and offer check out in writing.
+ 14s  For the second choice
+      Stay for now: secure the promotion in writing, then decide.
+ 16s  The catch
+      The startup's cash ends at 14 months, so the raise may stop while savings
+      cover only six months.
+ 16s  Checked by code
+      3 calculations, all correct
+ 47s  First draft
+      Stay in your safe job for now, and treat the startup as a yes to revisit later.
+ 55s  Reviewer corrects 1 sentence
+      Sound advice: stay for now. One savings sentence is misleading; fix it.
+ 55s  Done
+```
+
+[Read the full answer](examples/new-job-fast.md)
 
 ## One real question, before and after
 
 A family rents out a flat for 1,500 a month. Now their mortgage costs 280 a month more. **How much should they raise the rent?** Here is one line from each answer in our test:
 
-| The small AI alone | The same small AI with our harness |
+| The small AI alone | The same small AI with our harness, deep mode |
 |---|---|
 | "1,780 restores your position exactly." | "If you pay higher-rate tax, 1,780 still leaves you about 56 a month short." |
 
@@ -159,13 +182,13 @@ npx skills add terencela/sanskrit-harness --skill panini
 
 We asked a small AI and a bigger AI the same 12 everyday questions, such as "My mother fell twice this winter. Should she move in with us?" Then another AI read both answers, without knowing who wrote which, and picked the better one.
 
-**With our harness, the small AI gave the better answer in 71% of the comparisons.** Alone, it managed that in only 29%.
+**In deep mode, the small AI gave the better answer in 71% of the comparisons.** Alone, it managed that in only 29%. We tested the fast mode later on 24 other new questions: it reached 48%, and the small AI alone 10%.
 
 The small AI is Claude Haiku 5.5, the bigger one Claude Sonnet 5.5. To be fair, each pair of answers was judged twice, in a different order. The questions were new: we did not use them to build the harness.
 
-- **Can't I just tell the small AI to think hard?** We tried that too. The harness gave the better answer in 83% of the comparisons.
+- **Can't I just tell the small AI to think hard?** We tried that too. Deep mode gave the better answer in 83% of the comparisons, fast mode in 54%.
 - **Which other AIs did you compare?** The full test also has the results against Claude Opus 5.6, a much larger AI.
-- **How long does it take?** About four minutes, because it really works through your question. The quick answer takes 15 seconds. Use the harness when the answer matters.
+- **How long does it take?** Usually about a minute, and you can watch it think. For big decisions, `--deep` takes about four minutes and thinks harder. The small AI alone answers in about 15 seconds.
 
 [See every question, answer and verdict](bench/README.md)
 
@@ -185,7 +208,8 @@ The four questions are the short version of ten steps. The picture shows all ten
 Needs Node 22 and a signed-in Claude Code. No extra key, no dependencies.
 
 ```sh
-npx -y github:terencela/sanskrit-harness "Your question"          # short answer from the small model, three to four minutes
+npx -y github:terencela/sanskrit-harness "Your question"          # answer in about a minute, you watch it argue
+npx -y github:terencela/sanskrit-harness --deep "Your question"   # thinks about four minutes, for big decisions
 npx -y github:terencela/sanskrit-harness --full "Your question"   # all ten steps with scores
 npx -y github:terencela/sanskrit-harness --model claude-sonnet-5-5 "Your question"   # the same with a bigger model
 npx -y github:terencela/sanskrit-harness --solve "Three jobs take 2, 3 and 4 hours. Ann and Bo have 5 hours each. Ann costs 30 an hour, Bo 20. What is the lowest total cost?"
@@ -202,7 +226,8 @@ npx -y github:terencela/sanskrit-harness --solve "Three jobs take 2, 3 and 4 hou
 | Weights and scores | Model proposes, code normalises, ranks and picks the winner |
 | Stability | Code moves every weight by half and reports what flips |
 | Three views | Model writes them on their own, at the same time |
-| Short answer | Model drafts from all of it, a second call reviews it, a third rewrites it ([brief.js](src/brief.js)) |
+| Fast answer | Model drafts from all of it, a reviewer writes corrected sentences and code swaps them in. Only a wrong recommendation is rewritten ([fast.js](src/fast.js)) |
+| Deep answer | Model drafts from the full ten steps, a second call reviews it, a third rewrites it ([brief.js](src/brief.js)) |
 
 ### It runs real Sanskrit too
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync } from "node:fs";
 import { reason, run, render } from "../src/index.js";
+import { live } from "../src/live.js";
 
 const args = process.argv.slice(2);
 const flag = (n) => {
@@ -32,14 +33,18 @@ const loop = bool("--loop");
 let legacy = bool("--legacy");
 const exact = bool("--solve");
 const full = bool("--full");
+const deep = bool("--deep"); // the slow, thorough version
+const quiet = bool("--quiet");
 const rounds = flag("--rounds");
 const file = flag("--from-json"); // re-run the engine on a saved record, no model call
 const json = bool("--json");
 // Ten steps are the default for Claude. The review loop runs with --loop, --rounds or a local model.
 if (!auto && !panel && !compact && !choices && !loop && rounds === null && backend !== "ollama") legacy = true;
 if (bool("-h") || bool("--help")) {
-  console.log(`sanskrit "question"            ten steps, scored by code (Claude Code login, or API if ANTHROPIC_API_KEY)
-  --full                 show all ten steps instead of the short answer
+  console.log(`sanskrit "question"            answer in about a minute, you watch it argue (Claude Code login, or API if ANTHROPIC_API_KEY)
+  --deep                 takes about four minutes and thinks harder, for big decisions
+  --full                 show all ten steps with scores instead of the short answer
+  --quiet                only the answer, without the live steps
   --loop                 draft, test and revise in rounds (default with --backend ollama)
   --solve                translate the problem into rules, then compute the exact answer (Claude Code login)
   --auto [--profile local|claude|openai] [--review] [--choices ABC]\n  --council or --mini [--choices ABC] (local Qwen3)   --rounds 0..4
@@ -161,7 +166,9 @@ if (file) {
     );
     process.exitCode = result.ok ? 0 : 1;
   } else if (legacy) {
-    out = await reason(q, { backend, model, brief: !full && !json });
+    const brief = !full && !json, screen = brief && !deep && !quiet ? live() : null;
+    try { out = await reason(q, { backend, model, brief, deep, onStep: screen?.step }); screen?.end(); }
+    catch (e) { screen?.end(false); throw e; }
   }
   else {
     const { reason: iterate } = await import("../src/rnf/loop.js");

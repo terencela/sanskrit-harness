@@ -28,9 +28,10 @@ const METHODS = {
   small_plain: async (q) => (await frontier({ model: small, system: "You are a helpful assistant.", user: q, schema: text })).data.answer,
   small_thorough: async (q) => (await frontier({ model: small, system: "You are a helpful assistant. Think the decision through step by step. Be thorough, look at it from several sides and be honest about uncertainty.", user: q, schema: text })).data.answer,
   small_harness: async (q) => (await reason(q, { brief: true, model: small })).markdown,
+  small_fast: async (q) => (await reason(q, { brief: true, deep: false, model: small, effort: process.env.EFFORT ? JSON.parse(process.env.EFFORT) : undefined })).markdown,
 };
-const PAIRS = [["harness", "previous"], ["harness", "plain"], ["harness", "thorough"], ["harness", "bigger"], ["small_plain", "plain"], ["small_harness", "small_plain"], ["small_harness", "small_thorough"], ["small_harness", "small_previous"], ["small_previous", "small_plain"], ["small_previous", "plain"], ["small_harness", "plain"], ["small_harness", "bigger"]];
-const usedModel = { bigger: judge, small_plain: small, small_thorough: small, small_harness: small };
+const PAIRS = [["harness", "previous"], ["harness", "plain"], ["harness", "thorough"], ["harness", "bigger"], ["small_plain", "plain"], ["small_harness", "small_plain"], ["small_harness", "small_thorough"], ["small_harness", "small_previous"], ["small_previous", "small_plain"], ["small_previous", "plain"], ["small_harness", "plain"], ["small_harness", "bigger"], ["small_fast", "plain"], ["small_fast", "small_plain"], ["small_fast", "small_thorough"], ["small_fast", "small_harness"], ["small_fast", "bigger"]];
+const usedModel = { bigger: judge, small_plain: small, small_thorough: small, small_harness: small, small_fast: small };
 const mode = process.argv[2];
 if (mode === "answers") {
   const done = new Set(load("answers.jsonl").map((r) => `${r.case}|${r.method}`));
@@ -39,9 +40,10 @@ if (mode === "answers") {
 }
 if (mode === "judge") {
   const A = load("answers.jsonl"), get = (i, m) => A.find((r) => r.case === i && r.method === m), done = new Set(load("verdicts.jsonl").map((r) => r.id)), jobs = [];
-  for (const r of A) jobs.push({ id: `check|${r.case}|${r.method}`, r });
-  for (let i = 0; i < sets[set].length; i++) for (const [base, other] of PAIRS) for (const swap of [0, 1]) if (get(i, base) && get(i, other)) jobs.push({ id: `pair|${i}|${base === "harness" ? "" : base + "-"}${other}|${swap}`, i, base, other, swap });
-  await pool(jobs.filter((j) => !done.has(j.id)), 9, async (j) => {
+  const only = process.env.BASE; // judge the pairs of one method only
+  if (!only) for (const r of A) jobs.push({ id: `check|${r.case}|${r.method}`, r });
+  for (let i = 0; i < sets[set].length; i++) for (const [base, other] of PAIRS.filter((p) => !only || p[0] === only)) for (const swap of [0, 1]) if (get(i, base) && get(i, other)) jobs.push({ id: `pair|${i}|${base === "harness" ? "" : base + "-"}${other}|${swap}`, i, base, other, swap });
+  await pool(jobs.filter((j) => !done.has(j.id)), 14, async (j) => {
     if (j.r) {
       const v = await frontier({ model: judge, effort: "medium", schema: obj(Object.fromEntries(Object.keys(CHECKS).map((k) => [k, { type: "boolean" }]))), system: "You check an answer against six statements. True only if the answer clearly does it. Ignore length and layout.", user: `Question:\n${j.r.question}\n\nAnswer:\n${j.r.answer}\n\nStatements:\n${Object.entries(CHECKS).map(([k, t]) => `${k}: ${t}`).join("\n")}` });
       appendFileSync(dir + "verdicts.jsonl", JSON.stringify({ id: j.id, case: j.r.case, method: j.r.method, ...v.data }) + "\n");

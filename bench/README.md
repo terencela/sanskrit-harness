@@ -2,7 +2,27 @@
 
 All runs from December 22, 2026, through Claude Code without personal settings. Each question was run once per model and method.
 
-## Can a small model answer like a bigger one?
+## Fast mode: about a minute
+
+Twenty-four new everyday questions (`holdout3` in `flip/cases.js`), written before the fast mode existed. The code was locked before the test (`frozen-3.txt`), and this is the only run on them. Same models and judge as below, every pair judged in both orders, so 48 verdicts per line.
+
+| Who is compared | Wins | Loses |
+|---|---:|---:|
+| Haiku alone, against Sonnet alone | 5 | 43 |
+| **Haiku with the fast harness, against Sonnet alone** | **23** | **25** |
+| Haiku with the fast harness, against Haiku alone | 36 | 12 |
+| Haiku with the fast harness, against Haiku told to think step by step and be thorough | 26 | 22 |
+
+| Method | Mean length | Mean time | Median time |
+|---|---:|---:|---:|
+| Haiku alone | 385 words | 14 s | 12 s |
+| Haiku told to be thorough | 572 words | 21 s | 21 s |
+| Haiku with the fast harness | 619 words | 68 s | 62 s |
+| Sonnet alone | 427 words | 15 s | 16 s |
+
+Nine questions ran at the same time. The slowest took 127 s. The settings were chosen on the 36 older questions, where the first fast version won only 2 of 24 against Sonnet and the last one 24 of 48. The lead over the "be thorough" prompt is small and could be chance.
+
+## Can a small model answer like a bigger one? (deep mode)
 
 Twelve new everyday dilemmas from life and business. Claude Haiku 5.5 is the small model, Claude Sonnet 5.5 the bigger one. Claude Opus 5.6 compares the answers in pairs, in both orders, without knowing who wrote which. That makes 24 rounds per line.
 
@@ -84,7 +104,7 @@ Same 12 unseen questions, same harness version as above, run with Claude Haiku 5
 
 Haiku with the harness failed on one of the 12 questions, so those rows have 22 verdicts. Opus 5.6 was also the judge.
 
-Later versions were tried on the practice questions only: `v4-` (Sonnet), `h5-`, `h6-` and `h7-` (Haiku). `v4-` lost 4 to 18 against the version before it. `h7-` is the version in the code now, tested at the top of this page.
+Later versions were tried on the practice questions only: `v4-` (Sonnet), `h5-`, `h6-` and `h7-` (Haiku). `v4-` lost 4 to 18 against the version before it. `h7-` is the deep mode in the code now, tested near the top of this page.
 
 Questions: [`flip/cases.js`](flip/cases.js). Answers and verdicts: [`decisions/`](decisions/).
 
