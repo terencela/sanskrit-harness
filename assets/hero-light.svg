@@ -1,31 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-label="A lease with three clauses about notice. The general rule says 3 months, the special rule says 1 month, an addendum changes it to 2 months. The answer is 2 months.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Left, Sanskrit grammar: giri plus īśa. The general rule says i becomes y, the special rule says i and ī merge into ī. The special rule wins: girīśa. Right, a question for AI: rewrite, refactor or leave it. Four scored options, refactor step by step wins.">
 <style>
-text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;fill:#1B1A17}
-.m{fill:#6B675E}.a{fill:#B4501E}.s{stroke:#B4501E;stroke-width:3;fill:none}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,"Noto Sans",Helvetica,Arial,sans-serif;fill:#1B1A17}
+.m{fill:#6B675E}.a{fill:#B4501E}
+.k1,.k2,.k3,.k4,.k5,.k6{transform-box:fill-box}
 @media (prefers-reduced-motion:no-preference){
-.r0,.r1,.r2,.ans{animation:in 9s cubic-bezier(.2,.8,.2,1) infinite both}
-.r1{animation-name:in1}.r2{animation-name:in2}.ans{animation-name:in4}
-.strike{stroke-dasharray:600;animation:draw 9s ease-out infinite both}
-.link{stroke-dasharray:160;animation:link 9s ease-out infinite both}
-.lose{animation:lose 9s ease-out infinite both}
+.k1,.k2,.k3,.k4,.k5,.k6{animation:k1 10s cubic-bezier(.2,.8,.2,1) infinite both}
+.k2{animation-name:k2}.k3{animation-name:k3}.k4{animation-name:k4}.k5{animation-name:k5}.k6{animation-name:k6}
+.strike{stroke-dasharray:240;animation:st 10s ease-out infinite both}.grow{transform-box:fill-box;transform-origin:left;animation:gr 10s cubic-bezier(.2,.8,.2,1) infinite both}
 }
-@keyframes in{0%{opacity:0;transform:translateY(14px)}5%,96%{opacity:1;transform:none}100%{opacity:0}}
-@keyframes in1{0%,7%{opacity:0;transform:translateY(14px)}12%,96%{opacity:1;transform:none}100%{opacity:0}}
-@keyframes in2{0%,14%{opacity:0;transform:translateY(14px)}19%,96%{opacity:1;transform:none}100%{opacity:0}}
-@keyframes in4{0%,35%{opacity:0;transform:translateY(14px)}41%,96%{opacity:1;transform:none}100%{opacity:0}}
-@keyframes draw{0%,26%{stroke-dashoffset:600;opacity:1}32%,96%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-@keyframes link{0%,21%{stroke-dashoffset:160;opacity:1}27%,96%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-@keyframes lose{0%,26%{opacity:1}32%,100%{opacity:.55}}
+@keyframes k1{0%,1%{opacity:0;transform:translateY(12px)}5%,97%{opacity:1;transform:none}100%{opacity:0}}@keyframes k2{0%,6%{opacity:0;transform:translateY(12px)}10%,97%{opacity:1;transform:none}100%{opacity:0}}@keyframes k3{0%,16%{opacity:0;transform:translateY(12px)}21%,97%{opacity:1;transform:none}100%{opacity:0}}@keyframes k4{0%,22%{opacity:0;transform:translateY(12px)}27%,97%{opacity:1;transform:none}100%{opacity:0}}@keyframes k5{0%,27%{opacity:0;transform:translateY(12px)}32%,97%{opacity:1;transform:none}100%{opacity:0}}@keyframes k6{0%,42%{opacity:0;transform:translateY(12px)}47%,97%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes st{0%,12%{stroke-dashoffset:240;opacity:1}16%,97%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes gr{0%,30%{transform:scaleX(0)}42%,100%{transform:none}}
 </style>
-<rect width="1200" height="620" rx="24" fill="#FBFAF7"/>
-<text x="60" y="88" font-size="40" font-weight="650" letter-spacing="-.8">How much notice do I have to give?</text>
-<g class="r0"><g class="lose"><rect x="60" y="132" width="1080" height="88" rx="14" fill="#FFFFFF" stroke="#DEDAD0" stroke-width="1.5"/>
-<text class="m" x="90" y="185" font-size="25">4.1</text><text x="176" y="185" font-size="27">Either side may end the lease with 3 months’ notice.</text><text class="m" x="1110" y="185" font-size="23" text-anchor="end">General rule</text></g></g>
-<g class="r1"><g><rect x="60" y="242" width="1080" height="88" rx="14" fill="#FFFFFF" stroke="#DEDAD0" stroke-width="1.5"/>
-<text class="m" x="90" y="295" font-size="25">9.3</text><text x="176" y="295" font-size="27">For furnished flats the notice period is 1 month.</text><text class="m" x="1110" y="295" font-size="23" text-anchor="end">Special rule</text></g></g>
-<g class="r2"><g><rect x="60" y="352" width="1080" height="88" rx="14" fill="#FFFFFF" stroke="#DEDAD0" stroke-width="1.5"/>
-<text class="m" x="90" y="405" font-size="25">A1.1</text><text x="176" y="405" font-size="27">In clause 9.3, “1 month” is replaced by “2 months”.</text><text class="m" x="1110" y="405" font-size="23" text-anchor="end">Changes 9.3</text></g></g>
-<path class="s strike" d="M176 176H774"/>
-<path class="s link" d="M60 396H40V286H60"/>
-<g class="ans"><text class="a" x="60" y="538" font-size="76" font-weight="700" letter-spacing="-2">2 months</text>
-<text x="420" y="510" font-size="27">Clause 9.3, as changed by Addendum 1.</text><text class="m" x="420" y="548" font-size="25">It beats 4.1, because special terms prevail over general terms.</text></g></svg>
+<rect width="1200" height="600" rx="24" fill="#FBFAF7"/><path d="M600 60V540" stroke="#DEDAD0" stroke-width="1.5"/>
+<text class="m" x="60" y="86" font-size="25">Sanskrit grammar, 2,400 years ago</text>
+<text class="k1" x="60" y="158" font-size="54" font-weight="650" letter-spacing="-1">giri + īśa</text>
+<g class="k2"><text x="60" y="246" font-size="28">i becomes y</text><text class="m" x="548" y="246" font-size="23" text-anchor="end">general rule</text>
+<path d="M60 278H548" stroke="#DEDAD0" stroke-width="1.5"/>
+<text x="60" y="326" font-size="28">i and ī become one ī</text><text class="m" x="548" y="326" font-size="23" text-anchor="end">special rule</text></g>
+<path class="strike" d="M56 237H214" stroke="#B4501E" stroke-width="3"/>
+<g class="k3"><text class="a" x="58" y="466" font-size="80" font-weight="700" letter-spacing="-2">girīśa</text><text class="m" x="60" y="520" font-size="25">The special rule wins.</text></g>
+<text class="m" x="652" y="86" font-size="25">Your question, today</text>
+<text class="k4" x="652" y="152" font-size="37" font-weight="650" letter-spacing="-.8">Rewrite, refactor or leave it?</text><g class="k5">
+<text x="652" y="220" font-size="23">Refactor step by step</text><rect class="grow" x="910" y="202" width="180" height="20" rx="4" fill="#B4501E"/><text class="m" x="1140" y="220" font-size="23" text-anchor="end">0.81</text>
+<text x="652" y="268" font-size="23">Fix only the outages</text><rect class="grow" x="910" y="250" width="176" height="20" rx="4" fill="#D9D3C5"/><text class="m" x="1140" y="268" font-size="23" text-anchor="end">0.79</text>
+<text x="652" y="316" font-size="23">Leave it as is</text><rect class="grow" x="910" y="298" width="129" height="20" rx="4" fill="#D9D3C5"/><text class="m" x="1140" y="316" font-size="23" text-anchor="end">0.58</text>
+<text x="652" y="364" font-size="23">Rewrite from scratch</text><rect class="grow" x="910" y="346" width="67" height="20" rx="4" fill="#D9D3C5"/><text class="m" x="1140" y="364" font-size="23" text-anchor="end">0.30</text>
+</g><g class="k6"><text class="a" x="650" y="456" font-size="46" font-weight="700" letter-spacing="-1.2">Refactor step by step</text><text class="m" x="652" y="520" font-size="25">Claude fills the steps. Code picks the winner.</text></g></svg>

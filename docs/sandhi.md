@@ -11,4 +11,4 @@ Run `npm run auto -- --json "sandhi: giri + īśa"`. The last i and first ī bel
 
 The carried condition is an example of anuvṛtti. The program represents it by sharing the afterA condition. The trace exposes which applicable rules were blocked. This is a restricted teaching model of regular vowel junctions. It assumes continuous pronunciation and no special lexical, morphological or Vedic exceptions. Left e/o/ai/au, consonants, visarga and pragṛhya detection are outside scope. Inputs use lowercase IAST. A successful transformation says nothing about whether the supplied words form a meaningful expression.
 
-Study references: [vowel rules and inherited conditions](https://www.learnsanskrit.org/panini/vowel/), [worked overview](https://www.learnsanskrit.org/static/pdf/vyakarana.pdf#page=56). Run `node compare-sandhi.js` with local Gemma to repeat the development examples.
+Study references: [vowel rules and inherited conditions](https://www.learnsanskrit.org/panini/vowel/), [worked overview](https://www.learnsanskrit.org/static/pdf/vyakarana.pdf#page=56). Run `node bench/lab/compare-sandhi.js` with local Gemma to repeat the development examples.

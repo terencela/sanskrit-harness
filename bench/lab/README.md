@@ -1,6 +1,6 @@
 # Lab notes
 
-Earlier experiments with the reasoning loop, small local models and Sanskrit vowel rules. Run every command from the repository root.
+Earlier experiments with the reasoning loop, small local models and Sanskrit vowel rules. Run every command from the repository root. The ten steps are now the default for Claude. The review loop described below runs with `--loop` or with a local model. On December 22, 2026, Claude Sonnet 5.5 declined the loop's draft prompt, so use it with local models for now.
 
 ## Policy extraction experiment
 
