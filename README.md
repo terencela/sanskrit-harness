@@ -1,10 +1,14 @@
 <h1 align="center">Sanskrit Harness</h1>
 
-<h3 align="center">Makes a small AI answer better than a bigger one.</h3>
+<p align="center">A free add-on that makes a small AI check its own answer before you get it.</p>
 
-<p align="center">Small AIs are cheap, and many run for free on your own laptop. But they often answer too fast and miss what matters.<br>This harness fixes that. We tested it: 12 questions, each judged twice, so 24 rounds against a bigger AI.<br>The small AI alone won <b>7</b>. With the harness it won <b>17</b>.</p>
+<h3 align="center">We made a small AI argue with itself, like scholars in ancient India did.<br>Then it beat a bigger AI.</h3>
 
-<p align="center"><a href="#try-it"><b>Try it for free</b></a> · <a href="#what-is-a-harness">How it works</a> · <a href="#why-sanskrit">Why Sanskrit</a> · <a href="#how-we-tested-it">The test</a></p>
+<p align="center">A small AI is cheap, but it often says the first thing that comes to mind.<br>With our add-on, it hears both sides and looks for the catch before it answers.</p>
+
+<p align="center">We gave it and a bigger AI the same 12 everyday questions. A judge compared their answers twice per question, without knowing who wrote which.<br>Alone, the small AI won <b>7 of 24</b> times. With our add-on, it won <b>17 of 24</b>.</p>
+
+<p align="center"><a href="#try-it"><b>Try it with one command</b></a> · <a href="#what-is-a-harness">How it works</a> · <a href="#why-sanskrit">Why Sanskrit</a> · <a href="#how-we-tested-it">The test</a></p>
 
 <p align="center">
   <picture>
@@ -15,9 +19,21 @@
   </picture>
 </p>
 
+## One real question, before and after
+
+A family rents out a flat for 1,500 a month. Now their mortgage costs 280 a month more. **How much should they raise the rent?** Here is one line from each answer in our test:
+
+| The small AI alone | The same small AI with our harness |
+|---|---|
+| "1,780 restores your position exactly." | "If you pay higher-rate tax, 1,780 still leaves you about 56 a month short." |
+
+1,500 plus 280 is 1,780, so the quick answer looks right. But the family pays tax on the extra rent. The small AI alone did mention tax further down, but it never put it into its number. With the harness, it did the sum.
+
+[Read both answers in full](examples/rent-before-and-after.md)
+
 ## What is a harness?
 
-A harness is a program that wraps around an AI and guides it step by step. The AI stays the same, but it can't skip the hard parts anymore. Ours has five parts. Most of them come from the way Sanskrit scholars in ancient India worked through hard questions.
+Small AIs are cheap, and many run for free on your own laptop. But they often answer too fast and miss what matters. A harness is the add-on that fixes this: a program that wraps around an AI and guides it step by step. The AI stays the same, but it can't skip the hard parts anymore. Ours has five parts. Most of them come from the way Sanskrit scholars in ancient India worked through hard questions.
 
 Here you see all five at work on one question. The orange words show which old method a part comes from:
 
