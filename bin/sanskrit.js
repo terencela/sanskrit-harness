@@ -29,11 +29,13 @@ const panel = bool("--council");
 const choices = flag("--choices");
 const compact = bool("--mini");
 const legacy = bool("--legacy");
+const exact = bool("--solve");
 const rounds = flag("--rounds");
 const file = flag("--from-json"); // re-run the engine on a saved record, no model call
 const json = bool("--json");
 if (bool("-h") || bool("--help")) {
   console.log(`sanskrit "question"            run the 10-step harness (default: Claude Code login, or API if ANTHROPIC_API_KEY)
+  --solve                translate the problem into rules, then compute the exact answer (Claude Code login)
   --auto [--profile local|claude|openai] [--review] [--choices ABC]\n  --council or --mini [--choices ABC] (local Qwen3)   --legacy   --rounds 0..4
   --backend claude|api|ollama   --model <id>   --json (full record + computed result)
   --from-json file.json  re-check and re-render a saved record, no model call
@@ -68,6 +70,21 @@ if (file) {
   if (!q) {
     console.error("no question");
     process.exit(2);
+  }
+  if (exact) {
+    const { solveProblem } = await import("../src/solve/index.js");
+    const { frontier } = await import("../src/frontier.js");
+    const r = await solveProblem(q, { call: (x) => frontier({ model: explicitModel ?? "claude-sonnet-5-5", ...x }) });
+    if (json) console.log(JSON.stringify(r, null, 2));
+    else if (r.answer === null) console.log("This problem could not be turned into exact rules.");
+    else {
+      const names = r.ir.variables.map((v) => `- ${v.meaning || v.name}: ${r.result.example?.[v.name]}`).join("\n");
+      console.log(`Answer: ${r.answer}`);
+      if (names) console.log(`One solution:\n${names}`);
+      console.log(`Rules used:\n${r.ir.constraints.map((c) => `- ${c.text}`).join("\n") || "- none"}`);
+      console.log(r.verdict === "unverified" ? "Check this one: the readings of the problem did not agree." : `Two independent readings gave the same answer${r.verdict === "reconciled" ? " after a repair" : ""}.`);
+    }
+    process.exit(["agreed", "reconciled"].includes(r.verdict) ? 0 : 1);
   }
   if (auto) {
     if (panel || compact || legacy) throw Error("Choose one mode");

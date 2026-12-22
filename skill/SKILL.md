@@ -5,7 +5,7 @@ description: Pāṇini-inspired 10-step structured reasoning for decisions with 
 
 # Sanskrit harness
 
-Run: `node ~/Documents/sanskrit-harness/bin/sanskrit.js "<the decision, with all facts the user gave>"`
+Run: `npx -y github:terencela/sanskrit-harness "<the decision, with all facts the user gave>"`
 (add `--json` for the full record; `--from-json file` re-checks a saved record without a model call).
 
 Then show the user: the answer, chosen option, confidence, and the "what would change the conclusion" list. Quote the low-confidence reason when confidence is Low or Medium.

@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { compile } from "./src/policy.js";
+import { compile } from "../../src/policy.js";
 
 const provider = process.argv[2];
 const model = { codex: "gpt-6.2-sol", claude: "claude-sonnet-5-5" }[provider];

@@ -1,22 +1,22 @@
 {
   "name": "sanskrit-harness",
   "version": "0.1.0",
-  "description": "P\u0101\u1e47ini-inspired 10-step structured reasoning harness: the model fills the steps, code runs the decision rule.",
+  "description": "Ask Claude which clause wins. A skill for contracts and an exact solver for hard planning questions.",
   "type": "module",
   "bin": {
     "sanskrit": "bin/sanskrit.js"
   },
   "scripts": {
     "demo": "node examples/demo.js",
-    "benchmark": "node benchmark.js",
+    "benchmark": "node bench/lab/benchmark.js",
     "test": "node --test",
     "council": "node bin/sanskrit.js --council",
-    "benchmark:council":"SANSKRIT_BACKEND=ollama SANSKRIT_MODEL=qwen3:1.7b node benchmark.js --council",
-    "auto":"node bin/sanskrit.js --auto",
-    "compare":"node compare.js",
+    "benchmark:council": "SANSKRIT_BACKEND=ollama SANSKRIT_MODEL=qwen3:1.7b node bench/lab/benchmark.js --council",
+    "auto": "node bin/sanskrit.js --auto",
+    "compare": "node bench/lab/compare.js",
     "mini": "node bin/sanskrit.js --mini",
     "mini:full": "node bin/sanskrit.js --backend ollama --model qwen3:1.7b --rounds 1",
-    "benchmark:mini": "SANSKRIT_BACKEND=ollama SANSKRIT_MODEL=qwen3:1.7b node benchmark.js"
+    "benchmark:mini": "SANSKRIT_BACKEND=ollama SANSKRIT_MODEL=qwen3:1.7b node bench/lab/benchmark.js"
   },
   "license": "MIT"
 }

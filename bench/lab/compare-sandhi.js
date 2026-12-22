@@ -1,5 +1,5 @@
-import {callModel} from "./src/model.js";
-import {route} from "./src/route.js";
+import {callModel} from "../../src/model.js";
+import {route} from "../../src/route.js";
 
 const pairs=[
  ["mahā","ṛṣi","maharṣi"],["deva","indra","devendra"],["mahā","utsava","mahotsava"],

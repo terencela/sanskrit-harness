@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
-import { compile } from "./src/policy.js";
+import { compile } from "../../src/policy.js";
 const seen = new Set(Array.from({ length: 64 }, (_, i) => (37 * i + 13) % 256));
-for (const line of readFileSync("docs/policy-results.jsonl", "utf8")
+for (const line of readFileSync(new URL("./results/policy-results.jsonl", import.meta.url), "utf8")
   .trim()
   .split("\n")) {
   const run = JSON.parse(line);

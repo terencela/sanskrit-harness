@@ -1,5 +1,5 @@
 // Synthetic library eligibility rules. Shared scope, specific exceptions, missing evidence.
-import { resolve } from "./src/rules.js";
+import { resolve } from "../../src/rules.js";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";

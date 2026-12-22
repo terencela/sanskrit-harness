@@ -1,93 +1,94 @@
-## Policy extraction experiment
+<h1 align="center">Which clause wins?</h1>
 
-Three synthetic policies, 64 rows per policy, one batch per model and condition. GPT-6.2 Sol scored 192/192 throughout. Sonnet 5.5 scored 191 direct and 192 with tools permitted, plain tables or explicit scope inheritance. Tool availability does not establish tool use. Both table variants reproduced all 192 unseen rows of the third policy for both models. No incremental accuracy from the scope prompt. Rows within each policy share rules. This evaluates the policy module only.
+<p align="center"><b>Give Claude a contract. Get the rule that counts.</b><br>A Claude skill built on a 2,400-year-old idea from Sanskrit grammar.</p>
 
-Run `node policy-eval.js codex` or replace codex with claude. Repeat with --tools, --transfer and both flags. See [observations](docs/policy-results.jsonl). Run `node policy-replay.js` offline against saved tables.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+    <img src="assets/hero-light.svg" alt="A lease has three clauses about notice. The general rule says 3 months, the special rule says 1 month, and an addendum changes that to 2 months. Answer: 2 months, clause 9.3 as changed by Addendum 1." width="860">
+  </picture>
+</p>
 
-## Frontier comparison (2026-12-22)
+Contracts say one thing on page 2, another on page 9, and change both in the addendum. `/panini` finds every clause on your question, works out which one wins, and shows you why.
 
-Actual subscription-backed Codex GPT-6.2 Sol and Claude Sonnet 5.5, fresh read-only sessions, no requested tools, same questions and JSON response shape. Two 12-question sets, one previous challenge and one newly authored. Three single-call prompt arms: direct, ordinary self-check and Pāṇini/Nyāya-inspired checks.
-
-| Model | Direct | Generic review | Pāṇini-inspired |
-|---|---:|---:|---:|
-| GPT-6.2 Sol | 24/24 | 24/24 | 24/24 |
-| Claude Sonnet 5.5 | 23/24 | 24/24 | 24/24 |
-
-A separate handcrafted library policy resolved all 48 combinations by code, and each frontier model answered all 10 sampled cases correctly. Includes inherited scope, explicit exceptions and unknown status. The policy was manually encoded for the rule engine. This experiment is not an end-to-end evaluation of automatic routing or proof compilation. The prompt ablation did not show improvement over ordinary self-check. Tasks have a ceiling effect and results are single runs. No demonstrated frontier advantage. Prior improvements over local Gemma and Sanskrit word transformations remain separate results.
-
-Reproduce with node frontier-eval.js development codex (or holdout, claude) and node rule-eval.js. Requires authenticated CLI subscriptions. Raw results: docs/frontier-dec22.jsonl. Sources: https://www.learnsanskrit.org/panini/structure/ and https://plato.stanford.edu/entries/early-modern-india/.
-
-## Sanskrit vowel lab
-
-Run `npm run auto -- --json "sandhi: giri + īśa"`. [Four rules and limits](docs/sandhi.md). [December 22 rerun](docs/dec22.jsonl). 32 tests passed. Remaining work includes morphological context and lexical exceptions.
-
-## Automatic routing
-
-Run `npm run auto -- --json "Your question"`. Default local pair Qwen3 1.7B and Gemma4 latest. Add --review to force review of model answers. Recognized English price choices (--choices ABC) use integer rules first. Remaining choice tasks always escalate. Free text escalates on missing evidence, uncertainty or selected domain keywords. These checks cannot establish factual accuracy. The final answer is advisory.
-
-Explicit --profile claude uses ANTHROPIC_API_KEY for Haiku 5.5 and Sonnet 5.5. --profile openai uses OPENAI_API_KEY for GPT-6 Luna and GPT-6.2 Sol. Both send input to paid APIs. Only simulated routing tested for these providers.
-
-Run `npm run compare` and `npm run compare -- --challenge`. First run 12 vs 10, new cases 8 vs 7. Raw results in docs/route-first.jsonl and docs/route-challenge.jsonl. One run each, unequal model calls. New-case gain entirely from exact price logic. Errors on time, implication and relative/absolute rates remain. Historical three-vote scores predate the price shortcut.
-
-The shared resolver uses explicit exceptions to block defaults. See src/rules.js for regular Sanskrit vowel joins restricted to a/i/u families, based on [6.1.77, 6.1.87 and 6.1.101](https://www.learnsanskrit.org/static/pdf/vyakarana.pdf#page=56). Applying this to offers is a modern analogy. No external runtime dependency.
-
-## Qwen3 1.7B local evaluation
-Run `npm run mini -- "Your question"` for blind second assessment, quote matching, review and bounded repair (90 seconds). Use `npm run mini -- --choices ABC "A ... B ... C ..."` for three independent contexts and majority voting. A split three ways returns unresolved. Add --json to inspect votes or review. Same model throughout, correlated errors possible.
-
-`npm run benchmark:mini` compares one constrained letter to three constrained votes. See [paired observations](docs/qwen-paired.jsonl). 9/12 direct versus 10/12 majority, median 194.5 versus 546.5 ms. One extra correct choice on discretion. Both missed logic case 0 and price case 7. Small development set, unequal compute. No evidence yet on free writing quality, clinical outcomes or frontier comparisons.
-
-# Sanskrit harness
-
-Use Node 22.12+ or 24. No package install required.
-
-    npm run demo
-    npm test
-    node bin/sanskrit.js --backend ollama "Which confirmed fare is under 50? A costs 40 plus 3. B costs 30 plus unknown fees."
-    SANSKRIT_BACKEND=ollama npm run benchmark
-
-The demo replays synthetic model outputs. It injects a wrong sum and checks recovery. Ollama requires a running local server and gemma4:latest or set SANSKRIT_MODEL. For Claude Code use the existing login and omit --backend. Use --backend api for Anthropic API. For saved JSON, --from-json recomputes scoring only. Use --json to inspect the record, review, unresolved questions and usage.
-
-The CLI runs draft, constraint filtering, scoring, critique and up to four revisions. Set --rounds 0 to review once. Revisions preserve the initial hard constraints, success criteria and weights. Unknown hard checks exclude a candidate. Exit 1 means incomplete review or error. Verified means internal review passed. Sources and outcomes require external validation. Model judgments supply the inputs, including criterion scores. Confidence is qualitative. Programmatic entry point is src/rnf/loop.js.
-
-The benchmark alternates direct and reviewed answers on twelve synthetic questions. It expects a single final letter on the last line. Compare answerCorrect separately from correct (requires review success), calls and elapsed ms. Null cost means unavailable. These cases cover study interpretation and message selection. Assess original messages separately with blinded human raters for accuracy, empathy, consent and actionable next steps. Use held-out tasks and equal budgets before claiming a competitive advantage.
-
-## Original version (--legacy)
-
-
-
-A Pāṇini-inspired reasoning layer for decisions. Clarity in structure, clarity in thought.
-
-![method](docs/method.png)
-
-The model fills the 10 steps. **Code runs the decision rule**, so the answer cannot be talked into the result.
-
-| Step | Who does it |
-|---|---|
-| 1 Goal, 2 Facts vs assumptions, 3 Structure, 4 Unknowns, 5 Options, 7 Tests | model, into a strict JSON schema (`src/schema.js`) |
-| 6 Decision rule | model gives criteria, weights and a 0..1 score per option and criterion with its basis; code normalises weights to 1 and computes utilities |
-| 8 Choice + confidence | code: argmax utility; confidence = best utility minus penalties for a thin margin, high-impact unknowns and weight fragility |
-| 9 What would change it | model's flip conditions, plus code re-runs the choice with each weight ±50% and lists the weights that flip the winner |
-| 10 Final answer | model; code warns when it names a different winner than the rule |
-
-Checks that reject a record (one automatic retry with the errors fed back): fewer than 3 options, an option missing a criterion score, a statement listed as both fact and assumption, no flip conditions, malformed shape.
-
-## Use
+## Install
 
 ```sh
-node bin/sanskrit.js --legacy "Which route should I take ..."      # Claude Code login, no key needed
-ANTHROPIC_API_KEY=... node bin/sanskrit.js --legacy --backend api "..."
-node bin/sanskrit.js --legacy --json "..." > run.json
-node bin/sanskrit.js --from-json run.json                  # re-check and re-render, no model call
+npx skills add terencela/sanskrit-harness --skill panini
+```
+
+Then open Claude Code in the folder with your document and ask:
+
+```
+/panini How much notice do I have to give? The lease is in lease.md
+```
+
+## Four honest answers
+
+Real answers from the [sample lease](examples/lease.md) in this repo, shortened.
+
+| You ask | You get | |
+|---|---|---|
+| How much notice do I have to give? | **2 months.** Clause 9.3, as changed by the addendum. It beats the 3 months in 4.1. | Settled |
+| The chair repair costs 180. What do I pay? | **The lease gives two answers.** 8.1 says up to 100, 8.2 says up to 200. Neither outranks the other. | Clash |
+| Can the landlord raise the rent next year? | **The lease doesn't say.** No clause allows an increase, and none forbids it. | Not stated |
+| Tell my landlord I'll transfer the 3,700 deposit. | **The deposit is 2,500.** The addendum changed it. Here is your sentence with the right amount. | Wrong premise |
+
+When two clauses clash, it also writes the question to send to the other side.
+
+## Use it for
+
+- Leases, job contracts and insurance terms
+- Tenders with special conditions and addenda
+- Company policies with exceptions
+- Terms of service, before you agree to them
+
+It helps you read. For a decision with legal weight, take the clauses it found to a lawyer.
+
+## Why Pāṇini
+
+Around 2,400 years ago, Pāṇini described Sanskrit in almost 4,000 short rules. Rules collide, so he also wrote rules about rules: what happens when two of them apply at once. Scholars after him worked out the rest, such as an exception beating the general rule.
+
+A contract works the same way. The skill reads it in that order:
+
+```mermaid
+flowchart LR
+    A[Find the rules<br/>about rules] --> B[Collect every<br/>clause that applies]
+    B --> C[Apply amendments<br/>and withdrawals]
+    C --> D[Pick the winner]
+    D --> E[Check the question<br/>itself]
+```
+
+The whole skill is [one page of text](skills/panini/SKILL.md). Read it before you install it.
+
+## Also in here: exact answers for planning puzzles
+
+Rosters, schedules, budgets with conditions. Claude turns your problem into rules, twice and independently. Code then tries every combination and returns the best one.
+
+```sh
+npx -y github:terencela/sanskrit-harness --solve "Three jobs take 2, 3 and 4 hours. Ann and Bo have 5 hours each. Ann costs 30 an hour, Bo 20. What is the lowest total cost?"
+```
+
+It needs Node 22 and a signed-in Claude Code. If the two readings disagree, it repairs them or tells you to check.
+
+## Tested
+
+| Test | Result |
+|---|---|
+| Long tenders with clashes, gaps and wrong assumptions | 84 of 84 questions right, with Haiku 5.5, Sonnet 5.5 and Opus 5.6 |
+| Planning puzzles with the exact solver | 29 of 30 right, same three models |
+
+The documents are synthetic, so every answer has a known key. [Method, raw results and the comparison with plain Claude Code](bench/README.md).
+
+## Contributing
+
+Found a document it reads wrong? Open an issue with the clauses and the answer you expected. Remove names first.
+
+```sh
 npm test
 ```
 
-Model: `SANSKRIT_MODEL` or `--model` (default `claude-sonnet-5-5`). No dependencies.
-Claude Code skill: `skill/SKILL.md`, linked at `~/.claude/skills/sanskrit`.
-A real run is in `examples/travel.md` (confidence 0.39 Low, because the winner leads by 0.02 and four unknowns are high impact. The infographic's 0.72 was an illustration).
+## License
 
-## Local mini model
-With Ollama running, install once with `ollama pull qwen3:1.7b`. Use `npm run mini -- "Your question"` for compact review or use npm run mini:full for the original weighted engine. Use `npm run benchmark:mini` for the separate three-vote choice benchmark.
-
-## Optional decision council
-Adapted from the local Claude council skill. Run `npm run council -- "Question"` for advisory synthesis or `npm run council -- --choices ABC "Question"` for label voting. Architect goes first. Skeptic, Pragmatist and Critic receive only the question in separate local Qwen calls. Two matching external votes decide. Three different external votes abstain. Free text is unverified advice.
-`npm run benchmark:council` scored 9/12 on the same development set (docs/qwen-council.jsonl). Three-vote baseline scored 10/12. Keep optional.
+MIT. See [LICENSE](LICENSE).

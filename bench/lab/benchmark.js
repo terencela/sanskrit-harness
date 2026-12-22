@@ -1,7 +1,7 @@
-import { council } from "./src/council.js";
-import { choose, choiceSchema } from "./src/mini.js";
-import { reason } from "./src/rnf/loop.js";
-import { callModel, callPlain } from "./src/model.js";
+import { council } from "../../src/council.js";
+import { choose, choiceSchema } from "../../src/mini.js";
+import { reason } from "../../src/rnf/loop.js";
+import { callModel, callPlain } from "../../src/model.js";
 
 import {cases} from "./cases.js";
 const backend = process.env.SANSKRIT_BACKEND || "claude";

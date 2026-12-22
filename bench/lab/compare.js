@@ -1,8 +1,8 @@
 import { challenge } from "./challenge.js";
 import { cases } from "./cases.js";
-import { route } from "./src/route.js";
-import { callModel } from "./src/model.js";
-import { choiceSchema } from "./src/mini.js";
+import { route } from "../../src/route.js";
+import { callModel } from "../../src/model.js";
+import { choiceSchema } from "../../src/mini.js";
 for (const [i, [domain, text, key]] of (process.argv.includes("--challenge")
   ? challenge
   : cases
