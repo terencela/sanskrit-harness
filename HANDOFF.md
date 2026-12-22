@@ -1,3 +1,22 @@
+## Exact solver and hard benchmark (2026-12-22)
+
+New: `src/solve/` (typed problem language, safe expression parser, exhaustive solver, two independent readings that must agree, up to three repair rounds), `src/frontier.js` (isolated Claude Code and Codex calls without personal settings), `bench/hard/` (seeded generators in five families; keys come from separate brute force, not from `src/solve`).
+
+Claude only, 10 fresh large tasks (seed 3, level 2, effort high), one run each. Agent = Claude Code allowed to write and run code.
+
+| Model | Alone | Claude Code agent | Ours |
+|---|---:|---:|---:|
+| Haiku 5.5 | 9/10, 211 s, $0.018 | 10/10, 18 s, $0.005 | 9/10, 35 s, $0.012 |
+| Sonnet 5.5 | 10/10, 57 s, $0.059 | 10/10, 14 s, $0.054 | 10/10, 45 s, $0.117 |
+| Opus 5.6 | 10/10, 22 s, $0.071 | 10/10, 13 s, $0.085 | 10/10, 40 s, $0.166 |
+
+Median time, mean list-price cost. **No advantage over Claude Code: equal or lower accuracy, slower, dearer.** The tasks are at ceiling for the larger models. Our one miss (portfolio-L2-3-2) was marked "agreed": both readings came from the same model and gave the same wrong answer, so agreement is not proof.
+
+`bench/hard/pilot.jsonl` also holds GPT-6.2 Sol rows (seed 1, smaller tasks). Do not quote them: reasoning effort was not fixed and one task hit the usage limit. The adapter now sets effort high; no GPT rerun yet. Codex uses Terence's ChatGPT quota; he asked for Claude only.
+
+Run: `node bench/hard/run.js --seed 3 --n 2 --level 2 --models claude-haiku-5-5 --out file.jsonl`, then `node bench/hard/report.js file.jsonl`.
+Next: test tasks where code alone does not help (long contracts and tenders with conflicting clauses, missing information, wrong premises), and score silent errors.
+
 ## Policy extraction experiment
 
 Three synthetic policies, 64 rows per policy, one batch per model and condition. GPT-6.2 Sol scored 192/192 throughout. Sonnet 5.5 scored 191 direct and 192 with tools permitted, plain tables or explicit scope inheritance. Tool availability does not establish tool use. Both table variants reproduced all 192 unseen rows of the third policy for both models. No incremental accuracy from the scope prompt. Rows within each policy share rules. This evaluates the policy module only.
