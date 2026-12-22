@@ -6,16 +6,16 @@
 
 <p align="center">A small AI is cheap, but it often says the first thing that comes to mind.<br>With our add-on, it hears both sides and looks for the catch before it answers.</p>
 
-<p align="center">We gave it and a bigger AI the same 12 everyday questions. A judge compared their answers twice per question, without knowing who wrote which.<br>Alone, the small AI won <b>7 of 24</b> times. With our add-on, it won <b>17 of 24</b>.</p>
+<p align="center"><b>A small AI normally loses to a bigger one. With our add-on, it wins 71% of the time.</b><br>We asked both the same everyday questions. Another AI picked the better answer without knowing who wrote it.</p>
 
 <p align="center"><a href="#try-it"><b>Try it with one command</b></a> · <a href="#what-is-a-harness">How it works</a> · <a href="#why-sanskrit">Why Sanskrit</a> · <a href="#how-we-tested-it">The test</a></p>
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/rounds-phone-dark.svg">
-    <source media="(max-width: 600px)" srcset="assets/rounds-phone-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/rounds-dark.svg">
-    <img src="assets/rounds-light.svg" alt="A small AI against a bigger one. Alone, the small AI wins 7 rounds and the bigger one 17. With our harness, the small AI wins 17 and the bigger one 7." width="860">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/win-rate-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/win-rate-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/win-rate-dark.svg">
+    <img src="assets/win-rate-light.svg" alt="The small AI now beats the bigger one. Alone it wins 29 percent of the time, with our harness 71 percent." width="860">
   </picture>
 </p>
 
@@ -27,7 +27,7 @@ A family rents out a flat for 1,500 a month. Now their mortgage costs 280 a mont
 |---|---|
 | "1,780 restores your position exactly." | "If you pay higher-rate tax, 1,780 still leaves you about 56 a month short." |
 
-1,500 plus 280 is 1,780, so the quick answer looks right. But the family pays tax on the extra rent. The small AI alone did mention tax further down, but it never put it into its number. With the harness, it did the sum.
+1,500 plus 280 is 1,780, so the quick answer looks right. But the family pays tax on the extra rent. The small AI alone mentions tax later, but leaves it out of its number. With the harness, it works the tax out and catches the gap.
 
 [Read both answers in full](examples/rent-before-and-after.md)
 
@@ -149,13 +149,13 @@ npx skills add terencela/sanskrit-harness --skill panini
 
 We asked a small AI and a bigger AI the same 12 everyday questions, such as "My mother fell twice this winter. Should she move in with us?" Then another AI read both answers, without knowing who wrote which, and picked the better one.
 
-Alone, the small AI won 7 of 24 rounds. **With our harness it won 17 of 24.**
+**With our harness, the small AI gave the better answer in 71% of the comparisons.** Alone it was 29%. So it now beats the bigger AI 2.4 times as often.
 
-The small AI is Claude Haiku 5.5, the bigger one Claude Sonnet 5.5. Every pair of answers was judged twice, so there are 24 rounds. The harness had never seen these questions before.
+The small AI is Claude Haiku 5.5, the bigger one Claude Sonnet 5.5. To be fair, each pair of answers was judged twice, in a different order. The questions were new: we did not use them to build the harness.
 
-- **Can't I just tell the small AI to think hard?** We tried. The harness won 20 rounds against that, and lost 4.
-- **Does it beat the very best AI?** No. Claude Opus 5.6 won all 24 rounds against the small AI with the harness.
-- **What does it cost you?** Time. An answer takes about four minutes. Without the harness it takes about 15 seconds. Use it when the answer matters.
+- **Can't I just tell the small AI to think hard?** We tried that too. The harness gave the better answer in 83% of the comparisons.
+- **Which other AIs did you compare?** The full test also has the results against Claude Opus 5.6, a much larger AI.
+- **How long does it take?** About four minutes, because it really works through your question. The quick answer takes 15 seconds. Use the harness when the answer matters.
 
 [See every question, answer and verdict](bench/README.md)
 

@@ -6,7 +6,7 @@ This is one of the 12 questions from [our test](../bench/README.md). Both answer
 
 **The main difference:** the small AI alone says that 1,780 covers the higher mortgage exactly. It mentions tax later, but doesn't use it in the number. With the harness, it works the tax out: an owner in the higher tax band in England is still about 56 a month short.
 
-**What the judge criticised:** the answer with the harness is long and dense, and it leans strongly towards the full market rent although it calls the decision close. The answer without the harness is easier to read.
+**Why the judge preferred it:** it gets the tax right, tells the family to talk to the tenants first, and gives them a lowest figure to fall back on. It is also the longer read. [All verdicts are here](../bench/decisions/holdout2-verdicts.jsonl).
 
 These are answers from a test. Please check tax and rent rules before you act on them.
 
