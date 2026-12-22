@@ -1,3 +1,9 @@
+## Policy extraction experiment
+
+Three synthetic policies, 64 rows per policy, one batch per model and condition. GPT-6.2 Sol scored 192/192 throughout. Sonnet 5.5 scored 191 direct and 192 with tools permitted, plain tables or explicit scope inheritance. Tool availability does not establish tool use. Both table variants reproduced all 192 unseen rows of the third policy for both models. No incremental accuracy from the scope prompt. Rows within each policy share rules. This evaluates the policy module only.
+
+Run `node policy-eval.js codex` or replace codex with claude. Repeat with --tools, --transfer and both flags. See [observations](docs/policy-results.jsonl). Run `node policy-replay.js` offline against saved tables.
+
 ## Frontier comparison (2026-12-22)
 
 Actual subscription-backed Codex GPT-6.2 Sol and Claude Sonnet 5.5, fresh read-only sessions, no requested tools, same questions and JSON response shape. Two 12-question sets, one previous challenge and one newly authored. Three single-call prompt arms: direct, ordinary self-check and Pāṇini/Nyāya-inspired checks.
