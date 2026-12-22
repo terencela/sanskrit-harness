@@ -1,12 +1,12 @@
 <h1 align="center">Sanskrit Harness</h1>
 
-<p align="center">A free add-on that makes a small AI check its own answer before you get it.</p>
+<p align="center">A harness that wraps around a small AI, so it thinks like a smarter one.</p>
 
 <h3 align="center">We made a small AI argue with itself, like scholars in ancient India did.<br>Then it beat a bigger AI.</h3>
 
-<p align="center">A small AI is cheap, but it often says the first thing that comes to mind.<br>With our add-on, it hears both sides and looks for the catch before it answers.</p>
+<p align="center">A small AI is cheap, but it often says the first thing that comes to mind.<br>With our harness, it hears both sides, looks for the catch and checks its own answer before you get it.</p>
 
-<p align="center"><b>A small AI normally loses to a bigger one. With our add-on, it wins 71% of the time.</b><br>We asked both the same everyday questions. Another AI picked the better answer without knowing who wrote it.</p>
+<p align="center"><b>A small AI normally loses to a bigger one. With our harness, it wins 71% of the time.</b><br>We asked both the same everyday questions. Another AI picked the better answer without knowing who wrote it.</p>
 
 <p align="center"><a href="#try-it"><b>Try it with one command</b></a> · <a href="#what-is-a-harness">How it works</a> · <a href="#why-sanskrit">Why Sanskrit</a> · <a href="#how-we-tested-it">The test</a></p>
 
@@ -33,7 +33,7 @@ A family rents out a flat for 1,500 a month. Now their mortgage costs 280 a mont
 
 ## What is a harness?
 
-Small AIs are cheap, and many run for free on your own laptop. But they often answer too fast and miss what matters. A harness is the add-on that fixes this: a program that wraps around an AI and guides it step by step. The AI stays the same, but it can't skip the hard parts anymore. Ours has five parts. Most of them come from the way Sanskrit scholars in ancient India worked through hard questions.
+Small AIs are cheap, and many run for free on your own laptop. But they often answer too fast and miss what matters. A harness fixes this: it is a program that wraps around an AI and guides it step by step. The AI stays the same, but it can't skip the hard parts anymore. Ours has five parts. Most of them come from the way Sanskrit scholars in ancient India worked through hard questions.
 
 Here you see all five at work on one question. The orange words show which old method a part comes from:
 

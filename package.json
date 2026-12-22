@@ -1,7 +1,7 @@
 {
   "name": "sanskrit-harness",
   "version": "0.1.0",
-  "description": "A free add-on that makes a small, cheap AI beat a bigger one. It argues both sides and looks for the catch before it answers, like the scholars of ancient India.",
+  "description": "A harness that wraps around a small AI so it thinks like a smarter one, and beats a bigger AI. It argues both sides and looks for the catch before it answers, like the scholars of ancient India.",
   "type": "module",
   "bin": {
     "sanskrit": "bin/sanskrit.js"
