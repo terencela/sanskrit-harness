@@ -68,17 +68,17 @@ Then open Claude Code, type `/sanskrit` and write your question. The harness is 
   </picture>
 </p>
 
-You have a safe job. A startup offers you **20% more pay**, but it only has enough money to keep going for **14 months**. Your boss says you will get a promotion, but has not put it in writing.
+You have a safe job. A startup offers you **20% more pay**, but it only has enough money to keep going for **14 months**. Your boss promised you a promotion, but not in writing. You have savings for six months.
 
-You ask: **"Should I take the new job?"** This is what the harness told us, in short:
+You ask: **"Should I take the new job?"** This is what the small AI answered with our harness, in short:
 
-1. **Stay for now.** Take the new job only if the startup can show that it has enough money.
-2. **The extra pay is smaller than it sounds.** 20% extra, 14 months long, adds up to about 3 months of your normal pay (14 × 0.2 = 2.8). After that, the startup may have no money left to pay you.
-3. **Do this next:** ask your boss, "Can we write down the title, the date and the raise?" Then you know if the promotion is real.
-4. **It had to guess something:** you did not say if anyone depends on your income. It guessed no, and it tells you so. If that is wrong, you can correct it.
-5. **It could change its mind:** if the startup proves it has new money and your boss still won't write anything down, take the new job.
+1. **Don't quit yet.** It's close, but staying looks slightly better. Take the new job only if the startup shows that it has enough money.
+2. **The extra pay is smaller than it sounds.** 20% extra for 14 months adds up to about 3 months of your normal pay. If the startup then closes and you need 4 months to find a new job, you end up with less than if you had stayed.
+3. **Do this next:** ask the startup how much cash it has and how much it spends each month. Ask your boss to write down the promotion, with the title, the date and the new pay.
+4. **It had to guess something:** that the 14 months start on your first day there. It tells you so, and you can correct it.
+5. **It could change its mind:** if the startup shows new money and promises you a few months of pay in case it lets you go, take the new job.
 
-[Read the full answer](examples/new-job.md)
+[Read the small AI's full answer](examples/new-job-small-ai.md) or [the answer of a bigger AI with the harness](examples/new-job.md)
 
 ## How it asks before it decides
 
