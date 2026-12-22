@@ -1,3 +1,16 @@
+## Frontier comparison (2026-12-22)
+
+Actual subscription-backed Codex GPT-6.2 Sol and Claude Sonnet 5.5, fresh read-only sessions, no requested tools, same questions and JSON response shape. Two 12-question sets, one previous challenge and one newly authored. Three single-call prompt arms: direct, ordinary self-check and Pāṇini/Nyāya-inspired checks.
+
+| Model | Direct | Generic review | Pāṇini-inspired |
+|---|---:|---:|---:|
+| GPT-6.2 Sol | 24/24 | 24/24 | 24/24 |
+| Claude Sonnet 5.5 | 23/24 | 24/24 | 24/24 |
+
+A separate handcrafted library policy resolved all 48 combinations by code, and each frontier model answered all 10 sampled cases correctly. Includes inherited scope, explicit exceptions and unknown status. The policy was manually encoded for the rule engine. This experiment is not an end-to-end evaluation of automatic routing or proof compilation. The prompt ablation did not show improvement over ordinary self-check. Tasks have a ceiling effect and results are single runs. No demonstrated frontier advantage. Prior improvements over local Gemma and Sanskrit word transformations remain separate results.
+
+Reproduce with node frontier-eval.js development codex (or holdout, claude) and node rule-eval.js. Requires authenticated CLI subscriptions. Raw results: docs/frontier-dec22.jsonl. Sources: https://www.learnsanskrit.org/panini/structure/ and https://plato.stanford.edu/entries/early-modern-india/.
+
 ## Sanskrit vowel lab
 
 Run `npm run auto -- --json "sandhi: giri + īśa"`. [Four rules and limits](docs/sandhi.md). [December 22 rerun](docs/dec22.jsonl). 32 tests passed. Remaining work includes morphological context and lexical exceptions.
