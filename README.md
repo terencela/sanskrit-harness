@@ -6,10 +6,10 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/logic-phone-dark.svg">
-    <source media="(max-width: 600px)" srcset="assets/logic-phone-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logic-dark.svg">
-    <img src="assets/logic-light.svg" alt="You ask: a new job pays 20% more, but the company only has money for 14 months. Should I take it? An answer that comes too fast: Yes, more money! With our harness: Not yet. In 14 months the company could be broke. Ask about their money first." width="860">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/two-answers-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/two-answers-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/two-answers-dark.svg">
+    <img src="assets/two-answers-light.svg" alt="You ask: a new job pays 20% more, but the company only has money for 14 months. Should I take it? An answer that comes too fast: Yes, more money! With our harness: Not yet. In 14 months the company could be broke. Ask about their money first." width="860">
   </picture>
 </p>
 
@@ -43,10 +43,10 @@ Most people blurt out an answer first and look for reasons later. AI can do the 
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/steps-phone-dark.svg">
-    <source media="(max-width: 600px)" srcset="assets/steps-phone-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/steps-dark.svg">
-    <img src="assets/steps-light.svg" alt="Four questions first, then the decision. Who is involved and what could they lose? What do we know and what do we guess? Does a fact break the usual advice? What would the other side say? Only then: decide." width="860">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/four-questions-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/four-questions-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/four-questions-dark.svg">
+    <img src="assets/four-questions-light.svg" alt="Four questions first, then the decision. Who is involved and what could they lose? What do we know and what do we guess? Does a fact break the usual advice? What would the other side say? Only then: decide." width="860">
   </picture>
 </p>
 
@@ -68,10 +68,10 @@ Alone, the small AI mostly lost. **With our harness it was as good as the bigger
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-phone-dark.svg">
-    <source media="(max-width: 600px)" srcset="assets/proof-phone-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/proof-dark.svg">
-    <img src="assets/proof-light.svg" alt="A small AI against a bigger one. Alone, the small AI wins 6 rounds and the bigger one 18. With our harness it is 11 to 11." width="860">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/small-vs-bigger-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/small-vs-bigger-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/small-vs-bigger-dark.svg">
+    <img src="assets/small-vs-bigger-light.svg" alt="A small AI against a bigger one. Alone, the small AI wins 6 rounds and the bigger one 18. With our harness it is 11 to 11." width="860">
   </picture>
 </p>
 
