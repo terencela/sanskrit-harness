@@ -1,7 +1,7 @@
 {
   "name": "sanskrit-harness",
   "version": "0.1.0",
-  "description": "Makes small AI models think more like big ones. They look at everything first and decide last, a way of thinking from Sanskrit scholars.",
+  "description": "A free add-on that makes a small, cheap AI beat a bigger one. It argues both sides and looks for the catch before it answers, like the scholars of ancient India.",
   "type": "module",
   "bin": {
     "sanskrit": "bin/sanskrit.js"
