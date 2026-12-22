@@ -149,7 +149,7 @@ npx skills add terencela/sanskrit-harness --skill panini
 
 We asked a small AI and a bigger AI the same 12 everyday questions, such as "My mother fell twice this winter. Should she move in with us?" Then another AI read both answers, without knowing who wrote which, and picked the better one.
 
-**With our harness, the small AI gave the better answer in 71% of the comparisons.** Alone it was 29%. So it now beats the bigger AI 2.4 times as often.
+**With our harness, the small AI gave the better answer in 71% of the comparisons.** Alone, it managed that in only 29%.
 
 The small AI is Claude Haiku 5.5, the bigger one Claude Sonnet 5.5. To be fair, each pair of answers was judged twice, in a different order. The questions were new: we did not use them to build the harness.
 
