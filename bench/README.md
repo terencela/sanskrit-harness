@@ -2,7 +2,43 @@
 
 All runs from December 22, 2026, through Claude Code without personal settings. Each question was run once per model and method.
 
-## Decisions
+## Can a small model answer like a bigger one?
+
+Twelve new everyday dilemmas from life and business. Claude Haiku 5.5 is the small model, Claude Sonnet 5.5 the bigger one. Claude Opus 5.6 compares the answers in pairs, in both orders, without knowing who wrote which. That makes 24 rounds per line.
+
+| Who is compared | Wins | Loses |
+|---|---:|---:|
+| Haiku alone, against Sonnet alone | 7 | 17 |
+| **Haiku with the harness, against Sonnet alone** | **17** | **7** |
+| Haiku with the harness, against Haiku alone | 19 | 5 |
+| Haiku with the harness, against Haiku told to think step by step and be thorough | 20 | 4 |
+| Haiku with the harness, against Opus alone | 0 | 24 |
+
+| Method | Checklist points | Mean length | Mean time |
+|---|---:|---:|---:|
+| Haiku alone | 40/72 | 470 words | 17 s |
+| Haiku told to be thorough | 51/72 | 551 words | 24 s |
+| Haiku with the harness | 62/72 | 763 words | 221 s |
+| Sonnet alone | 46/72 | 447 words | 17 s |
+| Opus alone | 49/72 | 437 words | 12 s |
+
+The questions were written before this version was first run, and the code was locked before the test (`frozen-2.txt`). This is the only run on them. Versions were chosen on twelve other questions.
+
+What this does not show:
+
+- 24 rounds cover 12 questions, each judged twice, with one answer per method. It is a small test.
+- The judge is an AI from the same company as the models under test. No people judged the answers. Opus judged its own answers too, so it may prefer its own style.
+- The harness answers are longer, and they need nine or more model calls where the others need one.
+- Open source models on a laptop were not part of this test.
+- No other harness was tested.
+
+```sh
+node bench/decisions/run.js answers holdout2 mine
+node bench/decisions/run.js judge holdout2 mine
+node bench/decisions/run.js report holdout2 mine
+```
+
+## Decisions, earlier version of the harness
 
 Twelve everyday dilemmas from life and business. Claude Sonnet 5.5 answers each one three ways. Claude Opus 5.6 compares the answers in pairs, in both orders, without knowing which method wrote which.
 
@@ -48,7 +84,7 @@ Same 12 unseen questions, same harness version as above, run with Claude Haiku 5
 
 Haiku with the harness failed on one of the 12 questions, so those rows have 22 verdicts. Opus 5.6 was also the judge.
 
-Later versions were tried on the practice questions only: `v4-` (Sonnet), `h5-`, `h6-` and `h7-` (Haiku). `v4-` lost 4 to 18 against the version before it. `h7-` is the version in the code now.
+Later versions were tried on the practice questions only: `v4-` (Sonnet), `h5-`, `h6-` and `h7-` (Haiku). `v4-` lost 4 to 18 against the version before it. `h7-` is the version in the code now, tested at the top of this page.
 
 Questions: [`flip/cases.js`](flip/cases.js). Answers and verdicts: [`decisions/`](decisions/).
 

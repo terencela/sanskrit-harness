@@ -1,31 +1,47 @@
 <h1 align="center">Sanskrit Harness</h1>
 
-<h3 align="center">Makes small AI models think more like big ones.</h3>
+<h3 align="center">Makes a small AI answer better than a bigger one.</h3>
 
-<p align="center">Small AI models can run for free on your own laptop. But they often answer too fast and miss what matters.<br>A harness wraps around the AI and guides it. Ours makes it <b>look at everything first and decide last</b>.<br>Scholars who wrote in Sanskrit, an ancient language of India, worked like that: the other side first, then the conclusion.</p>
+<p align="center">Small AIs are cheap, and many run for free on your own laptop. But they often answer too fast and miss what matters.<br>This harness fixes that. We tested it: 12 questions, each judged twice, so 24 rounds against a bigger AI.<br>The small AI alone won <b>7</b>. With the harness it won <b>17</b>.</p>
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/two-answers-phone-dark.svg">
-    <source media="(max-width: 600px)" srcset="assets/two-answers-phone-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/two-answers-dark.svg">
-    <img src="assets/two-answers-light.svg" alt="You ask: a new job pays 20% more, but the company only has money for 14 months. Should I take it? An answer that comes too fast: Yes, more money! With our harness: Not yet. In 14 months the company could be broke. Ask about their money first." width="860">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/test-result-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/test-result-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/test-result-dark.svg">
+    <img src="assets/test-result-light.svg" alt="A small AI against a bigger one. Alone, the small AI wins 7 rounds and the bigger one 17. With our harness, the small AI wins 17 and the bigger one 7." width="860">
   </picture>
 </p>
 
-## A real example
+## What is a harness?
 
-You have a safe job. A startup offers you **20% more pay**, but it only has enough money to keep going for **14 months**. Your boss says you will get a promotion, but has not put it in writing.
+A harness is a program that wraps around an AI and guides it step by step. The AI stays the same, but it can't skip the hard parts anymore. Ours has five parts. Most of them come from the way Sanskrit scholars in ancient India worked through hard questions.
 
-You ask: **"Should I take the new job?"** This is what the harness told us, in short:
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/harness-parts-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/harness-parts-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/harness-parts-dark.svg">
+    <img src="assets/harness-parts-light.svg" alt="How the harness works. Your question goes in. Five parts guide the small AI: hear all sides, sort the facts, find the exception, check it, decide last. A better answer comes out." width="860">
+  </picture>
+</p>
 
-1. **Stay for now.** Take the new job only if the startup can show that it has enough money.
-2. **The extra pay is smaller than it sounds.** 20% extra, 14 months long, adds up to about 3 months of your normal pay (14 × 0.2 = 2.8). After that, the startup may have no money left to pay you.
-3. **Do this next:** ask your boss, "Can we write down the title, the date and the raise?" Then you know if the promotion is real.
-4. **It had to guess something:** you did not say if anyone depends on your income. It guessed no, and it tells you so. If that is wrong, you can correct it.
-5. **It could change its mind:** if the startup proves it has new money and your boss still won't write anything down, take the new job.
+## Why Sanskrit?
 
-[Read the full answer](examples/new-job.md)
+Sanskrit is an ancient language of India. You don't need to learn it. We use how its scholars **thought**.
+
+About 2,400 years ago, a scholar named Pāṇini described the whole language in around 4,000 short rules. They work almost like a computer program: usual rules, exceptions, and clear ways to tell which one wins. Scholars who debated in Sanskrit had a habit too: take the other side seriously and answer it before you conclude.
+
+A quick AI answer often lacks exactly that. It gives the usual advice, misses the exception and forgets the other side. So we turned the old methods into parts of the harness:
+
+| What the scholars did | The part of the harness | What your AI does now |
+|---|---|---|
+| Gave the other side its best argument first | Hear all sides | Writes one answer for each choice before it picks one |
+| Looked at everyone around an action, not only the one who acts | Sort the facts | Asks who is affected and what they could lose |
+| Let a special case beat the usual rule | Find the exception | Looks for the one fact that makes the usual advice wrong for you |
+| Said a limit once, and it counted for everything after | Check it | Drops every choice that breaks your limit, for example a city you said you can't move to |
+
+Want the Sanskrit names, the sources and the code? [Read where the thinking comes from](docs/thinking.md).
 
 ## Try it
 
@@ -37,9 +53,32 @@ npx skills add terencela/sanskrit-harness --skill sanskrit
 
 Then open Claude Code, type `/sanskrit` and write your question. The harness is free. It uses Haiku, the smallest Claude model, through your own Claude account.
 
-## How it thinks
+## A real example
 
-Most people blurt out an answer first and look for reasons later. AI can do the same. The harness first lets the AI write three separate answers: one as an expert, one for the first choice and one for the second. Then it has to ask four questions before it may decide:
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/fast-or-careful-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/fast-or-careful-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/fast-or-careful-dark.svg">
+    <img src="assets/fast-or-careful-light.svg" alt="You ask: a new job pays 20% more, but the company only has money for 14 months. Should I take it? An answer that comes too fast: Yes, more money! With our harness: Not yet. In 14 months the company could be broke. Ask about their money first." width="860">
+  </picture>
+</p>
+
+Here is the whole story. You have a safe job. A startup offers you **20% more pay**, but it only has enough money to keep going for **14 months**. Your boss says you will get a promotion, but has not put it in writing.
+
+You ask: **"Should I take the new job?"** This is what the harness told us, in short:
+
+1. **Stay for now.** Take the new job only if the startup can show that it has enough money.
+2. **The extra pay is smaller than it sounds.** 20% extra, 14 months long, adds up to about 3 months of your normal pay (14 × 0.2 = 2.8). After that, the startup may have no money left to pay you.
+3. **Do this next:** ask your boss, "Can we write down the title, the date and the raise?" Then you know if the promotion is real.
+4. **It had to guess something:** you did not say if anyone depends on your income. It guessed no, and it tells you so. If that is wrong, you can correct it.
+5. **It could change its mind:** if the startup proves it has new money and your boss still won't write anything down, take the new job.
+
+[Read the full answer](examples/new-job.md)
+
+## How it asks before it decides
+
+While it sorts the facts and looks for the exception, the AI has to answer four questions. Only then may it decide:
 
 <p align="center">
   <picture>
@@ -57,29 +96,6 @@ With the new job, that looks like this:
 3. **But?** The usual advice is "take the better pay". One fact breaks it: they have cash for only 14 months.
 4. **Really?** The other side says: "You could miss a great chance." So ask the startup about its money before you say no.
 5. **Decide.** Not yet. Check their money first.
-
-A program also checks the maths, and a second look hunts for mistakes before you see the answer.
-
-## Does it help?
-
-Yes. We asked a small AI and a bigger AI the same 12 everyday questions, such as "Should I repair my old car or buy another one?" Then another AI read both answers, without knowing who wrote which, and picked the better one.
-
-Alone, the small AI mostly lost. **With our harness it was as good as the bigger one:**
-
-<p align="center">
-  <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/small-vs-bigger-phone-dark.svg">
-    <source media="(max-width: 600px)" srcset="assets/small-vs-bigger-phone-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/small-vs-bigger-dark.svg">
-    <img src="assets/small-vs-bigger-light.svg" alt="A small AI against a bigger one. Alone, the small AI wins 6 rounds and the bigger one 18. With our harness it is 11 to 11." width="860">
-  </picture>
-</p>
-
-The small AI is Claude Haiku 5.5, the bigger one Claude Sonnet 5.5. Every pair of answers was judged twice. The harness failed on one of the 12 questions, so its row has 22 rounds and not 24. The biggest model, Claude Opus 5.6, still beat the small one every time. These numbers are from the version before this one. The test of the new version is running.
-
-It takes longer: a few minutes, and about 15 seconds without the harness. Use it when the answer matters.
-
-[See every question, answer and verdict](bench/README.md)
 
 ## Use cases
 
@@ -109,18 +125,19 @@ The special rule beats the general one, and a later change updates it. So the an
 npx skills add terencela/sanskrit-harness --skill panini
 ```
 
-## Why Sanskrit?
+## How we tested it
 
-Sanskrit is an ancient language of India. For more than 2,000 years, scholars used it to write down exact rules and to argue about hard questions. They left behind clear ways to think. We built four of them into the harness:
+We asked a small AI and a bigger AI the same 12 everyday questions, such as "My mother fell twice this winter. Should she move in with us?" Then another AI read both answers, without knowing who wrote which, and picked the better one.
 
-| The old way to think | What your AI does now |
-|---|---|
-| Look at everyone around an action, not only the one who acts | Asks who is involved and what they could lose |
-| Say a limit once, and it counts for everything that follows | Drops every choice that breaks your limit, such as "I can't move away" |
-| A special case beats the usual rule | Looks for the one fact that makes the usual advice wrong for you |
-| Give the other side its best argument before you conclude | Argues against its own answer first |
+Alone, the small AI won 7 of 24 rounds. **With our harness it won 17 of 24.**
 
-Want the Sanskrit names, the sources and the code? [Read where the thinking comes from](docs/thinking.md).
+The small AI is Claude Haiku 5.5, the bigger one Claude Sonnet 5.5. Every pair of answers was judged twice, so there are 24 rounds. The harness had never seen these questions before.
+
+- **Can't I just tell the small AI to think hard?** We tried. The harness won 20 rounds against that, and lost 4.
+- **Does it beat the very best AI?** No. Claude Opus 5.6 won all 24 rounds against the small AI with the harness.
+- **What does it cost you?** Time. An answer takes about four minutes. Without the harness it takes about 15 seconds. Use it when the answer matters.
+
+[See every question, answer and verdict](bench/README.md)
 
 ## The ten steps in full
 
