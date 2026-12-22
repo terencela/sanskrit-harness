@@ -2,6 +2,40 @@
 
 All runs from December 22, 2026, through Claude Code without personal settings. Each question was run once per model and method.
 
+## Decisions
+
+Twelve everyday dilemmas from life and business. Claude Sonnet 5.5 answers each one three ways. Claude Opus 5.6 compares the answers in pairs, in both orders, without knowing which method wrote which.
+
+| Method | Checklist points | Mean length | Mean time |
+|---|---:|---:|---:|
+| Plain Claude | 41/72 | 418 words | 15 s |
+| Claude told to think step by step and be thorough | 52/72 | 625 words | 28 s |
+| Sanskrit Harness | 61/72 | 779 words | 103 s |
+
+| Which answer helps more? | Harness | Other |
+|---|---:|---:|
+| Against plain Claude | 21 | 3 |
+| Against thorough Claude | 18 | 6 |
+
+The questions were new: the code was frozen before the first one ran, and these are the only results on them. Earlier versions were tuned on twelve other questions. The first version lost all 48 comparisons there because its answers were too long and full of jargon. Those runs are here too, as `v1-`, `v2-` and `v3-`.
+
+What this does not show:
+
+- 24 verdicts cover 12 questions, each judged twice. It is a small test with one run per answer.
+- The judge is an AI from the same company as the model under test. No people judged the answers.
+- The harness answers are longer and take about seven times as long as plain Claude.
+- The checklist rewards things the harness is built to do. The comparison in pairs is the fairer number.
+- The harness scored 1 of 12 on showing how strongly each criterion counts. The short answer leaves the weights out, `--full` shows them.
+- No other harness or agent framework was tested.
+
+```sh
+node bench/decisions/run.js answers holdout mine
+node bench/decisions/run.js judge holdout mine
+node bench/decisions/run.js report holdout mine
+```
+
+Questions: [`flip/cases.js`](flip/cases.js). Answers and verdicts: [`decisions/`](decisions/).
+
 ## Contracts
 
 `contracts/` generates tenders of about 7,400 words with amendments, clashes, gaps and wrong premises. A rule model computes the key, and a second model grades answers without knowing the method. Two tenders with 14 questions each.

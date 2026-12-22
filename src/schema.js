@@ -7,9 +7,11 @@ const impact = { type: "string", enum: ["high", "medium", "low"] };
 export const schema = {
   type: "object",
   additionalProperties: false,
-  required: ["goal", "facts", "assumptions", "structure", "unknowns", "criteria", "options", "tests", "flip_conditions", "final_answer"],
+  required: ["goal", "key_numbers", "facts", "assumptions", "structure", "unknowns", "criteria", "options", "tests", "flip_conditions", "final_answer"],
   properties: {
     goal: str, // 1
+    // calculations with the user's own numbers; code recomputes every one
+    key_numbers: { type: "array", items: { type: "object", additionalProperties: false, required: ["meaning", "expression", "value"], properties: { meaning: str, expression: str, value: { type: "number" } } } },
     facts: strs, // 2 given
     assumptions: strs, // 2 assumed
     structure: { // 3

@@ -1,7 +1,7 @@
 {
   "name": "sanskrit-harness",
   "version": "0.1.0",
-  "description": "A reasoning harness for AI, inspired by Pāṇini's Sanskrit grammar. The model fills ten explicit steps, code scores the options and picks the winner.",
+  "description": "A reasoning harness for frontier AI, inspired by Sanskrit grammar. It checks the facts, does the maths and doubts itself before it answers.",
   "type": "module",
   "bin": {
     "sanskrit": "bin/sanskrit.js"

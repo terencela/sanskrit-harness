@@ -4,9 +4,9 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,"Noto Sans",H
 .m{fill:#6B675E}.a{fill:#B4501E}
 .k1,.k2,.k3,.k4,.k5,.k6{transform-box:fill-box}
 @media (prefers-reduced-motion:no-preference){
-.k1,.k2,.k3,.k4,.k5,.k6{animation:k1 10s cubic-bezier(.2,.8,.2,1) infinite both}
+.k1,.k2,.k3,.k4,.k5,.k6{animation:k1 10s cubic-bezier(.2,.8,.2,1) infinite both;animation-delay:-4.8s}
 .k2{animation-name:k2}.k3{animation-name:k3}.k4{animation-name:k4}.k5{animation-name:k5}.k6{animation-name:k6}
-.strike{stroke-dasharray:240;animation:st 10s ease-out infinite both}.grow{transform-box:fill-box;transform-origin:left;animation:gr 10s cubic-bezier(.2,.8,.2,1) infinite both}
+.strike{stroke-dasharray:240;animation:st 10s ease-out infinite both;animation-delay:-4.8s}.grow{transform-box:fill-box;transform-origin:left;animation:gr 10s cubic-bezier(.2,.8,.2,1) infinite both;animation-delay:-4.8s}
 }
 @keyframes k1{0%,1%{opacity:0;transform:translateY(12px)}5%,97%{opacity:1;transform:none}100%{opacity:0}}@keyframes k2{0%,6%{opacity:0;transform:translateY(12px)}10%,97%{opacity:1;transform:none}100%{opacity:0}}@keyframes k3{0%,16%{opacity:0;transform:translateY(12px)}21%,97%{opacity:1;transform:none}100%{opacity:0}}@keyframes k4{0%,22%{opacity:0;transform:translateY(12px)}27%,97%{opacity:1;transform:none}100%{opacity:0}}@keyframes k5{0%,27%{opacity:0;transform:translateY(12px)}32%,97%{opacity:1;transform:none}100%{opacity:0}}@keyframes k6{0%,42%{opacity:0;transform:translateY(12px)}47%,97%{opacity:1;transform:none}100%{opacity:0}}
 @keyframes st{0%,12%{stroke-dashoffset:240;opacity:1}16%,97%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}

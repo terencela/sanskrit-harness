@@ -31,6 +31,7 @@ const compact = bool("--mini");
 const loop = bool("--loop");
 let legacy = bool("--legacy");
 const exact = bool("--solve");
+const full = bool("--full");
 const rounds = flag("--rounds");
 const file = flag("--from-json"); // re-run the engine on a saved record, no model call
 const json = bool("--json");
@@ -38,6 +39,7 @@ const json = bool("--json");
 if (!auto && !panel && !compact && !choices && !loop && rounds === null && backend !== "ollama") legacy = true;
 if (bool("-h") || bool("--help")) {
   console.log(`sanskrit "question"            ten steps, scored by code (Claude Code login, or API if ANTHROPIC_API_KEY)
+  --full                 show all ten steps instead of the short answer
   --loop                 draft, test and revise in rounds (default with --backend ollama)
   --solve                translate the problem into rules, then compute the exact answer (Claude Code login)
   --auto [--profile local|claude|openai] [--review] [--choices ABC]\n  --council or --mini [--choices ABC] (local Qwen3)   --rounds 0..4
@@ -158,7 +160,9 @@ if (file) {
           ].join("\n"),
     );
     process.exitCode = result.ok ? 0 : 1;
-  } else if (legacy) out = await reason(q, { backend, model });
+  } else if (legacy) {
+    out = await reason(q, { backend, model, brief: !full && !json });
+  }
   else {
     const { reason: iterate } = await import("../src/rnf/loop.js");
     const report = await iterate(q, {

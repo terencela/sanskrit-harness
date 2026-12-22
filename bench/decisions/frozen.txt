@@ -1,0 +1,5 @@
+2c27a518e90cf1089cc861f6dff721cec90ee695  src/index.js
+5480d713e0eea0d68f1b499a0e0f67c48651e7f2  src/brief.js
+b29a09f8bf7a4f396b91fbca65d63363e991019c  src/prompt.js
+7fb57a6599f993f94143290de448b4b839e41559  src/schema.js
+a7647cc010db022193a91fbfb8d5884d6797e37b  src/engine.js

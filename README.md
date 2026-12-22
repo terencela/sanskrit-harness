@@ -1,147 +1,164 @@
 <h1 align="center">Sanskrit Harness</h1>
 
-<p align="center"><b>Reasoning for AI, built like Sanskrit grammar.</b><br>The model works in ten explicit steps. Code scores the options and picks the winner.</p>
-
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-B4501E" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/Node-22%2B-1B1A17" alt="Node 22 or later">
-  <img src="https://img.shields.io/badge/dependencies-0-6B675E" alt="No dependencies">
-</p>
+<p align="center"><b>Better reasoning for frontier AI.</b><br>Ask a hard question. Your AI checks the facts, does the maths and doubts itself before it answers.</p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-    <img src="assets/hero-light.svg" alt="Left, Sanskrit grammar: giri plus īśa. The special rule beats the general rule and gives girīśa. Right, a question for AI: rewrite, refactor or leave it. Four scored options, and refactor step by step wins." width="860">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/logic-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/logic-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logic-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/logic-light.svg">
+    <img src="assets/logic-light.svg" alt="The past tense of go. The usual rule says add ed, which gives goed. The exception beats the rule and gives went. The same logic for a decision about a new job: the usual rule says more pay, take it. The exception says the company has cash for only 14 months. Answer: stay for now and get your promotion in writing." width="860">
   </picture>
 </p>
 
-## The idea
+<p align="center"><b>The exception beats the rule.</b> You do this every time you say "went" and not "goed".<br>Sanskrit grammar worked this out 2,400 years ago. This harness makes AI do it too.</p>
 
-Around 2,400 years ago, Pāṇini described the Sanskrit language in almost 4,000 short rules. When two rules collide, other rules decide which one applies. It works a lot like a program, long before computers.
-
-AI writes fluent answers, but you rarely see which facts it used, what it assumed, or why one option won. This harness borrows Pāṇini's discipline: small explicit parts, rules about rules, and a result you can trace.
-
-## Install
-
-As a skill for Claude Code:
+## Try it
 
 ```sh
 npx skills add terencela/sanskrit-harness --skill sanskrit
 ```
 
-Then type `/sanskrit` and your decision. Or run it straight from the terminal, with your Claude Code login and no extra key:
+Open Claude Code, type `/sanskrit` and ask your question. It's free.
 
-```sh
-npx -y github:terencela/sanskrit-harness "Rewrite our web shop from scratch, refactor it, or leave it? Two outages a year, releases take a day, four engineers."
-```
+## What you get
 
-## Ten steps
+> **Should I take a new job?** It pays 20% more. The startup has money for 14 months. My boss promised me a promotion, but not in writing.
+
+| | |
+|---|---|
+| **The answer** | Staying is the default. Take the startup only if its money checks out. |
+| **The surprise** | 20% more for 14 months is only 2.8 months of your pay. |
+| **Your next step** | Ask your boss: "Can we write down the title, the date and the raise?" |
+| **Its guess** | You have no children or big debts. Please check. |
+| **What would change it** | The startup shows signed funding. |
+
+Real answer, shortened. [Read all of it](examples/new-job.md).
+
+## How it thinks
 
 <p align="center">
-  <img src="assets/method.jpg" alt="The ten steps as a lotus: goal, facts and assumptions, structure, unknowns, options, decision rule, tests, choice and confidence, what would change it, final answer. The example compares train, bus, flight and car." width="720">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/steps-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/steps-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/steps-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/steps-light.svg">
+    <img src="assets/steps-light.svg" alt="Five steps: sort facts from guesses, compare at least three options, let code check every number, let a second reader hunt mistakes, then give a short answer with next steps." width="860">
+  </picture>
 </p>
 
-| | Step | Who does it |
-|---|---|---|
-| 1 | State the goal | Model |
-| 2 | Separate facts from assumptions | Model, checked by code |
-| 3 | Map actors, constraints, causes and dependencies | Model |
-| 4 | List what is unknown | Model |
-| 5 | Build at least three options | Model, checked by code |
-| 6 | Fix the criteria and weights | Model, normalised by code |
-| 7 | Look for contradictions and failure cases | Model |
-| 8 | Score, rank and choose | **Code** |
-| 9 | Show what would change the result | Model, and code moves every weight by half |
-| 10 | Give a short answer | Model. Code warns if it names another winner |
+A harness is a set of steps and checks around an AI. The AI stays the same. It just can't skip the hard parts.
 
-## A real run
+## Does it help?
 
-Asked: rewrite, refactor or leave a web shop with two outages a year, day-long releases, four engineers, and at most four weeks without new features.
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/proof-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/proof-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/proof-dark.svg">
+    <img src="assets/proof-light.svg" alt="Which answer helps more? The harness won 21 of 24 comparisons against Claude alone and 18 of 24 against Claude told to think step by step." width="860">
+  </picture>
+</p>
 
-| Option | Score |
-|---|---:|
-| **Refactor step by step** | **0.81** |
-| Fix only the outages and releases | 0.79 |
-| Leave it as is | 0.58 |
-| Rewrite from scratch | 0.30 |
+Same AI on both sides: Claude Sonnet 5.5. A stronger AI, Claude Opus 5.6, was the judge. The harness takes about two minutes, Claude alone about 15 seconds. Use it when the answer matters.
 
-The first two are close, so confidence drops to 0.62. The harness also says what would flip it: if the code itself turns out to be fine, the small fix wins. [Read the full run](examples/rewrite.md).
-
-## What it borrows from Pāṇini
-
-| In the grammar | In the harness |
-|---|---|
-| A special rule blocks the general one | Exceptions block defaults in the [rule engine](src/rules.js) |
-| A condition carries on into the rules below it | Conditions stay in force until the text lifts them |
-| Each form can be derived step by step | Each choice comes with its facts, weights and scores |
-| Short, exact rules | A small typed record that code can check |
-
-And yes, it runs real Sanskrit. Four of Pāṇini's vowel rules are in the engine, with a trace of which rule blocked which:
-
-```sh
-npx -y github:terencela/sanskrit-harness --auto --json "sandhi: giri + īśa"
-```
-
-The answer is `girīśa`: rule 6.1.101 blocks rule 6.1.77. [How it works](docs/sandhi.md).
+[See every question, answer and verdict](bench/README.md)
 
 ## Use cases
 
-**Decisions.** Build or buy, hire or wait, which offer to take. This is `/sanskrit`.
+| | Ask it | Command |
+|---|---|---|
+| **Your life** | Repair the car or buy another one? | `/sanskrit` |
+| **Your business** | Raise the price, or spend on ads? | `/sanskrit` |
+| **Your team** | Hire someone, or buy the AI tool? | `/sanskrit` |
+| **Contracts** | Page 2 says 3 months, page 9 says 1. Which one counts? | `/panini` |
+| **Planning** | Who works when, at the lowest cost? | `--solve` |
 
-**Contracts and policies.** `/panini` finds which clause wins when page 2, page 9 and the addendum disagree. It also says when clauses clash, when nothing is stated, and when your question starts from a wrong number. Try it on the [sample lease](examples/lease.md).
-
-```sh
-npx skills add terencela/sanskrit-harness --skill panini
-```
+`/panini` reads contracts with the same idea: the special rule beats the general one.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/contract-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/contract-light.svg">
-    <img src="assets/contract-light.svg" alt="A lease with three clauses about notice. The general rule says 3 months, the special rule 1 month, an addendum changes that to 2 months. Answer: 2 months." width="720">
+    <img src="assets/contract-light.svg" alt="Three clauses in a lease about notice. The general rule says 3 months, the special rule 1 month, a later change makes it 2 months. The answer is 2 months." width="720">
   </picture>
 </p>
 
-**Rosters, schedules and budgets.** `--solve` turns the problem into rules twice, independently. Code then tries every combination.
+```sh
+npx skills add terencela/sanskrit-harness --skill panini
+```
+
+## Why Sanskrit?
+
+Sanskrit is an ancient language of India. Around 2,400 years ago, a scholar named Pāṇini wrote down how it works in almost 4,000 short rules. Rules often clash, so he also wrote rules about rules: which one wins?
+
+Good decisions need the same thing. "More money is better" is a rule. "They run out of cash next year" is the exception.
+
+| Pāṇini's idea | What your AI does with it |
+|---|---|
+| The exception beats the rule | Looks for the fact that breaks the easy answer |
+| Every result has a path | Shows which facts and numbers led to the answer |
+| Rules can clash | Says so when it's a close call |
+
+## The ten steps in full
+
+<p align="center">
+  <img src="assets/method.jpg" alt="The ten steps drawn as a lotus: goal, facts and assumptions, structure, unknowns, options, decision rule, tests, choice, what would change it, final answer." width="720">
+</p>
+
+<details>
+<summary><b>For developers: commands, code and local models</b></summary>
+
+### Run it from the terminal
+
+Needs Node 22 and a signed-in Claude Code. No extra key, no dependencies.
 
 ```sh
+npx -y github:terencela/sanskrit-harness "Your question"          # short answer, about two minutes
+npx -y github:terencela/sanskrit-harness --full "Your question"   # all ten steps with scores
 npx -y github:terencela/sanskrit-harness --solve "Three jobs take 2, 3 and 4 hours. Ann and Bo have 5 hours each. Ann costs 30 an hour, Bo 20. What is the lowest total cost?"
 ```
 
-**On your own machine.** With [Ollama](https://ollama.com), small local models can check each other. From a clone of this repo:
+### Who does what
+
+| Step | Who |
+|---|---|
+| Goal, facts, assumptions, unknowns, options, tests | Model, into a [strict record](src/schema.js) |
+| Calculations | Model writes them, [code](src/engine.js) recomputes each one and sends mistakes back |
+| Weights and scores | Model proposes, code normalises, ranks and picks the winner |
+| Stability | Code moves every weight by half and reports what flips |
+| Short answer | Model drafts, a second call reviews it, a third rewrites it ([brief.js](src/brief.js)) |
+
+### It runs real Sanskrit too
 
 ```sh
-npm run mini -- "Your question"       # one model answers, then reviews itself
-npm run council -- "Your question"    # four roles: architect, skeptic, pragmatist, critic
+npx -y github:terencela/sanskrit-harness --auto --json "sandhi: giri + īśa"
 ```
 
-## Under the hood
+giri (mountain) and īśa (lord) join into girīśa, lord of the mountains. The special vowel rule 6.1.101 blocks the general rule 6.1.77. [All four rules](docs/sandhi.md).
 
-```mermaid
-flowchart LR
-    Q[Your question] --> R[Typed record<br/>facts, options, weights]
-    R --> C{Code checks}
-    C -->|errors| R
-    C -->|ok| S[Score and rank]
-    S --> W[Move every weight<br/>by half]
-    W --> A[Answer, confidence,<br/>what would change it]
-```
+### Local models
 
-Plain JavaScript, no dependencies. Models: Claude through Claude Code or the API, and local models through Ollama.
-
-Benchmarks, raw results and the comparison with plain Claude Code are in [bench](bench/README.md). Older experiments are in the [lab notes](bench/lab/README.md).
-
-## Contributing
-
-Know Sanskrit grammar? More rules are welcome, with a source and an example. Found a decision it gets wrong? Open an issue with the question and the answer you expected.
+With [Ollama](https://ollama.com), from a clone of this repo:
 
 ```sh
-npm test
+npm run mini -- "Your question"       # one small model answers, then reviews itself
+npm run council -- "Your question"    # architect, skeptic, pragmatist, critic
 ```
+
+### Benchmarks
+
+[All methods, raw results and limits](bench/README.md). Older experiments are in the [lab notes](bench/lab/README.md).
+
+</details>
+
+## Join in
+
+Did it get a decision wrong? [Open an issue](https://github.com/terencela/sanskrit-harness/issues) with your question. Know Sanskrit grammar? More rules are welcome.
 
 ## Who built this
 
-[Terence La](https://terencela.com). I build AI products and speak about them. If you want AI in your company to show its reasons, [write to me](https://terencela.com).
+[Terence La](https://terencela.com). I build AI products and speak about them. Want this kind of thinking in your company? [Write to me](https://terencela.com).
 
-MIT licensed. See [LICENSE](LICENSE).
+Free and open source under the [MIT license](LICENSE).

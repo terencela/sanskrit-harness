@@ -1,5 +1,7 @@
 # How a Sanskrit boundary changes
 
+![giri and īśa join into girīśa](../assets/sandhi-light.svg)
+
 Run `npm run auto -- --json "sandhi: giri + īśa"`. The last i and first ī belong to the same vowel family. The general glide rule would turn i into y. The more specific same-family rule merges i + ī into ī, producing girīśa. Change only the following vowel and the outcome changes. In iti + api, i becomes y, giving ityapi.
 
 | Sūtra | Effect in this implementation | Example |

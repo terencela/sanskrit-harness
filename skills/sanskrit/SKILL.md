@@ -10,9 +10,9 @@ Run it with the decision and every fact the user gave:
 
 `npx -y github:terencela/sanskrit-harness "<decision and facts>"`
 
-It uses the Claude Code login and takes about half a minute. `--json` returns the full record. `--from-json file` scores a saved record again without a model.
+It uses the Claude Code login and takes about two minutes. It returns a short answer. `--full` shows all ten steps, `--json` the full record.
 
-Then show the user, in this order: the answer, the option scores, the facts and assumptions it rests on, and what would change the conclusion. Name the biggest open question when confidence is Low or Medium.
+Show the user the short answer as it is, in plain words. Do not add scores or jargon. Offer the full ten steps if they want to see the work.
 
 If the command is not available, go through the ten steps yourself:
 

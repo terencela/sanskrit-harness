@@ -2,6 +2,7 @@
 const r2 = (x) => Math.round(x * 100) / 100;
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
 
+import { evalArithmetic } from "./rnf/engine.js";
 export function normaliseWeights(criteria) {
   const clean = criteria.map((c) => ({ ...c, weight: Number.isFinite(c.weight) && c.weight > 0 ? c.weight : 0 }));
   const sum = clean.reduce((s, c) => s + c.weight, 0);
@@ -46,6 +47,11 @@ export function check(rec) {
   if (rec.assumptions.length === 0) warnings.push("no assumptions listed — usually there are some");
   for (const f of rec.flip_conditions) if (!ids.has(f.would_favor)) warnings.push(`flip condition favors unknown option "${f.would_favor}"`);
   if (rec.flip_conditions.length === 0) errors.push("no flip conditions (step 9 empty)");
+  for (const k of rec.key_numbers ?? []) {
+    const got = evalArithmetic(k.expression);
+    if (!Number.isFinite(got)) errors.push(`calculation "${k.expression}" cannot be checked, use plain numbers and + - * / ( )`);
+    else if (Math.abs(got - k.value) > Math.max(0.051, Math.abs(got) * 0.01)) errors.push(`wrong calculation: ${k.expression} = ${r2(got)}, the record says ${k.value}`);
+  }
   return { errors, warnings };
 }
 
