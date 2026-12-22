@@ -19,6 +19,16 @@
   </picture>
 </p>
 
+**It is still the same small AI, with no extra training. Only the way it thinks has changed.** In our test, we compared its answers with three others:
+
+| The small AI with our harness, compared with | How often our answer was better |
+|---|---|
+| A bigger AI | **71%** |
+| The same small AI without the harness | **79%** |
+| The same small AI, told to "think step by step and be thorough" | **83%** |
+
+So the harness does more than a good prompt. [See how we tested it](#how-we-tested-it)
+
 ## One real question, before and after
 
 A family rents out a flat for 1,500 a month. Now their mortgage costs 280 a month more. **How much should they raise the rent?** Here is one line from each answer in our test:
