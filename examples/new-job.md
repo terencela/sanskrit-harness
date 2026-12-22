@@ -1,6 +1,6 @@
 # Should I take the new job?
 
-The full answer from a real run on December 22, 2026, with Claude Sonnet 5.5. Nothing edited.
+The full answer from a real run on December 22, 2026, with Claude Sonnet 5.5 and the harness version of that day. Nothing edited.
 
 **Don't accept the startup offer as it is, and don't turn it down yet. Ask for until about 9 January to answer. Use that time to get the startup's money facts and your boss's promotion in writing. On what you know now, staying is the default. Take the startup only if its money checks out.**
 

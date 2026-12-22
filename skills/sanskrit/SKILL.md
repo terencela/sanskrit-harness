@@ -10,7 +10,7 @@ Run it with the decision and every fact the user gave:
 
 `npx -y github:terencela/sanskrit-harness "<decision and facts>"`
 
-It uses the Claude Code login and takes about two minutes. It returns a short answer. `--full` shows all ten steps, `--json` the full record.
+It uses the Claude Code login and takes three to four minutes with the small default model. It returns a short answer. `--model claude-sonnet-5-5` uses a bigger model. `--full` shows all ten steps, `--json` the full record.
 
 Show the user the short answer as it is, in plain words. Do not add scores or jargon. Offer the full ten steps if they want to see the work.
 

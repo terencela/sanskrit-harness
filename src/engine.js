@@ -52,7 +52,36 @@ export function check(rec) {
     if (!Number.isFinite(got)) errors.push(`calculation "${k.expression}" cannot be checked, use plain numbers and + - * / ( )`);
     else if (Math.abs(got - k.value) > Math.max(0.051, Math.abs(got) * 0.01)) errors.push(`wrong calculation: ${k.expression} = ${r2(got)}, the record says ${k.value}`);
   }
+  errors.push(...ruleErrors(rec, ids));
   return { errors, warnings };
+}
+
+// Which rules stand? An exception beats the rule it names, unless the exception is itself beaten.
+export function standing(rules = []) {
+  const beaten = (r, seen = []) => rules.some((x) => x.exception_to === r.id && !seen.includes(x.id) && !beaten(x, [...seen, r.id]));
+  return rules.map((r) => ({ ...r, stands: !beaten(r) }));
+}
+// A condition stated once applies to every option.
+export const struck = (rec) => new Map((rec.conditions ?? []).flatMap((c) => c.broken_by.map((id) => [id, c.condition])));
+
+function ruleErrors(rec, ids) {
+  const e = [], rules = rec.rules ?? [], byId = new Map(rules.map((r) => [r.id, r]));
+  if (byId.size !== rules.length) e.push("two rules share an id");
+  const fact = (n) => Number.isInteger(n) && n >= 1 && n <= rec.facts.length;
+  for (const r of rules) {
+    for (const o of r.favors) if (!ids.has(o)) e.push(`rule ${r.id} favors unknown option "${o}"`);
+    if (!r.exception_to) continue;
+    if (!byId.has(r.exception_to)) e.push(`rule ${r.id} is an exception to unknown rule "${r.exception_to}"`);
+    if (!fact(r.because_fact)) e.push(`exception ${r.id} must name the number of a fact the user gave`);
+    for (let x = r, n = 0; x?.exception_to; x = byId.get(x.exception_to)) if (++n > rules.length) { e.push(`rules around ${r.id} are exceptions to each other in a circle`); break; }
+  }
+  if (rules.length && !rules.some((r) => !r.exception_to)) e.push("name at least one usual rule");
+  for (const c of rec.conditions ?? []) {
+    if (!fact(c.from_fact)) e.push(`condition "${c.condition}" must name the number of a fact the user gave`);
+    for (const o of c.broken_by) if (!ids.has(o)) e.push(`condition "${c.condition}" names unknown option "${o}"`);
+  }
+  if (ids.size && struck(rec).size >= ids.size) e.push("every option breaks a condition: add an option that respects them all");
+  return e;
 }
 
 // Does the winner survive when each weight is moved ±50% (others re-normalised)?
@@ -94,16 +123,21 @@ export function run(rec) {
   if (bad.length) return { ok: false, errors: bad, warnings: [], criteria: [], ranked: [], chosen: { id: "", name: "" }, confidence: { value: 0, label: "Low", margin: 0, penalties: { margin: 0, unknowns: 0, weight_sensitivity: 0 } }, weight_sensitivity: [], model_agrees: false };
   const { errors, warnings } = check(rec);
   const criteria = normaliseWeights(rec.criteria);
-  const ranked = utilities(rec.options, criteria).sort((a, b) => b.utility - a.utility);
+  const out = struck(rec), open = rec.options.filter((o) => !out.has(o.id)), field = open.length ? open : rec.options;
+  const ranked = utilities(field, criteria).sort((a, b) => b.utility - a.utility);
+  const rules = standing(rec.rules);
   const winner = ranked[0];
-  const fragile = sensitivity(rec.options, criteria, winner.id);
+  const fragile = sensitivity(field, criteria, winner.id);
   const conf = confidence(ranked, rec.unknowns, fragile);
   const claimed = (rec.final_answer.answer + " " + rec.final_answer.why).toLowerCase();
   const winnerOpt = rec.options.find((o) => o.id === winner.id);
   const answerMentionsWinner = claimed.includes(winner.id.toLowerCase()) || claimed.includes(winnerOpt.name.toLowerCase());
   if (!answerMentionsWinner) warnings.push(`final answer does not mention the computed winner ${winner.id} (${winnerOpt.name}) — model and rule disagree`);
+  const backing = rules.filter((r) => r.favors.includes(winner.id));
+  if (backing.length && !backing.some((r) => r.stands)) warnings.push(`the winner ${winner.id} rests only on rules that an exception beats (${backing.map((r) => r.id).join(", ")})`);
   return {
     ok: errors.length === 0,
+    rules, struck: [...out].map(([id, condition]) => ({ id, condition })),
     errors, warnings,
     criteria: criteria.map((c) => ({ ...c, weight: r2(c.weight) })),
     ranked: ranked.map((u) => ({ ...u, utility: r2(u.utility), parts: u.parts.map((p) => ({ ...p, weight: r2(p.weight), contribution: r2(p.contribution) })) })),

@@ -21,7 +21,7 @@ const backend =
 const model =
   explicitModel ??
   process.env.SANSKRIT_MODEL ??
-  (backend === "ollama" ? "gemma4:latest" : undefined);
+  (backend === "ollama" ? "gemma4:latest" : "claude-haiku-5-5"); // built for small models; --model takes a bigger one
 const auto = bool("--auto");
 const profile = flag("--profile") ?? "local";
 const review = bool("--review");
@@ -43,7 +43,7 @@ if (bool("-h") || bool("--help")) {
   --loop                 draft, test and revise in rounds (default with --backend ollama)
   --solve                translate the problem into rules, then compute the exact answer (Claude Code login)
   --auto [--profile local|claude|openai] [--review] [--choices ABC]\n  --council or --mini [--choices ABC] (local Qwen3)   --rounds 0..4
-  --backend claude|api|ollama   --model <id>   --json (full record + computed result)
+  --backend claude|api|ollama   --model <id> (default: claude-haiku-5-5)   --json (full record + computed result)
   --from-json file.json  re-check and re-render a saved record, no model call
   echo "question" | sanskrit`);
   process.exit(0);

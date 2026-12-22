@@ -1,7 +1,7 @@
 {
   "name": "sanskrit-harness",
   "version": "0.1.0",
-  "description": "A reasoning harness for frontier AI, inspired by Sanskrit grammar. It checks the facts, does the maths and doubts itself before it answers.",
+  "description": "Makes small AI models think more like big ones. They look at everything first and decide last, a way of thinking from Sanskrit scholars.",
   "type": "module",
   "bin": {
     "sanskrit": "bin/sanskrit.js"

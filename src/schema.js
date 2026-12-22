@@ -7,13 +7,15 @@ const impact = { type: "string", enum: ["high", "medium", "low"] };
 export const schema = {
   type: "object",
   additionalProperties: false,
-  required: ["goal", "key_numbers", "facts", "assumptions", "structure", "unknowns", "criteria", "options", "tests", "flip_conditions", "final_answer"],
+  required: ["goal", "key_numbers", "facts", "assumptions", "roles", "structure", "unknowns", "criteria", "options", "rules", "conditions", "objection", "tests", "flip_conditions", "final_answer"],
   properties: {
     goal: str, // 1
     // calculations with the user's own numbers; code recomputes every one
     key_numbers: { type: "array", items: { type: "object", additionalProperties: false, required: ["meaning", "expression", "value"], properties: { meaning: str, expression: str, value: { type: "number" } } } },
     facts: strs, // 2 given
     assumptions: strs, // 2 assumed
+    // kāraka: the six roles around an action
+    roles: { type: "object", additionalProperties: false, required: ["action", "doer", "object", "means", "for_whom", "away_from", "setting"], properties: { action: str, doer: str, object: str, means: str, for_whom: str, away_from: str, setting: str } },
     structure: { // 3
       type: "object",
       additionalProperties: false,
@@ -38,6 +40,12 @@ export const schema = {
         },
       },
     },
+    // utsarga and apavāda: usual rules and the exceptions that beat them; code works out which ones stand
+    rules: { type: "array", items: { type: "object", additionalProperties: false, required: ["id", "says", "favors", "exception_to", "because_fact"], properties: { id: str, says: str, favors: strs, exception_to: str, because_fact: { type: "integer" } } } },
+    // anuvṛtti: a condition said once holds for every option; code strikes out options that break one
+    conditions: { type: "array", items: { type: "object", additionalProperties: false, required: ["condition", "from_fact", "broken_by"], properties: { condition: str, from_fact: { type: "integer" }, broken_by: strs } } },
+    // pūrvapakṣa: the best case for the other side, before the conclusion
+    objection: { type: "object", additionalProperties: false, required: ["for_option", "strongest_case", "reply"], properties: { for_option: str, strongest_case: str, reply: str } },
     tests: { // 7
       type: "object",
       additionalProperties: false,

@@ -27,5 +27,20 @@ const holdout = [
   ["We want to build a small extension for 85,000 to work from home. Renting a desk nearby costs 320 a month. We plan to live here for at least ten more years.", "build the extension", "rent the desk"],
   ["My co-founder wants to work only three days a week from now on because of a new baby, for the same pay and shares. We have been running for two years and just reached 15,000 in monthly revenue.", "agree to it for a year", "ask for lower pay in return"],
 ];
+// Written before the Sanskrit methods (rules, conditions, roles, objection) were first run. Never used while tuning.
+const holdout2 = [
+  ["I am 29 and have been accepted to a two-year full-time master's degree. It costs 38,000 in fees. I earn 58,000 now and my employer would pay for a part-time degree that takes four years.", "do the full-time degree", "do the part-time degree"],
+  ["Our bakery's oven is 15 years old and broke down three times this year. Each repair cost about 900 and we lost a day of sales worth 1,400 each time. A new oven costs 26,000 and uses 30% less energy.", "buy the new oven", "keep repairing the old one"],
+  ["My mother is 81 and fell twice this winter. She lives alone two hours away and wants to stay in her house. We have a spare room, two teenagers and both of us work full time.", "ask her to move in with us", "organise help in her own home"],
+  ["I run an online shop for handmade bags with 40 orders a month at 120 each. A department store wants 300 bags at 55 each, to be paid 90 days after delivery. A bag costs me 38 in material and takes three hours.", "accept the order", "decline it"],
+  ["We are getting married in eight months. A 90-guest wedding costs 32,000 and my partner's parents offered to pay half. We are also saving for a flat and have 45,000.", "have the big wedding", "have a small one with 25 guests"],
+  ["I manage a team of nine. My best engineer delivers twice as much as the others, but two colleagues have complained that he is rude in meetings. He asked for a promotion to team lead.", "promote him", "tell him not yet"],
+  ["I have 14,000 in credit card debt at 19% interest and 11,000 in savings. My job is safe and I can put aside 700 a month.", "use the savings to pay down the debt", "keep the savings and pay it off monthly"],
+  ["Our software start-up has 35 small customers who pay 60 a month. A large company offers 90,000 for a custom version that would take our three developers five months.", "take the custom project", "stay with our product"],
+  ["My son is 10 and has played violin for four years. For six months he has cried before practice twice a week and says he wants to stop. His teacher says he is very talented.", "let him stop", "make him continue until summer"],
+  ["We rent out a flat for 1,500 a month. The tenants have paid on time for six years. The market rent is now about 1,950 and our own mortgage payment rises by 280 a month.", "raise the rent to the market level", "raise it a little and keep the tenants"],
+  ["I am 52 and was offered a severance package of ten months' salary to leave voluntarily. The company has announced two more rounds of layoffs. I have worked there for 19 years in a specialised role.", "take the package", "stay"],
+  ["Our village shop makes 1,100 profit a month. The lease ends in four months and the landlord wants 400 more a month for a new five-year contract. A supermarket opened 6 km away last year and sales fell 12%.", "sign the new lease", "close the shop"],
+];
 const shape = (list) => list.map(([facts, a, b]) => ({ facts, a, b }));
-export const sets = { dev: shape(dev), holdout: shape(holdout) };
+export const sets = { dev: shape(dev), holdout: shape(holdout), holdout2: shape(holdout2) };

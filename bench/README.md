@@ -34,6 +34,22 @@ node bench/decisions/run.js judge holdout mine
 node bench/decisions/run.js report holdout mine
 ```
 
+### Can a small model keep up with a bigger one?
+
+Same 12 unseen questions, same harness version as above, run with Claude Haiku 5.5. These comparisons were added after the first ones.
+
+| Comparison | First | Second |
+|---|---:|---:|
+| Haiku alone (first) against Sonnet alone (second) | 6 | 18 |
+| Haiku with the harness against Haiku alone | 19 | 3 |
+| Haiku with the harness against Sonnet alone | 11 | 11 |
+| Haiku with the harness against Opus alone | 0 | 22 |
+| Sonnet with the harness against Opus alone | 0 | 24 |
+
+Haiku with the harness failed on one of the 12 questions, so those rows have 22 verdicts. Opus 5.6 was also the judge.
+
+Later versions were tried on the practice questions only: `v4-` (Sonnet), `h5-`, `h6-` and `h7-` (Haiku). `v4-` lost 4 to 18 against the version before it. `h7-` is the version in the code now.
+
 Questions: [`flip/cases.js`](flip/cases.js). Answers and verdicts: [`decisions/`](decisions/).
 
 ## Contracts
