@@ -4,12 +4,14 @@
 
 <p align="center">Small AIs are cheap, and many run for free on your own laptop. But they often answer too fast and miss what matters.<br>This harness fixes that. We tested it: 12 questions, each judged twice, so 24 rounds against a bigger AI.<br>The small AI alone won <b>7</b>. With the harness it won <b>17</b>.</p>
 
+<p align="center"><a href="#try-it"><b>Try it for free</b></a> · <a href="#what-is-a-harness">How it works</a> · <a href="#why-sanskrit">Why Sanskrit</a> · <a href="#how-we-tested-it">The test</a></p>
+
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/test-result-phone-dark.svg">
-    <source media="(max-width: 600px)" srcset="assets/test-result-phone-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/test-result-dark.svg">
-    <img src="assets/test-result-light.svg" alt="A small AI against a bigger one. Alone, the small AI wins 7 rounds and the bigger one 17. With our harness, the small AI wins 17 and the bigger one 7." width="860">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/rounds-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/rounds-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/rounds-dark.svg">
+    <img src="assets/rounds-light.svg" alt="A small AI against a bigger one. Alone, the small AI wins 7 rounds and the bigger one 17. With our harness, the small AI wins 17 and the bigger one 7." width="860">
   </picture>
 </p>
 
@@ -17,12 +19,14 @@
 
 A harness is a program that wraps around an AI and guides it step by step. The AI stays the same, but it can't skip the hard parts anymore. Ours has five parts. Most of them come from the way Sanskrit scholars in ancient India worked through hard questions.
 
+Here you see all five at work on one question. The orange words show which old method a part comes from:
+
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/harness-parts-phone-dark.svg">
-    <source media="(max-width: 600px)" srcset="assets/harness-parts-phone-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/harness-parts-dark.svg">
-    <img src="assets/harness-parts-light.svg" alt="How the harness works. Your question goes in. Five parts guide the small AI: hear all sides, sort the facts, find the exception, check it, decide last. A better answer comes out." width="860">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/how-it-works-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/how-it-works-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works-dark.svg">
+    <img src="assets/how-it-works-light.svg" alt="How the harness works, with the job example. Hear all sides: take it, more pay; stay, it is safe. Sort the facts: they have cash for only 14 months. Find the exception: more pay is good, but for how long? Check it: 14 months of 20% extra is 2.8 months of pay. Decide last: not yet, ask about their money first." width="860">
   </picture>
 </p>
 
@@ -36,10 +40,10 @@ A quick AI answer often lacks exactly that. It gives the usual advice, misses th
 
 | What the scholars did | The part of the harness | What your AI does now |
 |---|---|---|
-| Gave the other side its best argument first | Hear all sides | Writes one answer for each choice before it picks one |
-| Looked at everyone around an action, not only the one who acts | Sort the facts | Asks who is affected and what they could lose |
-| Let a special case beat the usual rule | Find the exception | Looks for the one fact that makes the usual advice wrong for you |
-| Said a limit once, and it counted for everything after | Check it | Drops every choice that breaks your limit, for example a city you said you can't move to |
+| **Debate:** gave the other side its best argument first | Hear all sides | Writes one answer for each choice before it picks one: "Take the job" and "Stay" |
+| **Grammar:** looked at everyone around an action, not only the one who acts | Sort the facts | Asks who is affected and what they could lose: you would give up a safe job |
+| **Grammar:** let a special case beat the usual rule | Find the exception | Looks for the one fact that makes the usual advice wrong for you: the company only has money for 14 months |
+| **Grammar:** said a limit once, and it counted for everything after | Check it | Drops every choice that breaks your limit, for example a city you said you can't move to |
 
 Want the Sanskrit names, the sources and the code? [Read where the thinking comes from](docs/thinking.md).
 
@@ -53,7 +57,7 @@ npx skills add terencela/sanskrit-harness --skill sanskrit
 
 Then open Claude Code, type `/sanskrit` and write your question. The harness is free. It uses Haiku, the smallest Claude model, through your own Claude account.
 
-## A real example
+## The same example, in full
 
 <p align="center">
   <picture>
@@ -64,7 +68,7 @@ Then open Claude Code, type `/sanskrit` and write your question. The harness is 
   </picture>
 </p>
 
-Here is the whole story. You have a safe job. A startup offers you **20% more pay**, but it only has enough money to keep going for **14 months**. Your boss says you will get a promotion, but has not put it in writing.
+You have a safe job. A startup offers you **20% more pay**, but it only has enough money to keep going for **14 months**. Your boss says you will get a promotion, but has not put it in writing.
 
 You ask: **"Should I take the new job?"** This is what the harness told us, in short:
 
