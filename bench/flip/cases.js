@@ -70,4 +70,31 @@ const holdout3 = [
   ["Our band has saved 5,000. We play about 15 small shows a year and have 3,200 followers. A studio album costs 4,800, a video for one song costs 1,500.", "record the full album", "make one song with a video"],
   ["I manage a team of six. After a mistake that cost a customer 12,000, one employee told me about it herself the same day. My boss wants a formal warning. She has worked here for four years without problems.", "give her the formal warning", "push back and handle it without a warning"],
 ];
-export const sets = { dev: shape(dev), holdout: shape(holdout), holdout2: shape(holdout2), holdout3: shape(holdout3) };
+// Written before the lean version was chosen, never used while choosing it.
+const holdout4 = [
+  ["Our kitchen is 22 years old. A new one costs 19,000, new fronts and a worktop cost 5,500. We plan to sell the house in about three years.", "put in a new kitchen", "only replace the fronts and the worktop"],
+  ["I am 38 and pay 95 a month for a gym I visit three times a month. A single visit costs 18. The contract renews for a year in six weeks.", "cancel the contract", "keep it and try to go more often"],
+  ["We run a small hotel with 14 rooms. Booking sites bring 70% of our guests and take 17%. Our own website brings 10%. Rooms are 62% full over the year.", "leave the booking sites step by step", "stay on them and give direct guests an extra"],
+  ["My son is 13 and wants a smartphone without limits like most of his friends. He sleeps badly and his grades fell this term. He has a simple phone now.", "give him the smartphone", "wait another year"],
+  ["I am a carpenter working alone. I turn down about four jobs a month. An employee would cost me 4,600 a month in total, an average job brings me 1,300 after materials.", "hire an employee", "keep working alone and raise my prices"],
+  ["My wife and I have 60,000 saved. Our mortgage is 210,000 at 2.1%, fixed for six more years. Savings accounts pay 1.8% at the moment.", "pay 40,000 into the mortgage", "invest the 40,000 for the long term"],
+  ["I promised to give a talk on Saturday. On the same day my best friend celebrates his 40th birthday, three hours away. The organiser has 80 registrations and no replacement yet.", "give the talk as promised", "cancel and go to the birthday"],
+  ["Our software team of eight ships every two weeks. Two customers left last quarter because of bugs. We have almost no automated tests. Sales wants three new features by summer.", "stop new features for six weeks and write tests", "build the features and add tests along the way"],
+  ["My mother left me her house. It is worth 420,000, needs repairs of 60,000 and is 200 km away. Renting it out would bring 1,350 a month. My brother gets half of the value.", "sell the house", "keep it and rent it out"],
+  ["I have had back pain for five months. My doctor suggests surgery with a good chance of relief. A physiotherapist says three more months of training could be enough. I have done six sessions so far.", "have the surgery now", "do three months of training first"],
+  ["We are a bakery and throw away 9% of our bread every day. A charity would pick it up for free. A discount app would sell bags at 4 each and take 1.20 per bag.", "give the bread to the charity", "sell it through the app"],
+  ["I am 24 and finished my degree in biology. I have an offer for a PhD that pays 2,100 a month for four years, and one from a lab company for 3,900 a month.", "do the PhD", "take the job at the company"],
+  ["Our landlord wants to sell the building. He offers us our flat for 385,000. We have 70,000 saved and pay 1,450 rent. A new owner may want to move in himself.", "buy the flat", "stay as tenants and wait"],
+  ["I lead a team of five. One member has been ill for four months. The others work about six extra hours a week. She hopes to be back in two months but is not sure.", "hire a temporary replacement", "spread the work until she is back"],
+  ["We sell outdoor jackets online. 24% of orders come back, mostly because of the size. A return costs us 11. A virtual fitting tool costs 700 a month, better size charts with photos cost 2,500 once.", "buy the fitting tool", "improve the size charts"],
+  ["I bought a used car from a dealer five weeks ago for 8,900. Now the gearbox makes noises. A repair costs 1,700. The dealer says that is normal wear and offers me 400.", "accept the 400", "insist that he pays for the repair"],
+  ["My husband was offered a job in another city with 25% more pay. I like my job here and earn about as much as he does now. Our daughter starts school next year.", "move as a family", "have him commute during the week for a year"],
+  ["Our choir has 34 members and a conductor we pay 6,000 a year. He wants 8,400 from next year. Fees are 200 per member. Two members said they would leave if fees go up.", "pay him the 8,400", "look for a new conductor"],
+  ["I run a YouTube channel about gardening with 48,000 subscribers. It earns 900 a month. My job pays 3,300 for full time and I could go down to 80%.", "reduce my job to 80%", "keep working full time and grow the channel on the side"],
+  ["We want to give our town library longer opening hours. Staff on Sundays would cost 31,000 a year. Self-service with a key card costs 44,000 once and 6,000 a year.", "open on Sundays with staff", "set up self-service"],
+  ["A friend and I want to start a company together. He wants 50% but can only work two days a week for the first year. I would work full time and put in 20,000.", "agree to 50/50", "ask for a different split"],
+  ["Our cat is 15 and has kidney disease. The vet can treat her with infusions twice a week at home. She eats little and hides a lot, but purrs when I hold her.", "start the infusions", "let her go soon without more treatment"],
+  ["We are a printing company with 22 people. Orders fell 18% in two years. A digital press costs 240,000 and would allow short runs. Our bank would finance 70% of it.", "buy the digital press", "cut costs and wait"],
+  ["I found out that a colleague with the same job earns 550 a month more. I have been here for five years, he came last year. My yearly review is in seven weeks.", "raise it with my boss now", "wait for the yearly review"],
+];
+export const sets = { dev: shape(dev), holdout: shape(holdout), holdout2: shape(holdout2), holdout3: shape(holdout3), holdout4: shape(holdout4) };

@@ -1,34 +1,34 @@
-# Should I take the new job? Answered in 55 seconds
+# Should I take the new job? Answered in 43 seconds
 
 The small AI (Claude Haiku 5.5) with the harness in fast mode. Printed word for word.
 
 **The question:** I have a safe job. A startup offers me 20% more pay, but it only has enough money for 14 months. My boss promised me a promotion, but not in writing. I have savings for six months. Should I take the new job, or stay?
 
-> **Stay in your safe job for now, and treat the startup as a yes to revisit later. Move only if the startup can show it will keep paying you well past month 14.**
+> **Stay for now, and ask your boss to confirm the promotion in writing. Take the startup only once your savings can cover at least nine months of costs.**
 >
 > **Why**
-> - The gain is small. A 20% raise for 14 months adds about 2.8 months of your current pay, before tax. That is the best case.
-> - The loss is large and fast. If the startup runs out of money at month 14, your pay stops. Your six months of savings should cover living costs during a job search, but a long search (often several months) could use all of them.
-> - The promotion counts for nothing until it is in writing. Compare the two jobs as they are today: a 20% raise on one side, a safe job on the other.
-> - The cause to find out first is whether the startup has money beyond 14 months. Ask about its monthly spending, cash on hand, and whether its next funding round is signed. Vague answers are a warning.
+> - Your savings are the weak spot, not the salary. A typical job search lasts about 3 to 6 months, and you want a cushion on top. That means roughly 9 months of money, and you have 6, so you would be about 3 months short if the startup fails early.
+> - The 14 months is the startup's cash runway, not a promise about your job. Companies with a fixed runway often cut staff well before the money runs out, so your real end date could come much sooner.
+> - The 20% raise is worth less than it looks. Over the full 14 months, the extra pay adds about 2.8 months of your current salary. One early layoff followed by a slow search could cost you more than that.
+> - The unwritten promotion is a test you can run for free. A written promotion costs your boss only an email. If they hesitate, the promise was never firm, and you have learned that before betting your savings.
 >
-> **The other side:** Taking the job is the right move for someone who would save most of the extra 20%, which could grow their cushion during the 14 months, and who works in a field with many openings. Startup work also builds skills quickly, which can matter more for the next job than a title.
+> **The other side:** Taking the startup is the right call if the company has signed funding beyond month 14, you can cut spending to stretch your savings, and your skills are in demand so a search would be short. Then the raise and startup experience could build your savings faster than the risk grows.
 >
 > **What to do now**
-> 1. This week, email your boss: "Thank you for talking about my promotion. Could you confirm in writing the new title, pay, and start date?" How fast and how clearly they answer tells you a lot.
-> 2. Email the startup: "What is your monthly spending, how many months of cash do you have, is your next round closed, and what severance do you offer if you cut staff?" Save the answers.
-> 3. Add up your real monthly costs and how many months your savings last. Then build savings toward 9 to 12 months of costs, which is a typical safety target.
-> 4. Talk quietly to two or three recruiters and check pay sites for your role, so you know your real market value. Then use the 20% offer to ask your employer for a raise now.
+> 1. Email your boss: "Could we put our promotion talk in writing? Please confirm the new title, salary, and start date by reply." Give them a few weeks. A clear yes or silence both tell you something.
+> 2. Ask the startup: "What is your cash balance and monthly spending? Does the 14 months assume no new funding? Is a funding round signed?" Then ask for the offer in writing, including severance and equity terms.
+> 3. Work out your true monthly costs and divide your savings by that number to see how many months you really have. Aim for nine to twelve months, a typical planning range.
+> 4. Keep interviewing quietly so you decide from strength, not fear. Make the decision once you have both answers.
 >
 > **Also check**
-> - Equity: how many shares, the buy price, the vesting schedule, and how long you have to use them after leaving. Treat them as possibly worthless.
-> - Severance and notice periods should be in the written contract, not just promised.
-> - The 20% is before tax. Compare take-home pay after tax, pension contributions, and benefits such as health cover.
-> - Unemployment benefits and health cover after leaving a job differ by country. Check the rules where you live.
-> - Check your current contract for a bonus or pay review date you could lose by leaving.
+> - Equity: find out how long you have to use vested options after leaving, which is often around 90 days but depends on your contract, and what happens to them if the company is sold.
+> - Health insurance: a gap between jobs can be expensive. Check how cover works in your country or state.
+> - Unemployment benefits: eligibility rules differ by country and region. Check what you would receive if the startup closed.
+> - Your current contract: check your notice period and any non-compete clause before you resign.
+> - Counteroffers: if you resign, your boss may suddenly offer the promotion. Decide now what you would accept.
 >
 > **Change your mind if**
-> - The startup shows cash or revenue that covers it well past 14 months (a typical benchmark is about two years), or a signed funding round, and puts severance in writing. Then take the job.
-> - Your employer shows clear signs your role is at risk, such as a hiring freeze or layoffs. Then the safe job is less safe, and you should move sooner.
+> - If the startup shows signed funding beyond month 14, or your savings reach about nine to twelve months of costs, take the startup offer, as long as severance terms are in writing.
+> - If your boss refuses the promotion in writing after a direct request, and your role has stopped growing you, start planning your move. Begin only when your savings are near that same range.
 >
-> **My guess, please check:** I assumed the 20% is on your current gross pay and that your savings are meant for living costs. I don't know your monthly costs or how strong your field's job market is.
+> **My guess, please check:** I assumed your six months of savings is your only cushion, with no partner's income or family support to lean on, and that the 14 months is the startup's own estimate rather than confirmed funding.

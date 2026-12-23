@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { reason, run, render } from "../src/index.js";
 import { live } from "../src/live.js";
+import { QUICK } from "../src/fast.js";
 
 const args = process.argv.slice(2);
 const flag = (n) => {
@@ -34,6 +35,7 @@ let legacy = bool("--legacy");
 const exact = bool("--solve");
 const full = bool("--full");
 const deep = bool("--deep"); // the slow, thorough version
+const quick = bool("--quick"); // no voices, about half a minute
 const quiet = bool("--quiet");
 const rounds = flag("--rounds");
 const file = flag("--from-json"); // re-run the engine on a saved record, no model call
@@ -41,8 +43,9 @@ const json = bool("--json");
 // Ten steps are the default for Claude. The review loop runs with --loop, --rounds or a local model.
 if (!auto && !panel && !compact && !choices && !loop && rounds === null && backend !== "ollama") legacy = true;
 if (bool("-h") || bool("--help")) {
-  console.log(`sanskrit "question"            answer in about a minute, you watch it argue (Claude Code login, or API if ANTHROPIC_API_KEY)
+  console.log(`sanskrit "question"            answer in under a minute, you watch it argue (Claude Code login, or API if ANTHROPIC_API_KEY)
   --deep                 takes about four minutes and thinks harder, for big decisions
+  --quick                about half a minute, without the three voices
   --full                 show all ten steps with scores instead of the short answer
   --quiet                only the answer, without the live steps
   --loop                 draft, test and revise in rounds (default with --backend ollama)
@@ -167,7 +170,7 @@ if (file) {
     process.exitCode = result.ok ? 0 : 1;
   } else if (legacy) {
     const brief = !full && !json, screen = brief && !deep && !quiet ? live() : null;
-    try { out = await reason(q, { backend, model, brief, deep, onStep: screen?.step }); screen?.end(); }
+    try { out = await reason(q, { backend, model, brief, deep, effort: quick ? QUICK : undefined, onStep: screen?.step }); screen?.end(); }
     catch (e) { screen?.end(false); throw e; }
   }
   else {

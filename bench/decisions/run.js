@@ -4,6 +4,7 @@
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { frontier } from "../../src/frontier.js";
 import { reason } from "../../src/index.js";
+import { QUICK } from "../../src/fast.js";
 import { sets } from "../flip/cases.js";
 const model = "claude-sonnet-5-5", judge = "claude-opus-5-6", small = "claude-haiku-5-5", set = process.argv[3] ?? "dev", dir = `bench/decisions/${process.argv[4] ?? set}-`;
 const obj = (p) => ({ type: "object", additionalProperties: false, required: Object.keys(p), properties: p });
@@ -28,10 +29,11 @@ const METHODS = {
   small_plain: async (q) => (await frontier({ model: small, system: "You are a helpful assistant.", user: q, schema: text })).data.answer,
   small_thorough: async (q) => (await frontier({ model: small, system: "You are a helpful assistant. Think the decision through step by step. Be thorough, look at it from several sides and be honest about uncertainty.", user: q, schema: text })).data.answer,
   small_harness: async (q) => (await reason(q, { brief: true, model: small })).markdown,
+  small_quick: async (q) => (await reason(q, { brief: true, deep: false, model: small, effort: QUICK })).markdown,
   small_fast: async (q) => { const t = Date.now(), marks = {}; const r = await reason(q, { brief: true, deep: false, model: small, effort: process.env.EFFORT ? JSON.parse(process.env.EFFORT) : undefined, onStep: (s) => (marks[s.step] = Date.now() - t) }); return { answer: r.markdown, marks }; },
 };
-const PAIRS = [["small_fast", "small_full"], ["harness", "previous"], ["harness", "plain"], ["harness", "thorough"], ["harness", "bigger"], ["small_plain", "plain"], ["small_harness", "small_plain"], ["small_harness", "small_thorough"], ["small_harness", "small_previous"], ["small_previous", "small_plain"], ["small_previous", "plain"], ["small_harness", "plain"], ["small_harness", "bigger"], ["small_fast", "plain"], ["small_fast", "small_plain"], ["small_fast", "small_thorough"], ["small_fast", "small_harness"], ["small_fast", "bigger"]];
-const usedModel = { bigger: judge, small_plain: small, small_thorough: small, small_harness: small, small_fast: small };
+const PAIRS = [["small_fast", "small_full"], ["small_quick", "plain"], ["small_quick", "small_plain"], ["small_quick", "small_thorough"], ["harness", "previous"], ["harness", "plain"], ["harness", "thorough"], ["harness", "bigger"], ["small_plain", "plain"], ["small_harness", "small_plain"], ["small_harness", "small_thorough"], ["small_harness", "small_previous"], ["small_previous", "small_plain"], ["small_previous", "plain"], ["small_harness", "plain"], ["small_harness", "bigger"], ["small_fast", "plain"], ["small_fast", "small_plain"], ["small_fast", "small_thorough"], ["small_fast", "small_harness"], ["small_fast", "bigger"]];
+const usedModel = { bigger: judge, small_plain: small, small_thorough: small, small_harness: small, small_fast: small, small_quick: small };
 const mode = process.argv[2];
 if (mode === "answers") {
   const done = new Set(load("answers.jsonl").map((r) => `${r.case}|${r.method}`));

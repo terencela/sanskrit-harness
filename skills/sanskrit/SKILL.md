@@ -10,7 +10,7 @@ Run it with the decision and every fact the user gave:
 
 `npx -y github:terencela/sanskrit-harness "<decision and facts>"`
 
-It uses the Claude Code login and usually takes about a minute with the small default model, sometimes two. Allow 5 minutes before a timeout. It returns a short answer. For a big decision that is hard to undo, add `--deep`: it thinks harder and takes about four minutes (allow 10). `--model claude-sonnet-5-5` uses a bigger model. `--full` shows all ten steps, `--json` the full record.
+It uses the Claude Code login and usually takes a bit under a minute with the small default model, sometimes two. Allow 5 minutes before a timeout. It returns a short answer. For a big decision that is hard to undo, add `--deep`: it thinks harder and takes about four minutes (allow 10). If the user is in a hurry, `--quick` takes about half a minute. `--model claude-sonnet-5-5` uses a bigger model. `--full` shows all ten steps, `--json` the full record.
 
 Show the user the short answer as it is, in plain words. Do not add scores or jargon. Offer the full ten steps if they want to see the work.
 

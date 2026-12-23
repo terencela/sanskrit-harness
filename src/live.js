@@ -13,7 +13,7 @@ export function live(out = process.stderr) {
   const tick = () => tty && out.write(`\r\x1b[2K${paint(90, `${secs()}  ${doing} ...`)}`);
   const timer = tty ? setInterval(tick, 1000) : null;
   timer?.unref();
-  const next = { "Checked by code": "Writing the first draft", "First draft": "A strict reviewer reads it", "Reviewer objects": "Rewriting the answer" };
+  const next = { "All sides heard": "Thinking it through", "Checked by code": "Writing the first draft", "First draft": "A strict reviewer reads it", "Reviewer objects": "Rewriting the answer" };
   tick();
   return {
     step({ step, text }) {

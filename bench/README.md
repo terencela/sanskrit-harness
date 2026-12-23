@@ -1,8 +1,56 @@
 # Benchmarks
 
-All runs from December 22, 2026, through Claude Code without personal settings. Each question was run once per model and method.
+All runs from December 22 and 23, 2026, through Claude Code without personal settings. Each question was run once per model and method.
 
-## The main test: fast and deep mode on the same new questions
+## Fast and quick mode, the version in the code now
+
+Twenty-four new everyday questions (`holdout4` in `flip/cases.js`), written before the version was chosen. Code locked before the test (`frozen-4.txt`), one run. Haiku 5.5 is the small model and Sonnet 5.5 the bigger one. Opus 5.6 judges every pair in both orders: 48 verdicts per line.
+
+| Who is compared | Wins | Loses |
+|---|---:|---:|
+| Haiku alone, against Sonnet alone | 9 | 39 |
+| **Haiku with fast mode, against Sonnet alone** | **25** | **23** |
+| Haiku with fast mode, against Haiku alone | 36 | 12 |
+| Haiku with fast mode, against Haiku told to think step by step and be thorough | 31 | 17 |
+| Haiku with quick mode, against Sonnet alone | 17 | 31 |
+| Haiku with quick mode, against Haiku alone | 33 | 15 |
+| Haiku with quick mode, against Haiku told to think step by step and be thorough | 28 | 20 |
+
+| Method | Mean length | Mean time | Median time | Slowest |
+|---|---:|---:|---:|---:|
+| Haiku alone | 407 words | 15 s | 11 s | 39 s |
+| Haiku told to be thorough | 550 words | 21 s | 19 s | 47 s |
+| Haiku with quick mode | 593 words | 34 s | 31 s | 57 s |
+| Haiku with fast mode | 598 words | 54 s | 53 s | 86 s |
+| Sonnet alone | 441 words | 16 s | 17 s | 23 s |
+
+Fast mode against Sonnet is a tie. Fifteen of the 24 fast answers took less than a minute. After the test, one thing changed: a late voice now gets more time. In one of the 24 runs the expert had come 1.6 seconds too late and was left out.
+
+## Which steps are worth their time
+
+We switched off one step at a time and compared with Sonnet on 24 practice questions, 48 verdicts per line. Two runs of the same version can easily differ by ten points, so only the pattern counts.
+
+| Version | Median time | Wins against Sonnet |
+|---|---:|---:|
+| Everything on: fact sheet, three voices, writer, reviewer | about 62 s | 50% |
+| Fact sheet, three voices, writer | about 54 s | 50% |
+| Without the fact sheet | 58 s | 60% |
+| Without the two sides | 58 s | 60% |
+| Without the expert | 56 s | 52% |
+| Fact sheet and writer only | 44 s | 40% |
+| Writer only (quick mode) | 32 s | 52% |
+| Writer thinks less, everything else on | 42 s | 52% |
+| Three voices, writer thinks less | 37 s | 44% |
+| One voice, writer thinks less | 35 s | 35% |
+| Writer only, thinks less | 23 s | 42% |
+| Whole debate in one single call | 21 to 45 s | 17 to 20% |
+| Voices and writer start together, an editor merges them | 44 s | 42% |
+| Short voices, short answer | 51 s | 44% |
+| **Short voices, writer thinks hard (fast mode)** | **54 s** | **60%** |
+
+The quality comes from voices that think on their own and a writer who thinks hard. One model arguing with itself in a single call did much worse. Answers and verdicts: [`ablation/`](ablation/).
+
+## The earlier fast version and deep mode on the same new questions
 
 Twenty-four new everyday questions (`holdout3` in `flip/cases.js`), written before the fast mode existed. The code was locked before the test (`frozen-3.txt`), and this is the only run on them. Deep mode is the version from the test below, unchanged. Same models and judge as below, every pair judged in both orders, so 48 verdicts per line.
 
