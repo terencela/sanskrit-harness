@@ -6,31 +6,33 @@
 
 <p align="center">A small AI is cheap, but it often says the first thing that comes to mind.<br>With our harness, it hears both sides, looks for the catch and checks its own answer before you get it.</p>
 
-<p align="center"><b>The small AI is Claude Haiku. The bigger one is Claude Sonnet. Alone, Haiku beat Sonnet only 15% of the time. With our harness, it draws level in under a minute. Give it four minutes, and it wins 56% of the time.</b><br>We asked both the same everyday questions. Another AI picked the better answer without knowing who wrote it.</p>
+<p align="center"><b>The small AI is Claude Haiku. The bigger one is Claude Sonnet. Alone, Haiku beat Sonnet only 15% of the time. With our harness in fast mode, it draws level in under a minute. In deep mode, it thinks for about four minutes and wins 56% of the time.</b><br>We asked both the same everyday questions. Another AI picked the better answer without knowing who wrote it.</p>
 
 <p align="center"><a href="#try-it"><b>Try it with one command</b></a> · <a href="#what-is-a-harness">How it works</a> · <a href="#why-sanskrit">Why Sanskrit</a> · <a href="#how-we-tested-it">The test</a></p>
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/duel-sonnet-phone-dark.svg">
-    <source media="(max-width: 600px)" srcset="assets/duel-sonnet-phone-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/duel-sonnet-dark.svg">
-    <img src="assets/duel-sonnet-light.svg" alt="Haiku with our harness beats Sonnet. Haiku alone: 15 percent, Sonnet 85 percent. Haiku with our harness, under a minute: 52 percent, Sonnet 48 percent. Haiku with our harness, four minutes: 56 percent, Sonnet 44 percent." width="860">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/fast-deep-sonnet-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/fast-deep-sonnet-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/fast-deep-sonnet-dark.svg">
+    <img src="assets/fast-deep-sonnet-light.svg" alt="Haiku with our harness beats Sonnet. Haiku alone: 15 percent, Sonnet 85 percent. Haiku with our harness in fast mode, under a minute: 52 percent, Sonnet 48 percent. Haiku with our harness in deep mode, about four minutes: 56 percent, Sonnet 44 percent." width="860">
   </picture>
 </p>
+
+**The harness has two modes, and you choose.** Fast mode is for everyday questions: three voices argue, then one writer decides. Deep mode is for big decisions: it goes through all ten steps and reviews its own answer, so it takes longer.
 
 **It is still the same small AI, with no extra training. Only the way it thinks has changed.** So we also let Haiku with the harness compete against plain Haiku:
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/duel-haiku-phone-dark.svg">
-    <source media="(max-width: 600px)" srcset="assets/duel-haiku-phone-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/duel-haiku-dark.svg">
-    <img src="assets/duel-haiku-light.svg" alt="Haiku with our harness also beats Haiku without it. Against Haiku alone: 75 percent in under a minute, 81 percent in four minutes. Against Haiku told to think hard: 65 percent in under a minute, 85 percent in four minutes." width="860">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/fast-deep-haiku-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/fast-deep-haiku-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/fast-deep-haiku-dark.svg">
+    <img src="assets/fast-deep-haiku-light.svg" alt="Haiku with our harness also beats Haiku without it. Against Haiku alone: 75 percent in fast mode, 81 percent in deep mode. Against Haiku told to think hard: 65 percent in fast mode, 85 percent in deep mode." width="860">
   </picture>
 </p>
 
-You choose how long it may think. Here are all the results in one table:
+Here are all the results in one table:
 
 | How often Haiku with our harness gave the better answer | Fast, usually under a minute | Deep, about four minutes |
 |---|---|---|
