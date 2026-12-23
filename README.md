@@ -12,10 +12,10 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/haiku-beats-sonnet-phone-dark.svg">
-    <source media="(max-width: 600px)" srcset="assets/haiku-beats-sonnet-phone-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/haiku-beats-sonnet-dark.svg">
-    <img src="assets/haiku-beats-sonnet-light.svg" alt="Haiku with our harness beats Sonnet. Haiku alone: 15 percent, Sonnet 85 percent. Haiku with our harness, under a minute: 52 percent, Sonnet 48 percent. Haiku with our harness, four minutes: 56 percent, Sonnet 44 percent." width="860">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/duel-sonnet-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/duel-sonnet-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/duel-sonnet-dark.svg">
+    <img src="assets/duel-sonnet-light.svg" alt="Haiku with our harness beats Sonnet. Haiku alone: 15 percent, Sonnet 85 percent. Haiku with our harness, under a minute: 52 percent, Sonnet 48 percent. Haiku with our harness, four minutes: 56 percent, Sonnet 44 percent." width="860">
   </picture>
 </p>
 
@@ -23,10 +23,10 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/harness-beats-plain-haiku-phone-dark.svg">
-    <source media="(max-width: 600px)" srcset="assets/harness-beats-plain-haiku-phone-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/harness-beats-plain-haiku-dark.svg">
-    <img src="assets/harness-beats-plain-haiku-light.svg" alt="Haiku with our harness also beats Haiku without it. Against Haiku alone: 75 percent in under a minute, 81 percent in four minutes. Against Haiku told to think hard: 65 percent in under a minute, 85 percent in four minutes." width="860">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/duel-haiku-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/duel-haiku-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/duel-haiku-dark.svg">
+    <img src="assets/duel-haiku-light.svg" alt="Haiku with our harness also beats Haiku without it. Against Haiku alone: 75 percent in under a minute, 81 percent in four minutes. Against Haiku told to think hard: 65 percent in under a minute, 85 percent in four minutes." width="860">
   </picture>
 </p>
 
@@ -192,14 +192,14 @@ npx skills add terencela/sanskrit-harness --skill panini
 
 ## Which steps we switched off
 
-More steps do not always make a better answer. So we switched them off one by one and compared the answers. Two steps only cost time, and fast mode now skips them:
+More steps do not always make a better answer. So we switched them off one by one and compared the answers. Two steps took time without making the answers better. Fast mode now skips them:
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/switched-off-phone-dark.svg">
-    <source media="(max-width: 600px)" srcset="assets/switched-off-phone-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/switched-off-dark.svg">
-    <img src="assets/switched-off-light.svg" alt="Two steps only cost time, so we switched them off in fast mode: writing a fact sheet, and a second read by a reviewer. Three steps stay on: three voices argue, one writer thinks hard, code checks the sums. The usual time went from 62 to 53 seconds." width="860">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/steps-on-off-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/steps-on-off-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/steps-on-off-dark.svg">
+    <img src="assets/steps-on-off-light.svg" alt="Two steps did not help, so we switched them off in fast mode: writing a fact sheet, and a second read by a reviewer. Three steps stay on: three voices argue, one writer thinks hard, code checks the sums. The usual time went from 62 to 53 seconds." width="860">
   </picture>
 </p>
 
@@ -222,7 +222,7 @@ The small AI is Claude Haiku 5.5, the bigger one Claude Sonnet 5.5. To be fair, 
 
 ## The ten steps in full
 
-The four questions are the short version of ten steps. The picture shows all ten, with a simple example: what is the best way to travel from City A to City B?
+The four questions under "How it asks before it decides" are the short version of ten steps. The picture shows all ten, with a simple example: what is the best way to travel from City A to City B?
 
 <p align="center">
   <img src="assets/method.jpg" alt="The ten steps drawn as a lotus: goal, facts and assumptions, structure, unknowns, options, decision rule, tests, choice, what would change it, final answer." width="720">
