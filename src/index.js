@@ -10,7 +10,7 @@ import { BRIEF_SYSTEM, briefSchema, briefUser, renderBrief, REVIEW_SYSTEM, revie
 // Fill the ten steps, let code check and score them, retry once with the errors, then write a short answer and have it reviewed.
 // fn(question) => record replaces the model in tests.
 export async function reason(question, { backend = "claude", model = process.env.SANSKRIT_MODEL || "claude-sonnet-5-5", retries = 1, brief = false, deep = true, onStep, effort, fn } = {}) {
-  const once = async (x) => (backend === "claude" ? await frontier({ model, ...x }) : await callModel({ backend, model, ...x })).data;
+  const once = async (x) => (backend === "claude" || backend === "codex" ? await frontier({ model, ...x }) : await callModel({ backend, model, ...x })).data;
   const call = async (x) => { for (let n = 0; ; n++) try { return await once(x); } catch (e) { if (n >= 2 || !/structured ?_?output/i.test(e.message)) throw e; } }; // malformed output: two more tries
   if (brief && !deep) return fast(question, { call, onStep, effort });
   const ask = fn ?? ((q) => call({ system: SYSTEM, user: userPrompt(q), schema }));

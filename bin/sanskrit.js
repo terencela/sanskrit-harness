@@ -1,8 +1,18 @@
 #!/usr/bin/env node
 import { readFileSync } from "node:fs";
 import { reason, run, render } from "../src/index.js";
+import { pick } from "../src/pick.js";
 import { live } from "../src/live.js";
 import { QUICK } from "../src/fast.js";
+
+// Codex keeps commands in a sandbox, and in there a second Codex cannot start.
+const explain = (e) => {
+  if (process.env.CODEX_SANDBOX && /not permitted|sandbox|network|ENOTFOUND|exit 1/i.test(e?.message ?? "")) console.error("Codex blocked the harness, because it starts Codex again to hear the different voices.\nRun the same command once more outside the sandbox: ask the user to approve it.");
+  else if (e?.code === "ENOENT") console.error("The harness needs Codex or Claude Code. Install one of them, sign in and try again.");
+  else console.error(e?.message ?? e);
+  process.exit(1);
+};
+process.on("uncaughtException", explain).on("unhandledRejection", explain);
 
 const args = process.argv.slice(2);
 const flag = (n) => {
@@ -18,12 +28,7 @@ const bool = (n) => {
   return true;
 };
 const explicitModel = flag("--model");
-const backend =
-  flag("--backend") ?? (process.env.ANTHROPIC_API_KEY ? "api" : "claude");
-const model =
-  explicitModel ??
-  process.env.SANSKRIT_MODEL ??
-  (backend === "ollama" ? "gemma4:latest" : "claude-haiku-5-5"); // built for small models; --model takes a bigger one
+const { backend, model } = pick({ backend: flag("--backend") ?? undefined, model: explicitModel ?? undefined }); // built for small models; --model takes a bigger one
 const auto = bool("--auto");
 const profile = flag("--profile") ?? "local";
 const review = bool("--review");
@@ -43,15 +48,15 @@ const json = bool("--json");
 // Ten steps are the default for Claude. The review loop runs with --loop, --rounds or a local model.
 if (!auto && !panel && !compact && !choices && !loop && rounds === null && backend !== "ollama") legacy = true;
 if (bool("-h") || bool("--help")) {
-  console.log(`sanskrit "question"            answer in under a minute, you watch it argue (Claude Code login, or API if ANTHROPIC_API_KEY)
+  console.log(`sanskrit "question"            answer in under a minute, you watch it argue (Codex or Claude Code login, or API if ANTHROPIC_API_KEY)
   --deep                 takes about four minutes and thinks harder, for big decisions
   --quick                about half a minute, without the three voices
   --full                 show all ten steps with scores instead of the short answer
   --quiet                only the answer, without the live steps
   --loop                 draft, test and revise in rounds (default with --backend ollama)
-  --solve                translate the problem into rules, then compute the exact answer (Claude Code login)
+  --solve                translate the problem into rules, then compute the exact answer (Codex or Claude Code login)
   --auto [--profile local|claude|openai] [--review] [--choices ABC]\n  --council or --mini [--choices ABC] (local Qwen3)   --rounds 0..4
-  --backend claude|api|ollama   --model <id> (default: claude-haiku-5-5)   --json (full record + computed result)
+  --backend claude|codex|api|ollama   --model <id> (default: claude-haiku-5-5, in Codex gpt-6-luna)   --json (full record + computed result)
   --from-json file.json  re-check and re-render a saved record, no model call
   echo "question" | sanskrit`);
   process.exit(0);
@@ -88,7 +93,7 @@ if (file) {
   if (exact) {
     const { solveProblem } = await import("../src/solve/index.js");
     const { frontier } = await import("../src/frontier.js");
-    const r = await solveProblem(q, { call: (x) => frontier({ model: explicitModel ?? "claude-sonnet-5-5", ...x }) });
+    const r = await solveProblem(q, { call: (x) => frontier({ model: explicitModel ?? (backend === "codex" ? "gpt-6.2-sol" : "claude-sonnet-5-5"), ...x }) });
     if (json) console.log(JSON.stringify(r, null, 2));
     else if (r.answer === null) console.log("This problem could not be turned into exact rules.");
     else {

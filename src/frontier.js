@@ -5,7 +5,7 @@ import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 const APP = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex";
-const CODEX = process.env.CODEX_BIN || (existsSync(APP) ? APP : "codex");
+export const CODEX = process.env.CODEX_BIN || (existsSync(APP) ? APP : "codex");
 
 function run(cmd, args, input, cwd, timeout) {
   return new Promise((resolve, reject) => {

@@ -44,27 +44,40 @@ In a hurry? Quick mode skips the voices and answers in about half a minute. It s
 
 ## Watch it argue with itself
 
-While it works, you see every side speak up. This is from a real run with the small AI, slightly shortened. The question: a startup offers 20% more pay, but only has money for 14 months. Take the job, or stay?
+While it works, you see every side speak up. This is from a real run with the small AI, slightly shortened. The question: our kids of 8 and 10 want a dog. We both work full time, and nobody is home from 8 to 5. The kids promise to do all the walks. Should we get one?
 
 ```text
-  6s  For the first choice
-      Take the new job, but secure the runway, severance, and savings first.
+  7s  For the first choice
+      Yes, if an adult dog gets reliable midday care;
+      not on the kids' promises.
   7s  For the second choice
-      Stay: six months of savings can't safely cover a company with fourteen
-      months of cash.
- 12s  Expert
-      Stay for now; get the promotion in writing before deciding.
- 12s  The catch
-      Your 14 months is the startup's cash, not your job, and six months of
-      savings can't cover a failed search.
- 12s  All sides heard
+      Yes, if you arrange midday care and holiday cover;
+      kids shouldn't be the plan.
+ 15s  Expert
+      Not yet: the weekday hours and kids' promises don't cover a dog.
+ 15s  The catch
+      The kids are at school during the 8-to-5 gap,
+      so their walking promise cannot cover the day.
+ 15s  All sides heard
       Now it weighs them against each other.
- 43s  Checked by code
-      3 calculations, correct
- 43s  Done
+ 56s  Checked by code
+      6 calculations, correct
+ 56s  Done
 ```
 
-[Read the full answer](examples/new-job-fast.md)
+**The answer:** Not yet. Look after a dog for a few weeks first. Adopt one only when somebody can walk it at midday.
+
+[Read the full answer](examples/dog.md)
+
+## More real questions
+
+The small AI answered all of these with our harness, each in about a minute:
+
+| The question | The catch it found | Its answer |
+|---|---|---|
+| **Car:** Mine is worth 3,500, and the repair costs 2,400. Another one costs 9,000, and I have 6,000. Repair or buy? | Your savings don't cover the other car, so you would have to borrow. | Repair it, if a second mechanic says the rest of the car is fine. [Full answer](examples/car.md) |
+| **Cafe:** A delivery app promises 40 more orders a week and keeps 30% of each. Should I join? | On Friday and Saturday evenings the kitchen is full. App orders would push out guests who bring in more. | Join, but switch the app off on those evenings. [Full answer](examples/cafe.md) |
+| **Job:** A startup offers 20% more pay, but only has money for 14 months. Go or stay? | Six months of savings may not last if the startup closes. | Stay for now, and get your promotion in writing. [Full answer](examples/new-job-fast.md) |
 
 ## One real question, before and after
 
@@ -112,15 +125,22 @@ Want the Sanskrit names, the sources and the code? [Read where the thinking come
 
 ## Try it
 
-You need [Claude Code](https://claude.com/claude-code), an AI assistant that runs on your computer. Paste this into your terminal:
+It works in **Codex** and in **Claude Code**, two AI assistants that run on your computer. Paste this into your terminal:
 
 ```sh
 npx skills add terencela/sanskrit-harness --skill sanskrit
 ```
 
-Then open Claude Code, type `/sanskrit` and write your question. The harness is free. It uses Haiku, the smallest Claude model, through your own Claude account.
+It asks which of the two you use. Then open your assistant and write your question:
 
-## The same example, in full
+| Your assistant | Type this | The small AI it uses |
+|---|---|---|
+| [Codex](https://openai.com/codex) | `$sanskrit Should we get a dog?` | GPT-6 Luna |
+| [Claude Code](https://claude.com/claude-code) | `/sanskrit Should we get a dog?` | Claude Haiku 5.5 |
+
+The harness is free and uses the account you already have. Codex asks for your OK before it starts. Say yes: the harness opens Codex several times, once for each voice.
+
+## The job example, in full
 
 <p align="center">
   <picture>
@@ -166,7 +186,7 @@ With the new job, that looks like this:
 
 ## Use cases
 
-Use it for any question where the quick answer could be wrong.
+Use it for any question where the quick answer could be wrong. In Codex, type `$` instead of `/`.
 
 | | A question you could ask | Type this |
 |---|---|---|
@@ -235,7 +255,7 @@ The four questions under "How it asks before it decides" are the short version o
 
 ### Run it from the terminal
 
-Needs Node 22 and a signed-in Claude Code. No extra key, no dependencies.
+Needs Node 22 and a signed-in Codex or Claude Code. No extra key, no dependencies. It picks the login by itself, and `--backend codex` or `--backend claude` decides it.
 
 ```sh
 npx -y github:terencela/sanskrit-harness "Your question"          # answer in under a minute, you watch it argue
@@ -243,6 +263,7 @@ npx -y github:terencela/sanskrit-harness --quick "Your question"  # about half a
 npx -y github:terencela/sanskrit-harness --deep "Your question"   # thinks about four minutes, for big decisions
 npx -y github:terencela/sanskrit-harness --full "Your question"   # all ten steps with scores
 npx -y github:terencela/sanskrit-harness --model claude-sonnet-5-5 "Your question"   # the same with a bigger model
+npx -y github:terencela/sanskrit-harness --backend codex "Your question"   # with Codex and GPT-6 Luna
 npx -y github:terencela/sanskrit-harness --solve "Three jobs take 2, 3 and 4 hours. Ann and Bo have 5 hours each. Ann costs 30 an hour, Bo 20. What is the lowest total cost?"
 ```
 
