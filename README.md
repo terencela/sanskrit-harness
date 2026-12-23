@@ -6,16 +6,16 @@
 
 <p align="center">A small AI is cheap, but it often says the first thing that comes to mind.<br>With our harness, it hears both sides, looks for the catch and checks its own answer before you get it.</p>
 
-<p align="center"><b>A small AI normally loses to a bigger one. With our harness, it draws level in about a minute. Give it four minutes, and it wins 71% of the time.</b><br>We asked both the same everyday questions. Another AI picked the better answer without knowing who wrote it.</p>
+<p align="center"><b>Alone, the small AI beat the bigger one only 10% of the time. With our harness, it draws level in about a minute. Give it four minutes, and it wins 56% of the time.</b><br>We asked both the same everyday questions. Another AI picked the better answer without knowing who wrote it.</p>
 
 <p align="center"><a href="#try-it"><b>Try it with one command</b></a> · <a href="#what-is-a-harness">How it works</a> · <a href="#why-sanskrit">Why Sanskrit</a> · <a href="#how-we-tested-it">The test</a></p>
 
 <p align="center">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/win-rate-deep-phone-dark.svg">
-    <source media="(max-width: 600px)" srcset="assets/win-rate-deep-phone-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/win-rate-deep-dark.svg">
-    <img src="assets/win-rate-deep-light.svg" alt="The small AI now beats the bigger one. Alone it wins 29 percent of the time, with our harness in deep mode 71 percent." width="860">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/ten-to-56-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/ten-to-56-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/ten-to-56-dark.svg">
+    <img src="assets/ten-to-56-light.svg" alt="The small AI now beats the bigger one. Alone it wins 10 percent of the time, with our harness 48 percent in about a minute and 56 percent in deep mode." width="860">
   </picture>
 </p>
 
@@ -23,11 +23,11 @@
 
 | How often our answer was better than | Fast, about a minute | Deep, about four minutes |
 |---|---|---|
-| A bigger AI | **48%**, level with it | **71%** |
-| The same small AI without the harness | **75%** | **79%** |
-| The same small AI, told to "think step by step and be thorough" | **54%** | **83%** |
+| A bigger AI | **48%**, level with it | **56%** |
+| The same small AI without the harness | **75%** | **81%** |
+| The same small AI, told to "think step by step and be thorough" | **54%** | **85%** |
 
-On the questions of the fast test, the small AI alone beat the bigger one only 10% of the time. [See how we tested it](#how-we-tested-it)
+[See how we tested it](#how-we-tested-it)
 
 ## Watch it argue with itself
 
@@ -180,13 +180,13 @@ npx skills add terencela/sanskrit-harness --skill panini
 
 ## How we tested it
 
-We asked a small AI and a bigger AI the same 12 everyday questions, such as "My mother fell twice this winter. Should she move in with us?" Then another AI read both answers, without knowing who wrote which, and picked the better one.
+We asked a small AI and a bigger AI the same 24 everyday questions, such as "My sister wants to borrow 7,000 for a food truck. Should I lend it to her?" Then another AI read both answers, without knowing who wrote which, and picked the better one.
 
-**In deep mode, the small AI gave the better answer in 71% of the comparisons.** Alone, it managed that in only 29%. We tested the fast mode later on 24 other new questions: it reached 48%, and the small AI alone 10%.
+**Alone, the small AI gave the better answer in only 10% of the comparisons. With the harness it reached 48% in fast mode and 56% in deep mode.** In a smaller, earlier test with 12 other questions, deep mode reached 71%, and the small AI alone 29%.
 
 The small AI is Claude Haiku 5.5, the bigger one Claude Sonnet 5.5. To be fair, each pair of answers was judged twice, in a different order. The questions were new: we did not use them to build the harness.
 
-- **Can't I just tell the small AI to think hard?** We tried that too. Deep mode gave the better answer in 83% of the comparisons, fast mode in 54%.
+- **Can't I just tell the small AI to think hard?** We tried that too. Deep mode gave the better answer in 85% of the comparisons, fast mode in 54%.
 - **Which other AIs did you compare?** The full test also has the results against Claude Opus 5.6, a much larger AI.
 - **How long does it take?** Usually about a minute, and you can watch it think. For big decisions, `--deep` takes about four minutes and thinks harder. The small AI alone answers in about 15 seconds.
 

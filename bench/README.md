@@ -2,9 +2,9 @@
 
 All runs from December 22, 2026, through Claude Code without personal settings. Each question was run once per model and method.
 
-## Fast mode: about a minute
+## The main test: fast and deep mode on the same new questions
 
-Twenty-four new everyday questions (`holdout3` in `flip/cases.js`), written before the fast mode existed. The code was locked before the test (`frozen-3.txt`), and this is the only run on them. Same models and judge as below, every pair judged in both orders, so 48 verdicts per line.
+Twenty-four new everyday questions (`holdout3` in `flip/cases.js`), written before the fast mode existed. The code was locked before the test (`frozen-3.txt`), and this is the only run on them. Deep mode is the version from the test below, unchanged. Same models and judge as below, every pair judged in both orders, so 48 verdicts per line.
 
 | Who is compared | Wins | Loses |
 |---|---:|---:|
@@ -12,17 +12,22 @@ Twenty-four new everyday questions (`holdout3` in `flip/cases.js`), written befo
 | **Haiku with the fast harness, against Sonnet alone** | **23** | **25** |
 | Haiku with the fast harness, against Haiku alone | 36 | 12 |
 | Haiku with the fast harness, against Haiku told to think step by step and be thorough | 26 | 22 |
+| **Haiku with the deep harness, against Sonnet alone** | **27** | **21** |
+| Haiku with the deep harness, against Haiku alone | 39 | 9 |
+| Haiku with the deep harness, against Haiku told to think step by step and be thorough | 41 | 7 |
+| Haiku with the deep harness, against the fast harness | 34 | 14 |
 
 | Method | Mean length | Mean time | Median time |
 |---|---:|---:|---:|
 | Haiku alone | 385 words | 14 s | 12 s |
 | Haiku told to be thorough | 572 words | 21 s | 21 s |
 | Haiku with the fast harness | 619 words | 68 s | 62 s |
+| Haiku with the deep harness | 727 words | 212 s | 203 s |
 | Sonnet alone | 427 words | 15 s | 16 s |
 
-Nine questions ran at the same time. The slowest took 127 s. The settings were chosen on the 36 older questions, where the first fast version won only 2 of 24 against Sonnet and the last one 24 of 48. The lead over the "be thorough" prompt is small and could be chance.
+Nine questions ran at the same time. The slowest took 127 s. The settings were chosen on the 36 older questions, where the first fast version won only 2 of 24 against Sonnet and the last one 24 of 48. Fast mode's lead over the "be thorough" prompt and deep mode's lead over Sonnet are small and could be chance.
 
-## Can a small model answer like a bigger one? (deep mode)
+## Can a small model answer like a bigger one? (deep mode, earlier and smaller test)
 
 Twelve new everyday dilemmas from life and business. Claude Haiku 5.5 is the small model, Claude Sonnet 5.5 the bigger one. Claude Opus 5.6 compares the answers in pairs, in both orders, without knowing who wrote which. That makes 24 rounds per line.
 
