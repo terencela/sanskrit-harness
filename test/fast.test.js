@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { applyFixes, fast, gather, repair } from "../src/fast.js";
+import { applyFixes, fast, gather, repair, wrongSums } from "../src/fast.js";
 import { run } from "../src/engine.js";
 const sheet = (x = {}) => ({
   facts: ["20% more pay", "money for 14 months"], assumptions: ["a"], left_behind: "a safe job", usual_advice: "Take more pay.", catch_fact: 2, catch: "The company may be gone in 14 months.",
@@ -10,7 +10,7 @@ const sheet = (x = {}) => ({
   options: [{ id: "H1", name: "Take it", summary: "", scores: [1, 0.2] }, { id: "H2", name: "Stay", summary: "", scores: [0.4, 0.9] }, { id: "H3", name: "Ask first", summary: "", scores: [0.5] }],
   unknowns: [], flip_conditions: [{ information: "new funding", would_favor: "H1" }], ...x,
 });
-const brief = { do_this: "Stay for now, please.", why: ["The extra pay is 5 months."], next_steps: ["Ask them."], guess: "g", other_side: "c", also_check: ["y"], change_if: ["x"] };
+const brief = { do_this: "Stay for now, please.", why: ["The extra pay is 5 months."], next_steps: ["Ask them."], guess: "g", other_side: "c", also_check: ["y"], change_if: ["x"], sums: [{ expression: "14 * 0.2", value: 2.8 }] };
 const fake = (review, seen = []) => async ({ schema }) => {
   const p = schema.properties;
   if (p.facts) return sheet();
@@ -26,6 +26,7 @@ test("code repairs a wrong calculation, a made-up exception and a missing score 
   const res = run(record); assert.ok(res.ok, res.errors.join()); assert.equal(res.chosen.id, "H2");
 });
 test("a catch that rests on no fact is dropped", () => assert.equal(repair(sheet({ catch_fact: 9 })).record.catch, ""));
+test("wrong sums are found, rounding is not a mistake", () => assert.deepEqual(wrongSums([{ expression: "14 * 0.2", value: 3 }, { expression: "1500 + 280", value: 1980 }, { expression: "abc", value: 1 }]), ["1500 + 280 is 1780, not 1980"]));
 test("the reviewer's sentences replace the wrong ones", () => {
   const { brief: b, n } = applyFixes(brief, [{ quote: "The extra pay is 5 months.", better: "The extra pay is $2.80." }, { quote: "not in the draft at all", better: "x" }]);
   assert.equal(n, 1); assert.equal(b.why[0], "The extra pay is $2.80."); assert.equal(b.do_this, brief.do_this);
@@ -44,4 +45,15 @@ test("one very slow voice does not hold up the others", async () => {
   assert.ok(Date.now() - t < 500);
   assert.deepEqual(await gather([wait(20, "a"), wait(30, "b"), wait(40, "c")]), ["a", "b", "c"]);
   await assert.rejects(gather([wait(5, "a"), Promise.reject(Error("down"))]), /down/);
+});
+
+test("voices and writer run together and the editor works the best points in", async () => {
+  const steps = [], call = async ({ schema }) => {
+    const p = schema.properties;
+    if (p.wrong_advice) return { one_line: "ok", fixes: [{ quote: "The extra pay is 5 months.", better: "The extra pay is 2.8 months." }], add: ["Ask about tax."], wrong_advice: false };
+    if (p.answer) return { answer: "view", one_line: "line", catch: "14 months" };
+    return brief;
+  };
+  const r = await fast("q", { call, effort: { expert: "low", side: "low", write: "low", edit: "low" }, onStep: (s) => steps.push(s.step) });
+  assert.match(r.markdown, /2\.8 months/); assert.match(r.markdown, /Ask about tax/); assert.ok(steps.includes("Reviewer improves 2 points")); assert.ok(steps.includes("The catch"));
 });
