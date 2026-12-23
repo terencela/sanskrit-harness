@@ -42,6 +42,21 @@ Here are all the results in one table:
 
 In a hurry? Quick mode skips the voices and answers in about half a minute. It still beat Haiku alone 69% of the time. [See how we tested it](#how-we-tested-it)
 
+## Does it work in Codex too?
+
+Yes. Codex has its own small AI, GPT-6 Luna. We let it compete against the bigger GPT-6.2 Sol, with the same questions:
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/codex-luna-sol-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/codex-luna-sol-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/codex-luna-sol-dark.svg">
+    <img src="assets/codex-luna-sol-light.svg" alt="In Codex, Luna almost catches up with Sol. Luna alone: 19 percent, Sol 81 percent. Luna with our harness in fast mode: 46 percent, Sol 54 percent. Luna with our harness: 73 percent, Luna alone 27 percent." width="860">
+  </picture>
+</p>
+
+**With our harness, Luna went from 19% to 46% against the bigger AI.** Every answer took less than a minute.
+
 ## Watch it argue with itself
 
 While it works, you see every side speak up. This is from a real run with the small AI, slightly shortened. The question: our kids of 8 and 10 want a dog. We both work full time, and nobody is home from 8 to 5. The kids promise to do all the walks. Should we get one?
@@ -239,6 +254,7 @@ The small AI is Claude Haiku 5.5, the bigger one Claude Sonnet 5.5. To be fair, 
 
 - **Can't I just tell the small AI to think hard?** We tried that too. Deep mode gave the better answer in 85% of the comparisons, fast mode in 65%.
 - **Is every step needed?** We switched off one step at a time and measured what happened. Two steps did not help, so fast mode skips them. [See which ones](#which-steps-we-switched-off)
+- **And in Codex?** Same 24 questions, with GPT-6 Luna as the small AI and GPT-6.2 Sol as the bigger one. Claude Opus judged again. We tested fast mode there. [See the numbers](bench/README.md#fast-mode-in-codex)
 - **Which other AIs did you compare?** The full test also has the results against Claude Opus 5.6, a much larger AI.
 - **How long does it take?** Usually a bit under a minute, and you can watch it think. `--quick` takes about half a minute. For big decisions, `--deep` takes about four minutes and thinks harder. The small AI alone answers in about 15 seconds.
 

@@ -1,6 +1,6 @@
 # Benchmarks
 
-All runs from December 22 and 23, 2026, through Claude Code without personal settings. Each question was run once per model and method.
+All runs from December 22 to 24, 2026, through Claude Code or Codex without personal settings. Each question was run once per model and method.
 
 ## Fast and quick mode, the version in the code now
 
@@ -25,6 +25,28 @@ Twenty-four new everyday questions (`holdout4` in `flip/cases.js`), written befo
 | Sonnet alone | 441 words | 16 s | 17 s | 23 s |
 
 Fast mode against Sonnet is a tie. Fifteen of the 24 fast answers took less than a minute. After the test, one thing changed: a late voice now gets more time. In one of the 24 runs the expert had come 1.6 seconds too late and was left out.
+
+## Fast mode in Codex
+
+The same 24 questions (`holdout4`) and the same fast mode, with GPT-6 Luna as the small model and GPT-6.2 Sol as the bigger one. Code locked before the test (`frozen-codex.txt`), one run. Nothing was tuned for these models. Opus 5.6 judges every pair in both orders: 48 verdicts per line.
+
+| Who is compared | Wins | Loses |
+|---|---:|---:|
+| Luna alone, against Sol alone | 9 | 39 |
+| **Luna with fast mode, against Sol alone** | **22** | **26** |
+| Luna with fast mode, against Luna alone | 35 | 13 |
+
+| Method | Mean length | Mean time | Median time | Slowest |
+|---|---:|---:|---:|---:|
+| Luna alone | 187 words | 14 s | 12 s | 36 s |
+| Luna with fast mode | 649 words | 38 s | 39 s | 45 s |
+| Sol alone | 192 words | 28 s | 23 s | 59 s |
+
+Luna with the harness is close to Sol and a little behind, a gap that could be chance in either direction. The harness answers are more than three times as long. Deep mode, quick mode and the "be thorough" prompt were not tested in Codex.
+
+```sh
+SMALL=gpt-6-luna BIGGER=gpt-6.2-sol ONLY=small_fast,plain,small_plain node bench/decisions/run.js answers holdout4 mine
+```
 
 ## Which steps are worth their time
 
