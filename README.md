@@ -65,6 +65,8 @@ While it works, you see every side speak up. This is from a real run with the sm
  56s  Done
 ```
 
+Both sides say yes only if someone looks after the dog at midday. So far, nobody can.
+
 **The answer:** Not yet. Look after a dog for a few weeks first. Adopt one only when somebody can walk it at midday.
 
 [Read the full answer](examples/dog.md)
@@ -75,7 +77,7 @@ The small AI answered all of these with our harness, each in about a minute:
 
 | The question | The catch it found | Its answer |
 |---|---|---|
-| **Car:** Mine is worth 3,500, and the repair costs 2,400. Another one costs 9,000, and I have 6,000. Repair or buy? | Your savings don't cover the other car, so you would have to borrow. | Repair it, if a second mechanic says the rest of the car is fine. [Full answer](examples/car.md) |
+| **Car:** Mine is worth 3,500, and the repair costs 2,400. Another one costs 9,000, and I have 6,000. Repair or buy? | Buying would use up nearly all your savings, even if you sell the old car. | Repair it, if a second mechanic says the rest of the car is fine. [Full answer](examples/car.md) |
 | **Cafe:** A delivery app promises 40 more orders a week and keeps 30% of each. Should I join? | On Friday and Saturday evenings the kitchen is full. App orders would push out guests who bring in more. | Join, but switch the app off on those evenings. [Full answer](examples/cafe.md) |
 | **Job:** A startup offers 20% more pay, but only has money for 14 months. Go or stay? | Six months of savings may not last if the startup closes. | Stay for now, and get your promotion in writing. [Full answer](examples/new-job-fast.md) |
 
@@ -87,7 +89,7 @@ A family rents out a flat for 1,500 a month. Now their mortgage costs 280 a mont
 |---|---|
 | "1,780 restores your position exactly." | "If you pay higher-rate tax, 1,780 still leaves you about 56 a month short." |
 
-1,500 plus 280 is 1,780, so the quick answer looks right. But the family pays tax on the extra rent. The small AI alone mentions tax later, but leaves it out of its number. With the harness, it works the tax out and catches the gap.
+1,500 plus 280 is 1,780, so the quick answer looks right. But the family pays tax on the extra rent. The small AI alone mentions tax later, but leaves it out of its number. With the harness, it works the tax out and catches the gap: if the family's tax rate is high, the higher rent does not fully pay the higher mortgage.
 
 [Read both answers in full](examples/rent-before-and-after.md)
 
@@ -117,21 +119,21 @@ A quick AI answer often lacks exactly that. It gives the usual advice, misses th
 | What the scholars did | The part of the harness | What your AI does now |
 |---|---|---|
 | **Debate:** gave the other side its best argument first | Hear all sides | Writes one answer for each choice before it picks one: "Take the job" and "Stay" |
-| **Grammar:** looked at everyone around an action, not only the one who acts | Sort the facts | Asks who is affected and what they could lose: you would give up a safe job |
+| **Grammar:** asked who does something, who gets it and who else is part of it | Sort the facts | Asks who is affected and what they could lose: you would give up a safe job |
 | **Grammar:** let a special case beat the usual rule | Find the exception | Looks for the one fact that makes the usual advice wrong for you: the company only has money for 14 months |
-| **Grammar:** said a limit once, and it counted for everything after | Check it | Drops every choice that breaks your limit, for example a city you said you can't move to |
+| **Grammar:** stated a rule once, and it stayed true for the rules after it | Check it | Drops every choice that breaks your limit, for example a city you said you can't move to |
 
 Want the Sanskrit names, the sources and the code? [Read where the thinking comes from](docs/thinking.md).
 
 ## Try it
 
-It works in **Codex** and in **Claude Code**, two AI assistants that run on your computer. Paste this into your terminal:
+It works in **Codex** and in **Claude Code**, two AI assistants that run on your computer. Sign in to one of them first, and install [Node](https://nodejs.org) 22 or newer. Then paste this into your terminal:
 
 ```sh
 npx skills add terencela/sanskrit-harness --skill sanskrit
 ```
 
-It asks which of the two you use. Then open your assistant and write your question:
+If it asks which assistant you use, pick yours. Then open your assistant and write your question:
 
 | Your assistant | Type this | The small AI it uses |
 |---|---|---|
