@@ -2,13 +2,13 @@
 
 <p align="center">A harness that wraps around a small AI, so it thinks like a smarter one.</p>
 
-<p align="center">Before it answers, the small AI argues with itself, a bit like scholars in ancient India did.</p>
+<h3 align="center">We made a small AI argue with itself, like scholars in ancient India did.<br>In our test, that was enough to beat a bigger AI.</h3>
 
-<p align="center">A small AI is cheap, but it often says the first thing that comes to mind.<br>The harness makes it hear both sides, look for the catch and check its sums first.</p>
+<p align="center">A small AI is cheap, but it often says the first thing that comes to mind.<br>With the harness, it hears both sides, looks for the catch and checks its sums before it answers.</p>
 
-<p align="center"><b>In our test, Claude Haiku (small) beat Claude Sonnet (bigger) 15% of the time on its own.<br>With the harness, it was 52% in fast mode and 56% in deep mode.</b></p>
+<p align="center">Alone, Claude Haiku (small) beat Claude Sonnet (bigger) <b>15%</b> of the time.<br>With the harness, it draws level in fast mode (<b>52%</b>, under a minute) and wins in deep mode (<b>56%</b>, about four minutes).</p>
 
-<p align="center">Fast mode usually takes under a minute, deep mode about four. Both AIs got the same everyday questions,<br>and another AI picked the better answer without knowing who wrote it.</p>
+<p align="center">Both got the same everyday questions. Another AI picked the better answer without knowing who wrote it.</p>
 
 <p align="center"><a href="#try-it"><b>Try it with one command</b></a> · <a href="#what-is-a-harness">How it works</a> · <a href="#why-sanskrit">Why Sanskrit</a> · <a href="#how-we-tested-it">The test</a></p>
 
