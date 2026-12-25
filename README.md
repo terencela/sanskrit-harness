@@ -2,11 +2,13 @@
 
 <p align="center">A harness that wraps around a small AI, so it thinks like a smarter one.</p>
 
-<h3 align="center">We made a small AI argue with itself, like scholars in ancient India did.<br>Then it beat a bigger AI.</h3>
+<p align="center">Before it answers, the small AI argues with itself, a bit like scholars in ancient India did.</p>
 
-<p align="center">A small AI is cheap, but it often says the first thing that comes to mind.<br>With our harness, it hears both sides, looks for the catch and checks its own answer before you get it.</p>
+<p align="center">A small AI is cheap, but it often says the first thing that comes to mind.<br>The harness makes it hear both sides, look for the catch and check its sums first.</p>
 
-<p align="center"><b>The small AI is Claude Haiku. The bigger one is Claude Sonnet. Alone, Haiku beat Sonnet only 15% of the time. With our harness in fast mode, it draws level in under a minute. In deep mode, it thinks for about four minutes and wins 56% of the time.</b><br>We asked both the same everyday questions. Another AI picked the better answer without knowing who wrote it.</p>
+<p align="center"><b>In our test, Claude Haiku (small) beat Claude Sonnet (bigger) 15% of the time on its own.<br>With the harness, it was 52% in fast mode and 56% in deep mode.</b></p>
+
+<p align="center">Fast mode usually takes under a minute, deep mode about four. Both AIs got the same everyday questions,<br>and another AI picked the better answer without knowing who wrote it.</p>
 
 <p align="center"><a href="#try-it"><b>Try it with one command</b></a> · <a href="#what-is-a-harness">How it works</a> · <a href="#why-sanskrit">Why Sanskrit</a> · <a href="#how-we-tested-it">The test</a></p>
 
@@ -19,9 +21,9 @@
   </picture>
 </p>
 
-**The harness has two modes, and you choose.** Fast mode is for everyday questions: three voices argue, then one writer decides. Deep mode is for big decisions: it goes through all ten steps and reviews its own answer, so it takes longer.
+The harness has two modes. Fast mode is for everyday questions: three voices argue, then one writer decides. Deep mode is for big decisions: it goes through all ten steps and reviews its own answer, so it takes longer.
 
-**It is still the same small AI, with no extra training. Only the way it thinks has changed.** So we also let Haiku with the harness compete against plain Haiku:
+It is still the same small AI, with no extra training. The harness changes how it works through a question. So we also let Haiku with the harness compete against plain Haiku:
 
 <p align="center">
   <picture>
@@ -55,7 +57,7 @@ Yes. Codex has its own small AI, GPT-6 Luna. We let it compete against the bigge
   </picture>
 </p>
 
-**With our harness, Luna went from 19% to 46% against the bigger AI.** Every answer took less than a minute.
+With the harness, Luna went from 19% to 46% against the bigger AI. Every answer took less than a minute.
 
 ## Watch it argue with itself
 

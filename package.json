@@ -1,7 +1,7 @@
 {
   "name": "sanskrit-harness",
   "version": "0.1.0",
-  "description": "A harness that wraps around a small AI so it thinks like a smarter one, and beats a bigger AI. It argues both sides and looks for the catch before it answers, like the scholars of ancient India.",
+  "description": "A harness that wraps around a small AI so it thinks like a smarter one. It argues both sides and looks for the catch before it answers, like the scholars of ancient India. In our test, Claude Haiku went from 15% to 56% against Claude Sonnet.",
   "type": "module",
   "bin": {
     "sanskrit": "bin/sanskrit.js"
